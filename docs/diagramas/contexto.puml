@@ -1,0 +1,24 @@
+@startuml contexto
+title Contexto del Sistema de Boletería (C4 nivel 1)
+top to bottom direction
+skinparam nodesep 100
+skinparam ranksep 100
+
+actor "Comprador\n(estudiante, egresado\no público general)" as comprador
+actor "Organizador\nde eventos" as organizador
+
+rectangle "Sistema de Boletería\npara los eventos culturales\nde la universidad" as sistema
+
+rectangle "Pasarela de pago\n(Mercado Pago Colombia o Wompi)\n<<sistema externo>>" as pasarela
+rectangle "SIA\n(simulado)\n<<sistema externo>>" as sia
+rectangle "Servicio de mensajería\n(correo SMTP o simulado)\n<<sistema externo>>" as mensajeria
+
+comprador --> sistema : consulta la cartelera, reserva,\npaga y pide reenvío de boletas\nHTTPS
+organizador --> sistema : gestiona eventos y localidades,\npublica y cancela\nHTTPS
+
+sistema --> pasarela : cobra y reembolsa\nHTTPS
+pasarela --> sistema : confirma pagos pendientes\n(webhook HTTPS)
+sistema --> sia : consulta si el documento es\nde estudiante o egresado
+sistema --> mensajeria : envía boletas con QR,\nreembolsos y cancelaciones\nSMTP
+mensajeria --> comprador : entrega la notificación\n(correo electrónico)
+@enduml

@@ -1,0 +1,170 @@
+@startuml logica
+title Vista lógica: modelo de dominio del Sistema de Boletería
+top to bottom direction
+skinparam linetype ortho
+
+    package Dominio {
+        abstract class Evento {
+            - id: String
+            - nombre: String
+            - fecha: Date
+            - horaInicio: Time
+            - estado: EstadoEvento
+            - lugar: String
+            + estaEnBorrador(): boolean
+            + estaPublicado(): boolean
+            + obtenerInicio(): Instant
+            + ventaCerrada(ahora: Instant): boolean
+        }
+
+        enum EstadoEvento {
+            PUBLICADO
+            BORRADOR
+            CANCELADO
+            FINALIZADO
+            ELIMINADO
+        }
+
+        class Localidad {
+            - id: String
+            - eventoId: String
+            - nombre: String
+            - aforo: int
+            - cupoDisponible: int
+            - precioBoleta: Dinero
+            + tieneCupoPara(cantidad: int): boolean
+            + apartarCupo(cantidad: int): void
+            + liberarCupo(cantidad: int): void
+        }
+
+        class Concierto {
+        }
+
+        class ObraTeatro {
+        }
+
+        class Conferencia {
+        }
+
+        class Boleta {
+            - id: String
+            - reservaId: String
+            - codigo: String
+            - imagenQR: byte[]
+            - valor: Dinero
+            - conDescuento: boolean
+            - estado: EstadoBoleta
+            + estaEmitida(): boolean
+        }
+
+        enum EstadoBoleta {
+            EMITIDA
+            ANULADA
+        }
+
+        class Pago {
+            - id: String
+            - reservaId: String
+            - monto: Dinero
+            - pasarela: String
+            - referenciaExterna: String
+            - estado: EstadoPago
+            - creadoEn: Instant
+            + estaPendiente(): boolean
+            + estaAprobado(): boolean
+            + estaRechazado(): boolean
+        }
+
+        enum EstadoPago {
+            PENDIENTE
+            APROBADO
+            RECHAZADO
+            REEMBOLSADO
+        }
+
+        abstract class Comprador {
+            - id: String
+            - documento: String
+            - correo: String
+            - celular: String
+            + {abstract} porcentajeDescuento(): int
+            + precioConDescuento(precio: Dinero): Dinero
+            + calcularTotal(precio: Dinero, cantidad: int, descuentoDisponible: boolean): Dinero
+        }
+
+        interface Tarifa {
+            + porcentajeDescuento(): int
+            + precioConDescuento(precio: Dinero): Dinero
+            + calcularTotal(precio: Dinero, cantidad: int, descuentoDisponible: boolean): Dinero
+        }
+
+        class Estudiante {
+            + porcentajeDescuento(): int
+        }
+
+        class Egresado {
+            + porcentajeDescuento(): int
+        }
+
+        class General {
+            + porcentajeDescuento(): int
+        }
+
+        class Reserva {
+            {static} + DURACION_MINUTOS: int = 10
+            {static} + MAX_BOLETAS: int = 4
+            - id: String
+            - compradorId: String
+            - eventoId: String
+            - localidadId: String
+            - cantidad: int
+            - total: Dinero
+            - descuentoAplicado: int
+            - creadaEn: Instant
+            - expiraEn: Instant
+            - estado: EstadoReserva
+            + estaVigente(ahora: Instant): boolean
+            + estaVencida(ahora: Instant): boolean
+            + estaPagada(): boolean
+            + ocupaCupo(ahora: Instant): boolean
+            + tieneDescuento(): boolean
+        }
+
+        enum EstadoReserva {
+            VIGENTE
+            PAGADA
+            VENCIDA
+            ANULADA
+        }
+
+        note right of Tarifa
+            Estudiante: 50 %. Egresado: 30 %. General: 0 %.
+            Si el SIA lo reporta como estudiante y egresado,
+            se clasifica como Estudiante (mayor descuento).
+            calcularTotal aplica el descuento a una sola boleta
+            y solo si descuentoDisponible; el resto paga precio
+            completo. Montos enteros, redondeo al peso (S-08).
+        end note
+
+        Evento --> EstadoEvento
+        Reserva --> EstadoReserva
+        Boleta -> EstadoBoleta
+        Pago --> EstadoPago
+
+        Concierto --|> Evento
+        ObraTeatro --|> Evento
+        Conferencia --|> Evento
+
+        Estudiante --|> Comprador
+        Egresado --|> Comprador
+        General --|> Comprador
+
+        Comprador ..|> Tarifa
+
+        Evento "1" --> "1..*" Localidad
+        Comprador "1" -- "*" Reserva
+        Boleta "1..4" -- "1" Reserva
+        Boleta "1..*" -- "1" Localidad
+        Pago "1" -- "1" Reserva
+    }
+@enduml

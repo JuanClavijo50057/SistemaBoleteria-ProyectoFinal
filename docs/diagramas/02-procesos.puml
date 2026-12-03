@@ -1,0 +1,36 @@
+@startuml procesos
+title Vista de procesos: contenedores del Sistema de Boletería (C4 nivel 2)
+top to bottom direction
+skinparam nodesep 100
+skinparam ranksep 100
+
+actor Comprador as comprador
+actor Organizador as organizador
+
+rectangle "Sistema de Boletería" as sistema {
+    component "Interfaz web del comprador\n[HTML + CSS + JS]\ncartelera, reserva, tarifa, pago\ny reenvío de boletas (ADR-003)" as webComprador
+    component "Interfaz web del organizador\n[HTML + CSS + JS]\neventos, localidades, publicación,\ncancelación y ventas (ADR-003)" as webOrganizador
+
+    component "API de boletería\n[Python, FastAPI]\nnúcleo Clean Architecture (ADR-001, ADR-002)\nconfiguración por .env (ADR-009)" as api
+    component "Tarea periódica de expiración\n[dentro del proceso de la API]\nCU-15 (ADR-008)" as tarea
+
+    database "Supabase\n[PostgreSQL]\neventos, localidades, compradores,\nreservas, pagos y boletas\n(ADR-004, ADR-005)" as db
+}
+
+rectangle "Pasarela de pago\n[Mercado Pago Colombia o Wompi, sandbox]\n(ADR-006, ADR-007)" as pasarela
+rectangle "SIA simulado\n[datos de prueba]\n(ADR-007)" as sia
+rectangle "Servicio de mensajería\n[correo SMTP o simulado]\n(ADR-007)" as mensajeria
+
+comprador --> webComprador : usa\nHTTPS
+organizador --> webOrganizador : usa\nHTTPS
+
+webComprador --> api : invoca\nJSON / HTTPS
+webOrganizador --> api : invoca\nJSON / HTTPS
+
+tarea --> api : ejecuta ExpirarReservas\ncada cierto tiempo
+api --> db : lee y escribe en transacciones\ncon bloqueo de la localidad\nSQL
+
+api <--> pasarela : cobra, consulta y reembolsa;\nrecibe la confirmación tardía\n(HTTPS y webhook)
+api --> sia : consulta el documento
+api --> mensajeria : envía notificaciones\nSMTP
+@enduml
