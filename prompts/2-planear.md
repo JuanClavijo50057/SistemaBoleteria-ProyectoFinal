@@ -1,6 +1,6 @@
 # Fase 2: Planear
 
-Entrada: `AGENTS.md`, `docs/arquitectura.md`, los ADR que nombra su índice (§7) en `docs/adr/`, `docs/vistas/01-logica.md`, `docs/vistas/03-desarrollo.md` y el `spec.md` de la funcionalidad indicada.
+Entrada: `AGENTS.md`, `docs/arquitectura.md`, los ADR que nombra su índice (§6) en `docs/adr/`, `docs/vistas/01-logica.md`, `docs/vistas/03-desarrollo.md` y el `spec.md` de la funcionalidad indicada.
 
 Produce `plan.md` con estas secciones:
 

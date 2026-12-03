@@ -6,10 +6,10 @@
 
 ## Fuentes de verdad
 
-- `docs/arquitectura.md`: mapa de la arquitectura (estilo y regla de dependencia, stack, resolución de drivers, vistas, deuda técnica en §6 e índice de ADR en §7). Se lee primero.
+- `docs/arquitectura.md`: mapa de la arquitectura (estilo y regla de dependencia, stack, resolución de drivers, vistas, índice de ADR en §6, contexto en §7, casos de uso primarios en §8 y deuda técnica en §9). Se lee primero.
 - `docs/vision.md`: objetivos (OB), restricciones (RT), reglas de negocio (RN, §5) y supuestos (S).
 - `docs/drivers.md`: catálogo de casos de uso (CU, §2), prioridad (§3), casos primarios (§4), escenarios de calidad (QA, §5) y preocupaciones (AC, §7).
-- `docs/adr/`: decisiones ADR-001 a ADR-010. El número válido de un ADR es el del índice de `arquitectura.md` §7, que coincide con los archivos (la tabla de drivers.md §7 tiene numeración desactualizada).
+- `docs/adr/`: decisiones ADR-001 a ADR-010. El índice está en `arquitectura.md` §6.
 - `docs/vistas/`: 4+1. Las más usadas: `01-logica.md` (entidades y estados), `03-desarrollo.md` (capas, rutas, puertos, adaptadores y vista de usos) y `05-escenarios.md` (índice de secuencias en `docs/diagramas/secuencias/`).
 - `specs/NNN-nombre/`: una carpeta por caso de uso, con `spec.md`, `plan.md`, `tasks.md` y `validacion.md`. NNN es el número del CU (CU-08 → `specs/008-reservar-boletas/`); el nombre exacto está en la columna "Se especifica en" de drivers.md §2.
 - Si el código contradice una especificación, gana la especificación.
@@ -63,5 +63,5 @@
 - El agente no hace commits ni push. La persona revisa el cambio y hace el commit con el CU y la tarea en el mensaje (por ejemplo, `CU-08 T-03: ...`). Si el comportamiento cambia, `spec.md` se actualiza en el mismo commit.
 - No inventar requisitos: lo que no esté en `spec.md` se pregunta.
 - Si un cambio rompe la regla de dependencia o contradice un ADR: avisar y detenerse. Se corrige el código o se escribe un ADR nuevo; nunca se deja la contradicción.
-- Si una solución deja deuda técnica (un atajo, algo simulado, algo pendiente), decirlo al terminar para que la persona la registre en `arquitectura.md` §6.
+- Si una solución deja deuda técnica (un atajo, algo simulado, algo pendiente), decirlo al terminar para que la persona la registre en `arquitectura.md` §9.
 - No modificar archivos de `docs/` salvo que la persona lo pida.

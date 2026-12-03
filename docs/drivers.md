@@ -146,17 +146,17 @@ Las restricciones RT-01 a RT-05 y RN-01 a RN-05 son las de `docs/vision.md` §5 
 
 | ID | Preocupación | Drivers relacionados | Se decide en |
 | :--- | :--- | :--- | :--- |
-| **AC-01** | Estilo arquitectónico: hexagonal frente a Clean Architecture. | RT-01, RT-02, QA-02, QA-03, QA-13 | ADR-001 (propuesto) |
+| **AC-01** | Estilo arquitectónico: hexagonal frente a Clean Architecture. | RT-01, RT-02, QA-02, QA-03, QA-13 | ADR-001 |
 | **AC-02** | Tecnología de backend. | RT-07, QA-01, QA-09 | ADR-002 |
 | **AC-03** | Tecnología de frontend para las dos interfaces web. | RT-05, RT-07, QA-09 | ADR-003 |
 | **AC-04** | Motor de base de datos relacional. | RT-03, RT-07, QA-01 | ADR-004 |
-| **AC-05** | Modelo de integración con las pasarelas: puerto, estados aprobado, rechazado y pendiente, confirmación tardía, reembolso y al menos dos adaptadores intercambiables. | OB-04, R-02, QA-02, QA-06, QA-07 | ADR-005 |
-| **AC-06** | Persistencia y concurrencia: modelo relacional, transacciones y bloqueo para no vender sobre el cupo. | OB-01, R-01, RT-03, QA-01 | ADR-006 |
-| **AC-07** | Tiempo y expiración: puerto de reloj con dos implementaciones y expiración al consultar y de forma periódica. | OB-05, RT-04, S-05, R-04, QA-04, QA-05 | ADR-007 |
-| **AC-08** | Selección de adaptadores por configuración (pasarela, mensajería, SIA, reloj) en un punto de composición. | RT-02, QA-02, QA-03 | ADR-001 y vista de desarrollo |
-| **AC-09** | Servicios externos detrás de puertos: SIA, mensajería, generación de QR y de códigos aleatorios. | RT-01, R-03, QA-10, QA-13 | ADR-001 y vista de desarrollo |
+| **AC-05** | Modelo de integración con las pasarelas: puerto, estados aprobado, rechazado y pendiente, confirmación tardía, reembolso y al menos dos adaptadores intercambiables. | OB-04, R-02, QA-02, QA-06, QA-07 | ADR-006 (modelo) y ADR-007 (adaptadores concretos) |
+| **AC-06** | Persistencia y concurrencia: modelo relacional, transacciones y bloqueo para no vender sobre el cupo. | OB-01, R-01, RT-03, QA-01 | ADR-005 |
+| **AC-07** | Tiempo y expiración: puerto de reloj con dos implementaciones y expiración al consultar y de forma periódica. | OB-05, RT-04, S-05, R-04, QA-04, QA-05 | ADR-008 |
+| **AC-08** | Selección de adaptadores por configuración (pasarela, mensajería, SIA, reloj) en un punto de composición. | RT-02, QA-02, QA-03 | ADR-009 y vista de desarrollo |
+| **AC-09** | Servicios externos detrás de puertos: SIA, mensajería, generación de QR y de códigos aleatorios. | RT-01, R-03, QA-10, QA-13 | ADR-001, ADR-007, ADR-010 y vista de desarrollo |
 | **AC-10** | Tolerancia a fallas de sistemas externos: SIA sin respuesta y falla de mensajería. | S-06, S-07, QA-11, QA-12 | `plan.md` de CU-09 y CU-13 |
-| **AC-11** | Identificación del comprador por documento y conservación de sus datos de contacto. | RN-02, S-09 | Modelo de datos en ADR-006 |
+| **AC-11** | Identificación del comprador por documento y conservación de sus datos de contacto. | RN-02, S-09 | ADR-005 |
 | **AC-12** | Control de acceso del organizador. | S-03, RT-05 | `plan.md` de CU-01 |
 | **AC-13** | Trazabilidad: mismos IDs en drivers, specs, issues y commits, y regla de dependencia en cada pull request. | RT-08, RT-09, QA-13 | `AGENTS.md` y lista de verificación de revisión |
 

@@ -25,7 +25,7 @@ Reglas:
 - Para la regla de dependencia, mostrar la búsqueda de imports que se ejecutó y su resultado.
 - No dar un escenario por cumplido sin evidencia.
 - Si algo no coincide, informarlo; no corregirlo en esta fase.
-- Si se encuentra deuda técnica que no está en `docs/arquitectura.md` §6, listarla al final para que la persona la registre.
+- Si se encuentra deuda técnica que no está en `docs/arquitectura.md` §9, listarla al final para que la persona la registre.
 - Al terminar, detenerse: la persona verifica la evidencia.
 
 Revisión de la persona: el gerente de calidad y proceso revisa el `validacion.md`.

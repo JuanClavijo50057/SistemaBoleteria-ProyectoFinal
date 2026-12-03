@@ -12,7 +12,7 @@ En esta primera fase el objetivo es consolidar la documentación base del proyec
 El sistema adopta **Clean Architecture** (`ADR-001`) como estilo arquitectónico principal:
 
 - **Núcleo (`domain` y `application`):** Contiene las entidades, reglas de negocio y casos de uso, así como los puertos (interfaces) hacia el exterior. No depende de frameworks web, bases de datos, pasarelas, reloj del sistema ni librerías de infraestructura.
-- **Capa externa (`adapters`, composición y vistas web):** Implementa los puertos mediante adaptadores concretos, expone la interfaz web y ensambla las dependencias en un punto único de composición (*Composition Root*).
+- **Capa externa (`infraestructura`, composición y vistas web):** Implementa los puertos mediante adaptadores concretos, expone la interfaz web y ensambla las dependencias en un punto único de composición (*Composition Root*).
 - **Regla de dependencia:** Las dependencias apuntan exclusivamente hacia adentro (hacia el núcleo). Ningún archivo del núcleo puede importar código de frameworks, adaptadores o infraestructura, lo cual debe verificarse en cada *pull request*.
 
 ## 3. Stack tecnológico y configuración
@@ -38,12 +38,7 @@ Las vistas y diagramas de secuencia se documentan de forma modular en `docs/vist
 - **Vista física / despliegue:** Nodos y componentes en ejecución (navegador con HTML/CSS/JS, servidor FastAPI, base de datos en Supabase y servicios externos).
 - **Diagramas de secuencia de casos de uso primarios:** Secuencias detalladas para los casos de uso primarios del sistema.
 
-## 6. Deuda técnica inicial aceptada
-- **Simulación del SIA y entorno de pruebas:** Se utiliza un SIA simulado y entornos de prueba de pasarelas/mensajería en lugar de integraciones productivas institucionales, lo cual deberá mantenerse acotado tras su puerto para facilitar pruebas y demostraciones.
-- **Arquitectura frontend sin framework SPA:** Usar HTML + CSS + JS directo agiliza la implementación inicial, pero exige disciplina de organización de archivos y estados en el cliente conforme crezcan las vistas en Iteración 2.
-- **Aplazamiento de artefactos SDD (`spec.md`, `plan.md`, `tasks.md`) e implementación a Iteración 2:** La Iteración 1 cierra con la base documental y estructural lista, trasladando la especificación detallada por caso de uso y la construcción del código a la siguiente iteración.
-
-## 7. Índice de ADRs
+## 6. Índice de ADRs
 - `ADR-001`: Estilo arquitectónico — Clean Architecture.
 - `ADR-002`: Tecnología de backend — FastAPI.
 - `ADR-003`: Tecnología de frontend — HTML + CSS + JavaScript.
@@ -54,3 +49,28 @@ Las vistas y diagramas de secuencia se documentan de forma modular en `docs/vist
 - `ADR-008`: Tiempo y expiración — Puerto de reloj, expiración al consultar/periódica y cierre al inicio del evento.
 - `ADR-009`: Configuración y composición de adaptadores — Variables de entorno y punto único de composición.
 - `ADR-010`: Emisión de boletas — Código aleatorio no consecutivo y generación de QR detrás de puertos.
+
+## 7. Contexto del sistema
+Detalle en [`contexto.md`](contexto.md) (nivel 1 de C4).
+
+- **Personas:** comprador (estudiante, egresado o público general, sin contraseña) y organizador (credenciales precargadas, S-03), cada uno con su interfaz web sobre el mismo núcleo (RT-05).
+- **Sistemas externos:** pasarela de pago (Mercado Pago Colombia o Wompi, con confirmación tardía por webhook), SIA (simulado, S-04) y servicio de mensajería (SMTP o simulado). Todos quedan fuera del núcleo y se conectan por puertos (`ADR-001`, `ADR-006`, `ADR-007`).
+
+## 8. Casos de uso primarios y escenarios
+Los casos de uso que más condicionan la arquitectura están en `drivers.md` §4 y sus secuencias en [`vistas/05-escenarios.md`](vistas/05-escenarios.md):
+
+| Caso de uso | Escenarios de calidad | ADR |
+|-------------|-----------------------|-----|
+| CU-08 Reservar boletas | QA-01, QA-04, QA-05 | `ADR-005`, `ADR-008` |
+| CU-09 Calcular tarifa diferencial | QA-08, QA-11 | `ADR-007` |
+| CU-10 Pagar reserva | QA-02, QA-05, QA-06 | `ADR-006`, `ADR-007`, `ADR-008` |
+| CU-11 Procesar confirmación tardía de pago | QA-06, QA-07 | `ADR-005`, `ADR-006`, `ADR-008` |
+| CU-13 Notificar al comprador (con CU-12) | QA-03, QA-10, QA-12 | `ADR-007`, `ADR-009`, `ADR-010` |
+| CU-15 Expirar reservas vencidas | QA-04 | `ADR-005`, `ADR-008` |
+
+QA-13 (regla de dependencia) no tiene secuencia: se verifica en la revisión de cada *pull request*.
+
+## 9. Deuda técnica aceptada
+- **Simulación del SIA y entorno de pruebas:** Se utiliza un SIA simulado y entornos de prueba de pasarelas/mensajería en lugar de integraciones productivas institucionales, lo cual deberá mantenerse acotado tras su puerto para facilitar pruebas y demostraciones.
+- **Arquitectura frontend sin framework SPA:** Usar HTML + CSS + JS directo agiliza la implementación inicial, pero exige disciplina de organización de archivos y estados en el cliente conforme crezcan las vistas en Iteración 2.
+- **Aplazamiento de artefactos SDD (`spec.md`, `plan.md`, `tasks.md`) e implementación a Iteración 2:** La Iteración 1 cierra con la base documental y estructural lista, trasladando la especificación detallada por caso de uso y la construcción del código a la siguiente iteración.
