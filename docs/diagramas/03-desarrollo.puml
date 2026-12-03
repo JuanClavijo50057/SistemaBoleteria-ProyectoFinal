@@ -1,0 +1,129 @@
+@startuml desarrollo
+title Vista de desarrollo: capas de Clean Architecture de la API de boletería (ADR-001)
+left to right direction
+skinparam linetype ortho
+hide empty members
+
+class "Composition Root\nlee .env (ADR-009)" as composicion
+
+package "infraestructura: adaptadores de entrada (FastAPI, ADR-002)" as entrada {
+    class RouterAdministracion
+    class RouterComprador
+    class WebhookPasarela
+    class TareaExpiracion
+}
+
+package "application: casos de uso" as casos {
+    package "Administración" as admin {
+        class IniciarSesionOrganizador <<CU-01>>
+        class RegistrarEditarEvento <<CU-02>>
+        class GestionarLocalidades <<CU-03>>
+        class PublicarEvento <<CU-04>>
+        class CancelarEvento <<CU-05>>
+        class ConsultarVentasEvento <<CU-06>>
+    }
+
+    package "Compra" as compra {
+        class ConsultarCartelera <<CU-07>>
+        class ReservarBoletas <<CU-08>>
+        class CalcularTarifa <<CU-09>>
+        class PagarReserva <<CU-10>>
+        class ProcesarConfirmacionTardia <<CU-11>>
+        class EmitirBoletas <<CU-12>>
+        class NotificarComprador <<CU-13>>
+        class ReenviarBoletas <<CU-14>>
+    }
+
+    package "Sistema" as sistemaCU {
+        class ExpirarReservas <<CU-15>>
+        class ReembolsarPago <<CU-16>>
+    }
+}
+
+package "application/puertos" as puertos {
+    interface RepositorioEvento
+    interface RepositorioLocalidad
+    interface RepositorioComprador
+    interface RepositorioReserva
+    interface RepositorioBoleta
+    interface RepositorioPago
+
+    note "Cada Repositorio*: buscarPorId, obtenerTodos,\nguardar y eliminar" as notaRepos
+
+    interface PasarelaPago <<ADR-006>> {
+        + cobrar(reservaId: String, monto: Dinero, claveIdempotencia: String): EstadoPago
+        + consultar(referenciaExterna: String): EstadoPago
+        + reembolsar(referenciaExterna: String, monto: Dinero): void
+    }
+
+    interface ServicioMensajeria <<ADR-007>> {
+        + enviar(correo: String, celular: String, mensaje: String, adjuntos: List<byte[]>): void
+    }
+
+    interface ConsultaAcademica <<ADR-007>> {
+        + consultarVinculo(documento: String): VinculoAcademico
+    }
+
+    interface Reloj <<ADR-008>> {
+        + ahora(): Instant
+    }
+
+    interface GeneradorBoleta <<ADR-010>> {
+        + generarCodigo(): String
+        + generarImagenQR(codigo: String): byte[]
+    }
+}
+
+package "domain" as dominio {
+    class "Entidades y reglas\n(ver 01-logica.puml)" as entidades
+}
+
+package "infraestructura: adaptadores de salida" as salida {
+    class "Repositorios Supabase\n(uno por repositorio, ADR-004, ADR-005)" as repos
+    class AdaptadorMercadoPago
+    class AdaptadorWompi
+    class MensajeriaSMTP
+    class MensajeriaSimulada
+    class SIASimulado
+    class RelojSistema
+    class RelojControlable
+    class "GeneradorBoletaQR\n(token aleatorio seguro + qrcode)" as generador
+}
+
+' ---- Composición: arma todo según .env ----
+composicion --> entrada : crea los adaptadores según .env y los inyecta
+
+' ---- Entrada hacia los casos de uso ----
+RouterAdministracion --> admin
+RouterComprador --> compra
+WebhookPasarela --> ProcesarConfirmacionTardia
+TareaExpiracion --> ExpirarReservas
+
+' ---- Casos de uso hacia puertos y dominio ----
+casos --> puertos : usa
+casos --> dominio : usa
+puertos ..> dominio
+
+' ---- Los adaptadores implementan los puertos ----
+RepositorioEvento <|.. repos
+RepositorioLocalidad <|.. repos
+RepositorioComprador <|.. repos
+RepositorioReserva <|.. repos
+RepositorioBoleta <|.. repos
+RepositorioPago <|.. repos
+PasarelaPago <|.. AdaptadorMercadoPago
+PasarelaPago <|.. AdaptadorWompi
+ServicioMensajeria <|.. MensajeriaSMTP
+ServicioMensajeria <|.. MensajeriaSimulada
+ConsultaAcademica <|.. SIASimulado
+Reloj <|.. RelojSistema
+Reloj <|.. RelojControlable
+GeneradorBoleta <|.. generador
+
+legend right
+    Flecha continua: usa / depende de
+    Flecha punteada con triángulo: implementa el puerto
+    Se lee de izquierda a derecha; las dependencias solo apuntan hacia adentro:
+    infraestructura -> application -> domain
+endlegend
+@enduml

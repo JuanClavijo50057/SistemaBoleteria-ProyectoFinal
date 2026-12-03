@@ -1,0 +1,49 @@
+@startuml fisica
+title Vista física: despliegue del Sistema de Boletería
+top to bottom direction
+skinparam nodesep 100
+skinparam ranksep 100
+
+node "Equipo del comprador\n<<navegador web>>" as pcComprador {
+    component "Interfaz web del comprador\n[HTML + CSS + JS]" as webComprador
+}
+
+node "Equipo del organizador\n<<navegador web>>" as pcOrganizador {
+    component "Interfaz web del organizador\n[HTML + CSS + JS]" as webOrganizador
+}
+
+node "Servidor de aplicación\n<<ubicación por definir>>" as servidor {
+    component "API de boletería\n[Python, FastAPI, Uvicorn]\nsirve también las páginas estáticas" as api
+    component "Tarea periódica de expiración\n(mismo proceso)" as tarea
+    component "SIA simulado\n(datos de prueba)" as sia
+    file ".env\n(selección de adaptadores\ny credenciales, ADR-009)" as env
+}
+
+cloud "Supabase\n<<DBaaS en la nube>>" as supabase {
+    database "PostgreSQL" as db
+}
+
+cloud "Pasarelas de pago\n<<sandbox>>" as pasarelas {
+    component "Mercado Pago Colombia" as mp
+    component "Wompi" as wompi
+}
+
+cloud "Servidor de correo\n<<SMTP>>" as smtp
+
+webComprador --> api : JSON / HTTPS
+webOrganizador --> api : JSON / HTTPS
+api --> env : lee al arrancar
+tarea --> api : invoca CU-15
+api --> sia : llamada en proceso
+api --> db : SQL sobre TLS
+api <--> mp : cobro y webhook\nHTTPS (si está activa)
+api <--> wompi : cobro y webhook\nHTTPS (si está activa)
+api --> smtp : SMTP\n(o mensajería simulada en consola)
+
+legend right
+    Solo una pasarela está activa a la vez,
+    según la variable de entorno (ADR-009).
+    La ubicación del Servidor de aplicación
+    no está definida en los documentos.
+endlegend
+@enduml

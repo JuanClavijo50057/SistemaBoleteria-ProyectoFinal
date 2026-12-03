@@ -1,0 +1,61 @@
+@startuml cu10
+title CU-10 Pagar reserva (cumple QA-02, QA-05 y QA-06; ADR-006, ADR-007, ADR-008)
+
+actor Comprador
+participant "Interfaz web\ndel comprador" as Web
+participant "RouterComprador" as Router
+participant "PagarReserva\n<<CU-10>>" as CU10
+participant "Reloj\n<<puerto>>" as Reloj
+participant "Repositorios\n(Supabase)" as Repo
+participant "PasarelaPago\n<<puerto>>\n(Mercado Pago o Wompi)" as Pasarela
+participant "EmitirBoletas\n<<CU-12>>" as CU12
+
+Comprador -> Web : confirma el pago de su reserva
+Web -> Router : POST /reservas/{id}/pagos (JSON / HTTPS)
+Router -> CU10 : ejecutar(reservaId)
+
+CU10 -> Reloj : ahora()
+Reloj --> CU10 : instante actual
+CU10 -> CU10 : usa ExpirarReservas (CU-15) para vencer\nantes las reservas con expiraEn <= ahora
+CU10 -> Repo : obtiene Reserva, Evento y pagos de la reserva
+
+break la reserva no está vigente, la venta está cerrada o la reserva no tiene total (SIA)
+  CU10 --> Router : error con el motivo
+  Router --> Web : 409
+  Web --> Comprador : muestra el motivo
+end
+
+break la reserva ya tiene un pago PENDIENTE o APROBADO
+  CU10 --> Router : error "pago en verificación"
+  Router --> Web : 409
+  Web --> Comprador : "espere la respuesta de la pasarela"
+  note across : 0 cobros duplicados sobre una misma reserva: cumple QA-06
+end
+
+CU10 -> Repo : registra Pago PENDIENTE con clave de idempotencia (ADR-006)
+CU10 -> Pasarela : cobrar(reservaId, total, claveIdempotencia)
+note right : Fuera de cualquier bloqueo de fila (ADR-005).\nEl adaptador traduce la respuesta del proveedor\na APROBADO, RECHAZADO o PENDIENTE.
+Pasarela --> CU10 : estado del pago
+
+alt APROBADO
+  CU10 -> Repo : en una transacción: Pago APROBADO y Reserva PAGADA
+  CU10 -> CU12 : ejecutar(reserva)
+  note right : Emite las boletas con QR y las notifica\n(CU-12 y cu13-notificar-comprador)
+  CU10 --> Router : Pago aprobado
+  Router --> Web : 200
+  Web --> Comprador : "pago aprobado; sus boletas fueron enviadas"
+else RECHAZADO
+  CU10 -> Repo : Pago RECHAZADO; la Reserva sigue VIGENTE
+  CU10 --> Router : Pago rechazado
+  Router --> Web : 200
+  Web --> Comprador : "pago rechazado; puede intentar de nuevo dentro del plazo"
+else PENDIENTE
+  CU10 -> Repo : guarda la referencia externa del Pago PENDIENTE
+  CU10 --> Router : Pago pendiente
+  Router --> Web : 202 Aceptado
+  Web --> Comprador : "pago en verificación"
+  note right : La respuesta llega después por webhook\n(cu11-confirmacion-tardia)
+end
+
+note across : La pasarela se cambia por la variable de entorno; el caso de uso solo conoce el puerto: cumple QA-02
+@enduml

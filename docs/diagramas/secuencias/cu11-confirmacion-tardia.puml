@@ -1,0 +1,50 @@
+@startuml cu11
+title CU-11 Procesar confirmación tardía de pago (cumple QA-06 y QA-07; ADR-005, ADR-006, ADR-008)
+
+participant "Pasarela de pago\n(Mercado Pago o Wompi)" as Proveedor
+participant "WebhookPasarela" as Webhook
+participant "ProcesarConfirmacionTardia\n<<CU-11>>" as CU11
+participant "Reloj\n<<puerto>>" as Reloj
+participant "Repositorios\n(Supabase)" as Repo
+participant "EmitirBoletas\n<<CU-12>>" as CU12
+participant "ReembolsarPago\n<<CU-16>>" as CU16
+
+Proveedor -> Webhook : POST /webhooks/pasarela (HTTPS)
+Webhook -> Webhook : el adaptador traduce el mensaje a\nreferenciaExterna y EstadoPago (ADR-006)
+Webhook -> CU11 : ejecutar(referenciaExterna, resultado)
+CU11 -> Repo : busca el Pago por referencia externa
+
+break el Pago ya no está PENDIENTE (mensaje repetido)
+  CU11 --> Webhook : sin cambios
+  Webhook --> Proveedor : 200
+  note across : Idempotencia por referencia: un mensaje repetido no duplica boletas ni reembolsos (QA-06)
+end
+
+alt resultado RECHAZADO
+  CU11 -> Repo : Pago RECHAZADO; si la reserva sigue vigente, el comprador puede reintentar
+else resultado APROBADO
+  CU11 -> Reloj : ahora()
+  Reloj --> CU11 : instante actual
+  CU11 -> Repo : abre transacción y bloquea la fila de la localidad (ADR-005)
+  CU11 -> Repo : obtiene Reserva, Evento y Localidad
+
+  alt la reserva sigue vigente
+    CU11 -> Repo : Pago APROBADO y Reserva PAGADA
+    CU11 -> Repo : confirma la transacción
+    CU11 -> CU12 : ejecutar(reserva)
+  else la reserva venció, hay cupo, el evento no ha iniciado y no está cancelado
+    CU11 -> Repo : vuelve a apartar el cupo, Pago APROBADO y Reserva PAGADA
+    CU11 -> Repo : confirma la transacción
+    CU11 -> CU12 : ejecutar(reserva)
+  else no hay cupo, el evento ya inició o fue cancelado
+    CU11 -> Repo : Pago APROBADO y confirma la transacción
+    CU11 -> CU16 : ejecutar(pagoId)
+    note right : Pide el reembolso a la pasarela fuera del bloqueo,\nmarca el Pago REEMBOLSADO y notifica al comprador
+  end
+end
+
+CU11 --> Webhook : procesado
+Webhook --> Proveedor : 200
+
+note across : 100 % de las confirmaciones tardías resueltas: ningún cobro queda sin boleta ni reembolso. Cumple QA-07
+@enduml

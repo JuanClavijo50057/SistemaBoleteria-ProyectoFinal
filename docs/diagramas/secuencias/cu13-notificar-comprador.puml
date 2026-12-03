@@ -1,0 +1,35 @@
+@startuml cu13
+title CU-13 Notificar al comprador (cumple QA-03 y QA-12; ADR-007, ADR-009, ADR-010)
+
+participant "PagarReserva <<CU-10>>\no ProcesarConfirmacionTardia <<CU-11>>" as Origen
+participant "EmitirBoletas\n<<CU-12>>" as CU12
+participant "GeneradorBoleta\n<<puerto>>" as Generador
+participant "NotificarComprador\n<<CU-13>>" as CU13
+participant "Repositorios\n(Supabase)" as Repo
+participant "ServicioMensajeria\n<<puerto>>\n(SMTP o simulado)" as Mensajeria
+actor Comprador
+
+Origen -> CU12 : ejecutar(reserva)
+loop por cada cupo de la reserva
+  CU12 -> Generador : generarCodigo()
+  Generador --> CU12 : código aleatorio, no consecutivo
+  CU12 -> Generador : generarImagenQR(codigo)
+  Generador --> CU12 : imagen QR
+end
+CU12 -> Repo : guarda las Boletas EMITIDAS (código único en la base de datos)
+CU12 -> CU13 : enviarBoletas(compradorId, boletas)
+
+CU13 -> Repo : obtiene el correo y celular registrados (S-09)
+CU13 -> Mensajeria : enviar(correo, celular, mensaje, imágenes QR)
+
+alt envío exitoso
+  Mensajeria --> CU13 : enviado
+  Mensajeria ->> Comprador : boletas con su QR
+else falla el servicio de mensajería
+  Mensajeria --> CU13 : error
+  CU13 -> CU13 : registra la falla; las boletas siguen EMITIDAS
+  note right : El comprador puede pedir el reenvío con su\ncorreo o documento (CU-14); siempre se envía\na los datos registrados (S-07)
+end
+
+note across : 0 boletas perdidas por fallas de mensajería: cumple QA-12.\nCambiar SMTP por otro servicio = nuevo adaptador + variable de entorno: cumple QA-03
+@enduml
