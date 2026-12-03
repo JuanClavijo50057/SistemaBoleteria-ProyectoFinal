@@ -23,17 +23,17 @@ El sistema adopta **Clean Architecture** (`ADR-001`) como estilo arquitectónico
 
 ## 4. Resolución de drivers, reglas y flujos clave
 - **Persistencia, identidad y concurrencia (`ADR-005`):** Uso de transacciones relacionales ACID con bloqueo pesimista a nivel de fila/localidad en PostgreSQL para evitar sobreventas ante reservas/pagos concurrentes, manteniendo llamadas externas fuera de bloqueos prolongados. El comprador se identifica por su documento de identidad (sin contraseña), conservando sus datos de contacto y respetando el límite máximo de 4 boletas por evento y documento.
-- **Modelo de integración con pasarelas (`ADR-006`):** Puerto único de pasarela con estados canónicos (**APROBADO**, **RECHAZADO**, **PENDIENTE**), control de idempotencia por intento/referencia, bloqueo de nuevos intentos conflictivos mientras exista un pago pendiente o aprobado sobre la reserva y reembolso automático cuando llegue una confirmación aprobada sobre una reserva vencida o cancelada.
+- **Modelo de integración con pasarelas (`ADR-006`):** Puerto único de pasarela con estados canónicos (**APROBADO**, **RECHAZADO**, **PENDIENTE**), control de idempotencia por intento/referencia, bloqueo de nuevos intentos conflictivos mientras exista un pago pendiente o aprobado sobre la reserva y, cuando llegue una confirmación aprobada sobre una reserva vencida, confirmación de la compra si todavía hay cupo o reembolso automático si no lo hay, si el evento ya inició o si fue cancelado.
 - **Pasarelas concretas, mensajería y SIA (`ADR-007`):** **Mercado Pago Colombia** y **Wompi** como pasarelas intercambiables por configuración; **correo electrónico gratuito (SMTP / plan gratuito)** junto con un **adaptador simulado** para notificación/entrega de boletas; y un **adaptador SIA simulado** con datos controlados de estudiantes y egresados para el cálculo de tarifas diferenciales.
 - **Tiempo y expiración (`ADR-008`):** Puerto de reloj con adaptadores de **reloj del sistema** y **reloj controlable** (para pruebas deterministas), combinando expiración al consultar/reservar/confirmar con un proceso periódico para reservas de 10 minutos y el cierre de venta al inicio del evento.
 - **Emisión de boletas (`ADR-010`):** Generación de código único aleatorio no consecutivo y generación local gratuita de código/imagen QR detrás de un puerto en la capa externa.
 
 ## 5. Vistas arquitectónicas y diagramas de secuencia
-Las vistas y diagramas de secuencia se documentan de forma modular en `docs/vistas/`:
+El contexto está en `docs/contexto.md`, las vistas en `docs/vistas/` y sus diagramas en `docs/diagramas/` (las secuencias en `docs/diagramas/secuencias/`):
 
-- **Vista de contexto:** Relación del sistema con organizador, comprador, reloj, base de datos relacional (Supabase), pasarelas de pago, SIA simulado, mensajería y emisión de QR.
-- **Vista lógica:** Estructura del núcleo (entidades, reglas, casos de uso y puertos) y su relación con las interfaces web.
-- **Vista de desarrollo:** Organización de carpetas/módulos y dirección de dependencias entre capas.
+- **Vista de contexto:** El sistema como caja negra, con el comprador, el organizador y tres sistemas externos: pasarela de pago, SIA y servicio de mensajería.
+- **Vista lógica:** Modelo de dominio: entidades, relaciones, reglas y estados.
+- **Vista de desarrollo:** Capas, casos de uso, puertos, adaptadores y dirección de las dependencias.
 - **Vista de procesos:** Coordinación en tiempo de ejecución de concurrencia/bloqueos, expiración de 10 minutos, estados de pago, confirmaciones tardías con reembolso y cierre al inicio del evento.
 - **Vista física / despliegue:** Nodos y componentes en ejecución (navegador con HTML/CSS/JS, servidor FastAPI, base de datos en Supabase y servicios externos).
 - **Diagramas de secuencia de casos de uso primarios:** Secuencias detalladas para los casos de uso primarios del sistema.
@@ -72,5 +72,6 @@ QA-13 (regla de dependencia) no tiene secuencia: se verifica en la revisión de 
 
 ## 9. Deuda técnica aceptada
 - **Simulación del SIA y entorno de pruebas:** Se utiliza un SIA simulado y entornos de prueba de pasarelas/mensajería en lugar de integraciones productivas institucionales, lo cual deberá mantenerse acotado tras su puerto para facilitar pruebas y demostraciones.
+- **Descuento académico por documento no verificado (R-05):** como el comprador no se autentica, cualquier persona puede digitar el documento de un estudiante o egresado y obtener el descuento. El sistema solo consulta al SIA por documento; queda como punto a validar con el docente.
 - **Arquitectura frontend sin framework SPA:** Usar HTML + CSS + JS directo agiliza la implementación inicial, pero exige disciplina de organización de archivos y estados en el cliente conforme crezcan las vistas en Iteración 2.
 - **Aplazamiento de artefactos SDD (`spec.md`, `plan.md`, `tasks.md`) e implementación a Iteración 2:** La Iteración 1 cierra con la base documental y estructural lista, trasladando la especificación detallada por caso de uso y la construcción del código a la siguiente iteración.

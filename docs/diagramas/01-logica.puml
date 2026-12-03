@@ -165,6 +165,6 @@ skinparam linetype ortho
         Comprador "1" -- "*" Reserva
         Boleta "1..4" -- "1" Reserva
         Boleta "1..*" -- "1" Localidad
-        Pago "1" -- "1" Reserva
+        Pago "0..*" -- "1" Reserva
     }
 @enduml

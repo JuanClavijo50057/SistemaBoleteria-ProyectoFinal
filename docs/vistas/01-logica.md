@@ -4,7 +4,7 @@
 
 ## 1. Presentación principal
 
-Muestra los conceptos del negocio (eventos, localidades, compradores, reservas, pagos y boletas) y cómo se relacionan. Estas clases viven en `domain/`, el centro de Clean Architecture (ADR-001), y no dependen de FastAPI, de Supabase ni de ningún proveedor. Las multiplicidades guardan reglas del negocio: `1..4` boletas por reserva (RN-02) y `1..*` localidades por evento. Los casos de uso y los puertos no están aquí: se ven en la [vista de desarrollo](03-desarrollo.md).
+Muestra los conceptos del negocio (eventos, localidades, compradores, reservas, pagos y boletas) y cómo se relacionan. Estas clases viven en `domain/`, el centro de Clean Architecture (ADR-001), y no dependen de FastAPI, de Supabase ni de ningún proveedor. Las multiplicidades guardan reglas del negocio: `1..4` boletas por reserva (RN-02), `1..*` localidades por evento y `0..*` pagos por reserva, porque un pago rechazado permite reintentar. Los casos de uso y los puertos no están aquí: se ven en la [vista de desarrollo](03-desarrollo.md).
 
 Diagrama: [diagramas/01-logica.puml](../diagramas/01-logica.puml)
 
