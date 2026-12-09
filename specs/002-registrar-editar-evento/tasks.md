@@ -67,14 +67,14 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Definir id, tipo, nombre, fecha, horaInicio, lugar y estado; sin dependencias HTTP.
 
-- [ ] T-10 Implementar registro en RegistrarEditarEvento
+- [x] T-10 Implementar registro en RegistrarEditarEvento
       Archivos: `src/application/registrar_editar_evento.py`
       Escenarios: E01, E03, E05, E06, E07
       Depende de: T-03, T-04, T-05, T-06, T-07, T-08, T-09
       Estimación: 2 h
       Alcance: Inyectar los puertos, validar el tipo, generar UUID textual en aplicación, obtener ahora y crear el evento BORRADOR sin localidades. Guardar solo tras validar; devolver DTO de salida.
 
-- [ ] T-11 Completar recuperación y edición en RegistrarEditarEvento
+- [x] T-11 Completar recuperación y edición en RegistrarEditarEvento
       Archivos: `src/application/registrar_editar_evento.py`
       Escenarios: E02, E04, E06, E08, E09
       Depende de: T-10
@@ -88,7 +88,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Registrar fastapi, uvicorn, psycopg[binary], python-dotenv y tzdata con versiones comprobadas en el entorno de implementación. No agregar ORM ni otras librerías.
 
-- [ ] T-13 Proteger archivos locales y secretos
+- [x] T-13 Proteger archivos locales y secretos
       Archivos: `.gitignore`
       Escenarios: E06
       Depende de: T-11
