@@ -135,6 +135,7 @@ skinparam linetype ortho
             PAGADA
             VENCIDA
             ANULADA
+            CANCELADA
         }
 
         note right of Tarifa

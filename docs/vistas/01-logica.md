@@ -36,10 +36,11 @@ Ciclo de vida de la Reserva (`EstadoReserva`):
 
 | Estado | Significado | Transiciones válidas |
 |--------|-------------|----------------------|
-| VIGENTE | Cupo apartado por 10 minutos (CU-08) | PAGADA, VENCIDA, ANULADA |
+| VIGENTE | Cupo apartado por 10 minutos (CU-08) | PAGADA, VENCIDA, ANULADA, CANCELADA |
 | PAGADA | El pago fue aprobado y se emitieron las boletas (CU-10, CU-11) | (final) |
 | VENCIDA | Pasaron 10 minutos sin pago aprobado; el cupo se libera (CU-15) | PAGADA, si llega una confirmación tardía, hay cupo y no se superan las 4 boletas ni se repite el descuento (CU-11, ADR-011) |
 | ANULADA | El evento se canceló (CU-05) | (final) |
+| CANCELADA | El comprador la canceló porque el SIA no respondió; libera el cupo (S-06) | (final) |
 
 Ciclo de vida del Pago (`EstadoPago`):
 
@@ -62,7 +63,7 @@ Ciclo de vida del Pago (`EstadoPago`):
 
 ## 4. Comportamiento
 
-Los diagramas de secuencia cambian el estado de los conceptos. [CU-08](../diagramas/secuencias/cu08-reservar-boletas.puml) crea una Reserva VIGENTE y aparta cupo. [CU-09](../diagramas/secuencias/cu09-calcular-tarifa.puml) clasifica al Comprador y fija el total de la Reserva. [CU-10](../diagramas/secuencias/cu10-pagar-reserva.puml) crea el Pago y, si se aprueba, pasa la Reserva a PAGADA. [CU-11](../diagramas/secuencias/cu11-confirmacion-tardia.puml) confirma o reembolsa un Pago PENDIENTE. [CU-13](../diagramas/secuencias/cu13-notificar-comprador.puml) muestra la emisión de las Boletas. [CU-15](../diagramas/secuencias/cu15-expirar-reservas.puml) pasa las Reservas a VENCIDA.
+Los diagramas de secuencia cambian el estado de los conceptos. [CU-08](../diagramas/secuencias/cu08-reservar-boletas.puml) crea una Reserva VIGENTE y aparta cupo. [CU-09](../diagramas/secuencias/cu09-calcular-tarifa.puml) clasifica al Comprador y fija el total de la Reserva; si el SIA no responde y el comprador desiste, la Reserva pasa a CANCELADA. [CU-10](../diagramas/secuencias/cu10-pagar-reserva.puml) crea el Pago y, si se aprueba, pasa la Reserva a PAGADA. [CU-11](../diagramas/secuencias/cu11-confirmacion-tardia.puml) confirma o reembolsa un Pago PENDIENTE. [CU-13](../diagramas/secuencias/cu13-notificar-comprador.puml) muestra la emisión de las Boletas. [CU-15](../diagramas/secuencias/cu15-expirar-reservas.puml) pasa las Reservas a VENCIDA.
 
 ## 5. Vistas relacionadas
 
