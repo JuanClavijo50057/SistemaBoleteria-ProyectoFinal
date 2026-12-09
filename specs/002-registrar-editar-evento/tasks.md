@@ -4,7 +4,7 @@ Entrada: `spec.md` y `plan.md` aprobados de esta carpeta; `AGENTS.md`, `docs/arq
 
 Estado: propuesta para revisión del gerente de planeación. Las estimaciones son horas-persona; todas las tareas tienen un único archivo y un máximo de 4 horas. Los escenarios abreviados E01–E09 corresponden a CU-02-E01–CU-02-E09 de `spec.md`. Revisar si los archivos compartidos ya existen en una rama de trabajo; reutilizarlos sin duplicar componentes.
 
-- [ ] T-01 Definir EstadoEvento
+- [x] T-01 Definir EstadoEvento
       Archivos: `src/domain/estado_evento.py`
       Escenarios: E01, E02, E03, E04, E06
       Depende de: ninguna
