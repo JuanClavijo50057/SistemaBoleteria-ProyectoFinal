@@ -11,28 +11,28 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Definir BORRADOR, PUBLICADO, CANCELADO, FINALIZADO y ELIMINADO. No implementar transiciones de otros CU.
 
-- [ ] T-02 Implementar Evento y sus invariantes
+- [x] T-02 Implementar Evento y sus invariantes
       Archivos: `src/domain/evento.py`
       Escenarios: E01, E02, E04, E05, E06, E07, E08, E09
       Depende de: T-01
       Estimación: 2,5 h
       Alcance: Definir la entidad abstracta y sus datos; validar nombre/lugar, fecha/hora y edición exclusiva en BORRADOR. Interpretar el inicio con America/Bogota, convertir a UTC y comparar estrictamente con ahora recibido. Permitir reconstruir eventos existentes sin exigir que su inicio histórico sea futuro; aplicar la validación temporal al registrar o editar. Conservar las operaciones de consulta del estado e inicio de la vista lógica.
 
-- [ ] T-03 Implementar Concierto
+- [x] T-03 Implementar Concierto
       Archivos: `src/domain/concierto.py`
       Escenarios: E01, E02, E06
       Depende de: T-02
       Estimación: 0,5 h
       Alcance: Crear el tipo concreto Concierto heredando las reglas de Evento, sin duplicarlas.
 
-- [ ] T-04 Implementar ObraTeatro
+- [x] T-04 Implementar ObraTeatro
       Archivos: `src/domain/obra_teatro.py`
       Escenarios: E01, E02, E06
       Depende de: T-02
       Estimación: 0,5 h
       Alcance: Crear el tipo concreto ObraTeatro heredando las reglas de Evento.
 
-- [ ] T-05 Implementar Conferencia
+- [x] T-05 Implementar Conferencia
       Archivos: `src/domain/conferencia.py`
       Escenarios: E01, E02, E06
       Depende de: T-02
