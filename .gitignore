@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Registros
+*.log
