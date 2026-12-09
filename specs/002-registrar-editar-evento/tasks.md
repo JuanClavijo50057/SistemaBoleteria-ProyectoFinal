@@ -39,28 +39,28 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Crear el tipo concreto Conferencia heredando las reglas de Evento.
 
-- [ ] T-06 Definir puerto RepositorioEvento
+- [x] T-06 Definir puerto RepositorioEvento
       Archivos: `src/application/puertos/repositorio_evento.py`
       Escenarios: E01, E02, E04, E06, E08, E09
       Depende de: T-01, T-02
       Estimación: 1 h
       Alcance: Definir buscarPorId, obtenerTodos, guardar y eliminar. Precisar guardar(evento, *, estado_esperado=None): inserción sin estado esperado, actualización condicionada al estado BORRADOR cuando se indica; sin inserción de reemplazo al fallar.
 
-- [ ] T-07 Definir puerto Reloj
+- [x] T-07 Definir puerto Reloj
       Archivos: `src/application/puertos/reloj.py`
       Escenarios: E06, E07, E08
       Depende de: ninguna
       Estimación: 0,5 h
       Alcance: Definir ahora() con retorno de un instante consciente de zona horaria en UTC. Reutilizable en los próximos CU.
 
-- [ ] T-08 Definir DTO EventoEntrada
+- [x] T-08 Definir DTO EventoEntrada
       Archivos: `src/application/dto/evento_entrada.py`
       Escenarios: E01, E02, E05, E06, E09
       Depende de: ninguna
       Estimación: 0,5 h
       Alcance: Definir los cinco datos del evento y el id para edición cuando corresponda; no aceptar estado editable ni depender de Pydantic.
 
-- [ ] T-09 Definir DTO EventoSalida
+- [x] T-09 Definir DTO EventoSalida
       Archivos: `src/application/dto/evento_salida.py`
       Escenarios: E01, E02, E03, E06
       Depende de: T-01
