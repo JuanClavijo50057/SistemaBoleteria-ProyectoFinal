@@ -1,5 +1,5 @@
 @startuml cu08
-title CU-08 Reservar boletas (cumple QA-01, QA-04 y QA-05; ADR-005, ADR-008)
+title CU-08 Reservar boletas (cumple QA-01, QA-04 y QA-05; ADR-005, ADR-008, ADR-011)
 
 actor Comprador
 participant "Interfaz web\ndel comprador" as Web
@@ -19,7 +19,7 @@ Reloj --> CU08 : instante actual
 CU08 -> CU15 : ejecutar()
 note right : Libera antes las reservas vencidas (ADR-008)
 
-CU08 -> Repo : abre transacción y bloquea la fila de la localidad (ADR-005)
+CU08 -> Repo : abre transacción, crea el comprador si no existe\ny bloquea su fila y después la de la localidad (ADR-005, ADR-011)
 CU08 -> Repo : obtiene Evento, Localidad y boletas del comprador en el evento
 
 break la venta está cerrada (ahora >= hora de inicio)
@@ -47,5 +47,5 @@ CU08 --> Router : Reserva
 Router --> Web : 201 Creado
 Web --> Comprador : muestra el total y el tiempo restante (10 min)
 
-note across : Dos compradores sobre el último cupo: el bloqueo de la localidad los atiende en turno;\nel segundo recibe "sin cupo". 0 sobreventas: cumple QA-01
+note across : Dos compradores sobre el último cupo: el bloqueo de la localidad los atiende en turno;\nel segundo recibe "sin cupo". 0 sobreventas: cumple QA-01\nEl bloqueo del comprador atiende en turno sus reservas en localidades distintas: nunca supera 4 boletas (RN-02)
 @enduml

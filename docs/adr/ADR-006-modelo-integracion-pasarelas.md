@@ -1,7 +1,7 @@
 # ADR-006: Modelo de integración con pasarelas de pago — Puerto único, estados y concurrencia/idempotencia
 
 ## Estado
-Aceptado
+Aceptado. Complementado por [ADR-011](ADR-011-limite-boletas-y-descuento-por-comprador.md): una confirmación tardía también se reembolsa si confirmarla superaría el límite de 4 boletas o repetiría el descuento.
 
 ## Contexto
 El sistema de boletería para eventos culturales de la Universidad de Caldas debe integrar pasarelas de pago de forma desacoplada del núcleo mediante un puerto y adaptadores intercambiables por configuración (**OB-04**, **RT-01**, **RT-02**, **AC-05**, **QA-02**). Durante el pago de una reserva (**CU-10**) y la llegada de confirmaciones tardías (**CU-11**), el sistema debe manejar los estados **APROBADO**, **RECHAZADO** y **PENDIENTE**, impedir que un pago pendiente o aprobado genere duplicados o reintentos conflictivos, rechazar pagos de reservas vencidas o canceladas y, cuando una confirmación aprobada llegue después del vencimiento de la reserva, confirmar la compra si todavía hay cupo o ejecutar el reembolso automático si no lo hay, si el evento ya inició o si fue cancelado (**RN-01**, **RN-03**, **R-02**, **QA-06**, **QA-07**).

@@ -38,7 +38,7 @@ Ciclo de vida de la Reserva (`EstadoReserva`):
 |--------|-------------|----------------------|
 | VIGENTE | Cupo apartado por 10 minutos (CU-08) | PAGADA, VENCIDA, ANULADA |
 | PAGADA | El pago fue aprobado y se emitieron las boletas (CU-10, CU-11) | (final) |
-| VENCIDA | Pasaron 10 minutos sin pago aprobado; el cupo se libera (CU-15) | PAGADA, si llega una confirmación tardía y hay cupo (CU-11) |
+| VENCIDA | Pasaron 10 minutos sin pago aprobado; el cupo se libera (CU-15) | PAGADA, si llega una confirmación tardía, hay cupo y no se superan las 4 boletas ni se repite el descuento (CU-11, ADR-011) |
 | ANULADA | El evento se canceló (CU-05) | (final) |
 
 Ciclo de vida del Pago (`EstadoPago`):
@@ -57,7 +57,7 @@ Ciclo de vida del Pago (`EstadoPago`):
 - CU-09 y RN-04: la jerarquía de Comprador con la interfaz Tarifa deja el descuento en el dominio, sin depender del SIA.
 - CU-12, RN-05 y QA-10: Boleta guarda el código y la imagen QR; cómo se generan queda detrás de un puerto (ADR-010).
 - RN-03 y RT-04: Reserva y Evento reciben `ahora` como parámetro, nunca leen la hora del sistema (ADR-008).
-- OB-01 y QA-01: Localidad aparta y libera cupo; el bloqueo que evita la sobreventa lo pone el adaptador de persistencia (ADR-005).
+- OB-01 y QA-01: Localidad aparta y libera cupo; el bloqueo que evita la sobreventa lo pone el adaptador de persistencia (ADR-005), que también bloquea al comprador para proteger el límite de boletas y el descuento único (ADR-011).
 - RT-01 y QA-13: ninguna clase de esta vista importa frameworks, base de datos ni proveedores.
 
 ## 4. Comportamiento

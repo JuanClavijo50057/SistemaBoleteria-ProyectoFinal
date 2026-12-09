@@ -1,5 +1,5 @@
 @startuml cu11
-title CU-11 Procesar confirmación tardía de pago (cumple QA-06 y QA-07; ADR-005, ADR-006, ADR-008)
+title CU-11 Procesar confirmación tardía de pago (cumple QA-06 y QA-07; ADR-005, ADR-006, ADR-008, ADR-011)
 
 participant "Pasarela de pago\n(Mercado Pago o Wompi)" as Proveedor
 participant "WebhookPasarela" as Webhook
@@ -25,18 +25,18 @@ alt resultado RECHAZADO
 else resultado APROBADO
   CU11 -> Reloj : ahora()
   Reloj --> CU11 : instante actual
-  CU11 -> Repo : abre transacción y bloquea la fila de la localidad (ADR-005)
-  CU11 -> Repo : obtiene Reserva, Evento y Localidad
+  CU11 -> Repo : abre transacción y bloquea la fila del comprador\ny después la de la localidad (ADR-005, ADR-011)
+  CU11 -> Repo : obtiene Reserva, Evento, Localidad\ny boletas del comprador en el evento
 
   alt la reserva sigue vigente
     CU11 -> Repo : Pago APROBADO y Reserva PAGADA
     CU11 -> Repo : confirma la transacción
     CU11 -> CU12 : ejecutar(reserva)
-  else la reserva venció, hay cupo, el evento no ha iniciado y no está cancelado
+  else la reserva venció, hay cupo, el evento no ha iniciado ni está cancelado,\ny no supera 4 boletas ni repite el descuento
     CU11 -> Repo : vuelve a apartar el cupo, Pago APROBADO y Reserva PAGADA
     CU11 -> Repo : confirma la transacción
     CU11 -> CU12 : ejecutar(reserva)
-  else no hay cupo, el evento ya inició o fue cancelado
+  else no hay cupo, el evento ya inició o fue cancelado,\no superaría 4 boletas o repetiría el descuento
     CU11 -> Repo : Pago APROBADO y confirma la transacción
     CU11 -> CU16 : ejecutar(pagoId)
     note right : Pide el reembolso a la pasarela fuera del bloqueo,\nmarca el Pago REEMBOLSADO y notifica al comprador

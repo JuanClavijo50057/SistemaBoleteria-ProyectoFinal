@@ -1,5 +1,5 @@
 @startuml cu09
-title CU-09 Calcular tarifa diferencial (cumple QA-08 y QA-11; ADR-007)
+title CU-09 Calcular tarifa diferencial (cumple QA-08 y QA-11; ADR-007, ADR-011)
 
 actor Comprador
 participant "Interfaz web\ndel comprador" as Web
@@ -31,10 +31,12 @@ else el SIA no responde
 end
 
 CU09 -> Reloj : ahora()
+CU09 -> Repo : abre transacción y bloquea la fila del comprador (ADR-011)
 CU09 -> Repo : ¿el comprador ya tiene una boleta con descuento\nen el evento? (reservas vigentes y pagadas, S-02)
 Repo --> CU09 : descuentoDisponible
 CU09 -> CU09 : calcularTotal(comprador, localidad, cantidad)\ndescuento a una sola boleta, el resto a precio completo,\nmontos enteros redondeados al peso (S-08)
 CU09 -> Repo : guarda el total y el descuento en la Reserva
+CU09 -> Repo : confirma la transacción
 CU09 --> CU08 : total
 
 note across : 100 % de las compras elegibles con la tarifa correcta, sin intervención manual: cumple QA-08

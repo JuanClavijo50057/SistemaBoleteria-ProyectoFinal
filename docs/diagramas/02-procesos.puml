@@ -14,7 +14,7 @@ rectangle "Sistema de Boletería" as sistema {
     component "API de boletería\n[Python, FastAPI]\nnúcleo Clean Architecture (ADR-001, ADR-002)\nconfiguración por .env (ADR-009)" as api
     component "Tarea periódica de expiración\n[dentro del proceso de la API]\nCU-15 (ADR-008)" as tarea
 
-    database "Supabase\n[PostgreSQL]\neventos, localidades, compradores,\nreservas, pagos y boletas\n(ADR-004, ADR-005)" as db
+    database "Supabase\n[PostgreSQL]\neventos, localidades, compradores,\nreservas, pagos y boletas\n(ADR-004, ADR-005, ADR-011)" as db
 }
 
 rectangle "Pasarela de pago\n[Mercado Pago Colombia o Wompi, sandbox]\n(ADR-006, ADR-007)" as pasarela
@@ -28,7 +28,7 @@ webComprador --> api : invoca\nJSON / HTTPS
 webOrganizador --> api : invoca\nJSON / HTTPS
 
 tarea --> api : ejecuta ExpirarReservas\ncada cierto tiempo
-api --> db : lee y escribe en transacciones\ncon bloqueo de la localidad\nSQL
+api --> db : lee y escribe en transacciones\ncon bloqueo del comprador\ny de la localidad\nSQL
 
 api <--> pasarela : cobra, consulta y reembolsa;\nrecibe la confirmación tardía\n(HTTPS y webhook)
 api --> sia : consulta el documento

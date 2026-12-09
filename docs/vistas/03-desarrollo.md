@@ -73,7 +73,7 @@ El Composition Root es lo único que conoce todas las capas. Lee las variables d
 | ConsultaAcademica | Puerto | `consultarVinculo(documento)` en el SIA (ADR-007) | — |
 | Reloj | Puerto | `ahora()` (ADR-008) | — |
 | GeneradorBoleta | Puerto | `generarCodigo()` y `generarImagenQR(codigo)` (ADR-010) | — |
-| Repositorios Supabase | Adaptador | Implementan los 6 repositorios; abren las transacciones y bloquean la localidad (ADR-004, ADR-005) | Supabase (SQL) |
+| Repositorios Supabase | Adaptador | Implementan los 6 repositorios; abren las transacciones y bloquean el comprador y la localidad (ADR-004, ADR-005, ADR-011) | Supabase (SQL) |
 | AdaptadorMercadoPago / AdaptadorWompi | Adaptador | Implementan PasarelaPago y traducen las respuestas a APROBADO, RECHAZADO o PENDIENTE (ADR-007) | Sandbox del proveedor (HTTPS) |
 | MensajeriaSMTP / MensajeriaSimulada | Adaptador | Implementan ServicioMensajeria; el simulado escribe en consola o en un archivo de registro (ADR-007) | Servidor SMTP / consola |
 | SIASimulado | Adaptador | Implementa ConsultaAcademica con datos de prueba; puede simular que no responde (ADR-007) | Datos de prueba |
@@ -87,7 +87,7 @@ El Composition Root es lo único que conoce todas las capas. Lee las variables d
 - RT-02 y AC-08: un único Composition Root lee la configuración (ADR-009).
 - RT-04 y AC-07: Reloj es un puerto con dos adaptadores; ningún caso de uso lee la hora directamente (ADR-008).
 - AC-09, RN-05 y QA-10: la generación de código y de QR queda detrás de GeneradorBoleta (ADR-010).
-- QA-01: el bloqueo y las transacciones son un detalle del adaptador de Supabase, no del caso de uso (ADR-005).
+- QA-01: el bloqueo y las transacciones son un detalle del adaptador de Supabase, no del caso de uso (ADR-005, ADR-011).
 - ADR-002: FastAPI solo aparece en los adaptadores de entrada y en la composición.
 
 ## 4. Comportamiento

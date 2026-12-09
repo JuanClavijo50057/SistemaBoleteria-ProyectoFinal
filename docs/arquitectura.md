@@ -4,7 +4,7 @@
 Borrador base de arquitectura (Iteración 1 y SDD en Iteración 2)
 
 ## 1. Propósito y alcance
-Este documento consolida la arquitectura base del sistema de boletería para eventos culturales de la Universidad de Caldas, articulando las decisiones registradas en los `ADR-001` a `ADR-010`, las vistas arquitectónicas y de secuencia del sistema, y la deuda técnica inicial aceptada.
+Este documento consolida la arquitectura base del sistema de boletería para eventos culturales de la Universidad de Caldas, articulando las decisiones registradas en los `ADR-001` a `ADR-011`, las vistas arquitectónicas y de secuencia del sistema, y la deuda técnica inicial aceptada.
 
 En esta primera fase el objetivo es consolidar la documentación base del proyecto (ADR, vistas, normas/roles, actas de iteración y este documento de arquitectura), dejando la redacción de especificaciones (`spec.md`), planes (`plan.md`), tareas (`tasks.md`) y la implementación funcional bajo Specification-Driven Development (SDD) para la Iteración 2.
 
@@ -22,8 +22,8 @@ El sistema adopta **Clean Architecture** (`ADR-001`) como estilo arquitectónico
 - **Configuración y composición:** **Variables de entorno** (documentadas en `.env.example`) leídas en un punto único de composición fuera del núcleo (`ADR-009`), permitiendo intercambiar adaptadores sin modificar el núcleo.
 
 ## 4. Resolución de drivers, reglas y flujos clave
-- **Persistencia, identidad y concurrencia (`ADR-005`):** Uso de transacciones relacionales ACID con bloqueo pesimista a nivel de fila/localidad en PostgreSQL para evitar sobreventas ante reservas/pagos concurrentes, manteniendo llamadas externas fuera de bloqueos prolongados. El comprador se identifica por su documento de identidad (sin contraseña), conservando sus datos de contacto y respetando el límite máximo de 4 boletas por evento y documento.
-- **Modelo de integración con pasarelas (`ADR-006`):** Puerto único de pasarela con estados canónicos (**APROBADO**, **RECHAZADO**, **PENDIENTE**), control de idempotencia por intento/referencia, bloqueo de nuevos intentos conflictivos mientras exista un pago pendiente o aprobado sobre la reserva y, cuando llegue una confirmación aprobada sobre una reserva vencida, confirmación de la compra si todavía hay cupo o reembolso automático si no lo hay, si el evento ya inició o si fue cancelado.
+- **Persistencia, identidad y concurrencia (`ADR-005`):** Uso de transacciones relacionales ACID con bloqueo pesimista a nivel de fila/localidad en PostgreSQL para evitar sobreventas ante reservas/pagos concurrentes, manteniendo llamadas externas fuera de bloqueos prolongados. El comprador se identifica por su documento de identidad (sin contraseña), conservando sus datos de contacto y respetando el límite máximo de 4 boletas por evento y documento. Para garantizar ese límite y el descuento único, se bloquea primero la fila del comprador y después la de la localidad (`ADR-011`).
+- **Modelo de integración con pasarelas (`ADR-006`):** Puerto único de pasarela con estados canónicos (**APROBADO**, **RECHAZADO**, **PENDIENTE**), control de idempotencia por intento/referencia, bloqueo de nuevos intentos conflictivos mientras exista un pago pendiente o aprobado sobre la reserva y, cuando llegue una confirmación aprobada sobre una reserva vencida, confirmación de la compra si todavía hay cupo o reembolso automático si no lo hay, si el evento ya inició o si fue cancelado; también se reembolsa si confirmar superaría el límite de 4 boletas o repetiría el descuento (`ADR-011`).
 - **Pasarelas concretas, mensajería y SIA (`ADR-007`):** **Mercado Pago Colombia** y **Wompi** como pasarelas intercambiables por configuración; **correo electrónico gratuito (SMTP / plan gratuito)** junto con un **adaptador simulado** para notificación/entrega de boletas; y un **adaptador SIA simulado** con datos controlados de estudiantes y egresados para el cálculo de tarifas diferenciales.
 - **Tiempo y expiración (`ADR-008`):** Puerto de reloj con adaptadores de **reloj del sistema** y **reloj controlable** (para pruebas deterministas), combinando expiración al consultar/reservar/confirmar con un proceso periódico para reservas de 10 minutos y el cierre de venta al inicio del evento.
 - **Emisión de boletas (`ADR-010`):** Generación de código único aleatorio no consecutivo y generación local gratuita de código/imagen QR detrás de un puerto en la capa externa.
@@ -49,6 +49,7 @@ El contexto está en `docs/contexto.md`, las vistas en `docs/vistas/` y sus diag
 - `ADR-008`: Tiempo y expiración — Puerto de reloj, expiración al consultar/periódica y cierre al inicio del evento.
 - `ADR-009`: Configuración y composición de adaptadores — Variables de entorno y punto único de composición.
 - `ADR-010`: Emisión de boletas — Código aleatorio no consecutivo y generación de QR detrás de puertos.
+- `ADR-011`: Límite de boletas y descuento por comprador — Bloqueo del comprador además de la localidad.
 
 ## 7. Contexto del sistema
 Detalle en [`contexto.md`](contexto.md) (nivel 1 de C4).
@@ -61,10 +62,10 @@ Los casos de uso que más condicionan la arquitectura están en `drivers.md` §4
 
 | Caso de uso | Escenarios de calidad | ADR |
 |-------------|-----------------------|-----|
-| CU-08 Reservar boletas | QA-01, QA-04, QA-05 | `ADR-005`, `ADR-008` |
-| CU-09 Calcular tarifa diferencial | QA-08, QA-11 | `ADR-007` |
+| CU-08 Reservar boletas | QA-01, QA-04, QA-05 | `ADR-005`, `ADR-008`, `ADR-011` |
+| CU-09 Calcular tarifa diferencial | QA-08, QA-11 | `ADR-007`, `ADR-011` |
 | CU-10 Pagar reserva | QA-02, QA-05, QA-06 | `ADR-006`, `ADR-007`, `ADR-008` |
-| CU-11 Procesar confirmación tardía de pago | QA-06, QA-07 | `ADR-005`, `ADR-006`, `ADR-008` |
+| CU-11 Procesar confirmación tardía de pago | QA-06, QA-07 | `ADR-005`, `ADR-006`, `ADR-008`, `ADR-011` |
 | CU-13 Notificar al comprador (con CU-12) | QA-03, QA-10, QA-12 | `ADR-007`, `ADR-009`, `ADR-010` |
 | CU-15 Expirar reservas vencidas | QA-04 | `ADR-005`, `ADR-008` |
 
