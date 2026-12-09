@@ -81,7 +81,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2,5 h
       Alcance: Recuperar por id y coordinar la edición. Validar BORRADOR, tipo, datos y fecha futura antes de guardar con estado esperado. Si cambia el tipo, reconstruirlo con el mismo id y conservar asociaciones; rechazar sin escrituras si falla. No invocar otros CU.
 
-- [ ] T-12 Registrar dependencias de ejecución
+- [x] T-12 Registrar dependencias de ejecución
       Archivos: `requirements.txt`
       Escenarios: E01, E02, E06, E07
       Depende de: T-11
@@ -95,7 +95,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,25 h
       Alcance: Excluir .env, entorno virtual y cachés de Python sin excluir .env.example. Conservar reglas existentes.
 
-- [ ] T-14 Crear esquema relacional de eventos
+- [x] T-14 Crear esquema relacional de eventos
       Archivos: `src/infraestructura/repositorios/esquema_eventos.sql`
       Escenarios: E01, E02, E04, E05, E09
       Depende de: T-01, T-02
