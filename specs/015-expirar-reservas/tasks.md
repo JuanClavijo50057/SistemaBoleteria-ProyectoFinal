@@ -32,7 +32,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,25 h
       Alcance: Cantidad de reservas vencidas. No hay DTO de entrada.
 
-- [ ] T-05 Implementar el caso de uso ExpirarReservas
+- [x] T-05 Implementar el caso de uso ExpirarReservas
       Archivos: `src/application/expirar_reservas.py`
       Escenarios: E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E19
       Depende de: T-02, T-03, T-04
