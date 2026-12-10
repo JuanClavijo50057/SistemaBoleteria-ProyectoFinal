@@ -4,6 +4,7 @@ from typing import TypeVar
 from fastapi import APIRouter, HTTPException, Response
 
 from src.application.gestionar_localidades import GestionarLocalidades
+from src.application.publicar_evento import PublicarEvento
 from src.application.registrar_editar_evento import RegistrarEditarEvento
 from src.infraestructura.web.evento_respuesta import EventoRespuesta
 from src.infraestructura.web.evento_solicitud import EventoSolicitud
@@ -14,7 +15,7 @@ _Salida = TypeVar("_Salida")
 
 
 class RouterAdministracion:
-    """Adaptador de entrada HTTP para la administración de eventos y localidades (CU-02, CU-03).
+    """Adaptador de entrada HTTP para la administración de eventos y localidades (CU-02 a CU-04).
 
     El acceso administrativo (CU-01) es una precondición aún no integrada: estas
     rutas solo deben exponerse en un entorno de desarrollo.
@@ -24,13 +25,16 @@ class RouterAdministracion:
         self,
         registrar_editar_evento: RegistrarEditarEvento,
         gestionar_localidades: GestionarLocalidades,
+        publicar_evento: PublicarEvento,
     ) -> None:
         self._registrar_editar_evento = registrar_editar_evento
         self._gestionar_localidades = gestionar_localidades
+        self._publicar_evento = publicar_evento
         self.router = APIRouter(prefix="/admin/eventos", tags=["administración"])
         self.router.add_api_route("", self.registrar, methods=["POST"], status_code=201)
         self.router.add_api_route("/{id}", self.obtener, methods=["GET"])
         self.router.add_api_route("/{id}", self.editar, methods=["PUT"])
+        self.router.add_api_route("/{id}/publicar", self.publicar, methods=["POST"])
         self.router.add_api_route(
             "/{id}/localidades", self.consultar_localidades, methods=["GET"]
         )
@@ -61,6 +65,10 @@ class RouterAdministracion:
         salida = self._ejecutar(
             lambda: self._registrar_editar_evento.editar(solicitud.a_entrada(id))
         )
+        return EventoRespuesta.desde_salida(salida)
+
+    def publicar(self, id: str) -> EventoRespuesta:
+        salida = self._ejecutar(lambda: self._publicar_evento.publicar(id))
         return EventoRespuesta.desde_salida(salida)
 
     def consultar_localidades(self, id: str) -> list[LocalidadRespuesta]:

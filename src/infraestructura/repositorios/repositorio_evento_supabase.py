@@ -64,6 +64,8 @@ class RepositorioEventoSupabase(RepositorioEvento):
     ) -> None:
         if estado_esperado is None:
             self._insertar(evento)
+        elif estado_esperado == EstadoEvento.BORRADOR and evento.estaPublicado():
+            self._publicar(evento)
         else:
             self._actualizar(evento, estado_esperado)
 
@@ -116,6 +118,42 @@ class RepositorioEventoSupabase(RepositorioEvento):
             evento_id,
             estado_esperado,
         )
+
+    def _publicar(self, evento: Evento) -> None:
+        """Cambia solo el estado, con la fila del evento bloqueada mientras se comprueba.
+
+        El bloqueo FOR UPDATE se serializa con el FOR SHARE de las escrituras de
+        localidades: no puede quedar publicado un evento sin ninguna.
+        """
+        evento_id = uuid.UUID(evento.id)
+        try:
+            with self._proveedor_conexion() as conexion:
+                fila = conexion.execute(
+                    "SELECT estado FROM eventos WHERE id = %s FOR UPDATE",
+                    (evento_id,),
+                ).fetchone()
+                if fila is None:
+                    raise LookupError(f"No existe un evento con identificador '{evento_id}'.")
+                if fila[0] != EstadoEvento.BORRADOR.value:
+                    raise ValueError(
+                        f"El evento ya no está en estado {EstadoEvento.BORRADOR.value}."
+                    )
+
+                localidad = conexion.execute(
+                    "SELECT 1 FROM localidades WHERE evento_id = %s LIMIT 1",
+                    (evento_id,),
+                ).fetchone()
+                if localidad is None:
+                    raise ValueError(
+                        "El evento debe tener al menos una localidad para publicarse."
+                    )
+
+                conexion.execute(
+                    "UPDATE eventos SET estado = %s WHERE id = %s",
+                    (evento.estado.value, evento_id),
+                )
+        except psycopg.Error as error:
+            raise RuntimeError(self._MENSAJE_FALLO) from error
 
     def _modificar_una_fila(
         self,

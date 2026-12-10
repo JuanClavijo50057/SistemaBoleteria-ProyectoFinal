@@ -13,6 +13,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from src.application.gestionar_localidades import GestionarLocalidades
+from src.application.publicar_evento import PublicarEvento
 from src.application.puertos.reloj import Reloj
 from src.application.registrar_editar_evento import RegistrarEditarEvento
 from src.infraestructura.relojes.reloj_controlable import RelojControlable
@@ -51,7 +52,7 @@ def _crear_reloj() -> Reloj:
 
 
 def crear_app() -> FastAPI:
-    """Lee y valida la configuración, construye CU-02 y CU-03 y expone la aplicación web."""
+    """Lee y valida la configuración, construye CU-02 a CU-04 y expone la aplicación web."""
     load_dotenv(_RAIZ_PROYECTO / ".env", override=False)
     url_base_datos = _leer_obligatoria("DATABASE_URL")
 
@@ -63,9 +64,12 @@ def crear_app() -> FastAPI:
     repositorio_localidad = RepositorioLocalidadSupabase(conectar)
     registrar_editar_evento = RegistrarEditarEvento(repositorio_evento, reloj)
     gestionar_localidades = GestionarLocalidades(repositorio_evento, repositorio_localidad, reloj)
+    publicar_evento = PublicarEvento(repositorio_evento, repositorio_localidad, reloj)
 
     app = FastAPI(title="Sistema de Boletería")
-    router_administracion = RouterAdministracion(registrar_editar_evento, gestionar_localidades)
+    router_administracion = RouterAdministracion(
+        registrar_editar_evento, gestionar_localidades, publicar_evento
+    )
     app.include_router(router_administracion.router)
     app.mount(
         "/organizador",
