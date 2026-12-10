@@ -46,7 +46,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2 h
       Alcance: Aplicar la guarda común y exigir que la localidad pertenezca al evento. `modificar` rechaza el nombre de otra localidad (acepta conservar el propio), llama a `editar` y guarda con `es_nueva=False`. `eliminar` borra con estado esperado BORRADOR. No invocar otros CU.
 
-- [ ] T-07 Crear esquema relacional de localidades
+- [x] T-07 Crear esquema relacional de localidades
       Archivos: `src/infraestructura/repositorios/esquema_localidades.sql`
       Escenarios: E01, E02, E06, E07, E09, E10
       Depende de: T-01
