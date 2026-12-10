@@ -18,7 +18,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1,5 h
       Alcance: Atributos id, compradorId, eventoId, localidadId, cantidad (1 a `MAX_BOLETAS` = 4), total, descuentoAplicado, creadaEn, expiraEn y estado. `estaVigente(ahora)`, `estaVencida(ahora)` (`expiraEn <= ahora`) y `vencer(ahora)`, que solo admite una reserva VIGENTE ya vencida. No lee la hora del sistema ni conoce el inicio del evento. Sin `estaPagada`, `ocupaCupo`, `tieneDescuento` ni la duración de 10 minutos.
 
-- [ ] T-03 Definir el puerto RepositorioReserva
+- [x] T-03 Definir el puerto RepositorioReserva
       Archivos: `src/application/puertos/repositorio_reserva.py`
       Escenarios: E01, E05, E06
       Depende de: T-02
