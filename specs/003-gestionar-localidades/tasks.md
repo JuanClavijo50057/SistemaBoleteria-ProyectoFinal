@@ -116,7 +116,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2,5 h
       Alcance: Leer `?evento=<id>`, obtener el evento y sus localidades y enviar POST, PUT y DELETE. Aforo y precio se envían como número si son enteros exactos y, si no, como texto. Mostrar los mensajes del servidor, que es la autoridad de validación.
 
-- [ ] T-17 Agregar el enlace a localidades en la pantalla de eventos
+- [x] T-17 Agregar el enlace a localidades en la pantalla de eventos
       Archivos: `src/infraestructura/web/organizador/eventos.html`
       Escenarios: E01
       Depende de: T-14
