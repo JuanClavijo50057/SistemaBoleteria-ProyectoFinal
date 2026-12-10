@@ -92,7 +92,7 @@ Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12
       Depende de: T-04; T-14 como referencia de contrato, sin importar su clase
       Estimación: 2 h
 
-- [ ] T-16 Definir esquema HTTP de respuesta
+- [x] T-16 Definir esquema HTTP de respuesta
       Archivos: `src/infraestructura/web/pago_respuesta.py`
       Escenarios: E01–E05, E08–E10, E15, E16, E17
       Depende de: T-07
@@ -104,7 +104,7 @@ Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12
       Depende de: T-09, T-16
       Estimación: 2 h
 
-- [ ] T-18 Documentar selectores de pasarela
+- [x] T-18 Documentar selectores de pasarela
       Archivos: `.env.example`
       Escenarios: E12, E13, E15
       Depende de: T-14, T-15
