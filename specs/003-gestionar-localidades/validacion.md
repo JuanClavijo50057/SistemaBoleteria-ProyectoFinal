@@ -70,7 +70,7 @@ Los guiones usados son temporales y no se versionan (no se piden pruebas automat
 |---|---|
 | ADR-001 Clean Architecture | Puerto `src/application/puertos/repositorio_localidad.py`; adaptador en `src/infraestructura/repositorios/` |
 | ADR-002 FastAPI | `src/infraestructura/web/router_administracion.py`; esquemas Pydantic en `localidad_solicitud.py:12-13` (`StrictInt`) y `localidad_respuesta.py` |
-| ADR-003 HTML + CSS + JavaScript | `src/infraestructura/web/organizador/localidades.html` y `localidades.js` |
+| ADR-003 HTML + CSS + JavaScript | `src/infraestructura/web/organizador/localidades.html` y `localidades.js` (desde el rediseño, `evento.html` y `evento.js`; ver la validación de CU-02) |
 | ADR-004 Supabase / PostgreSQL | `repositorio_localidad_supabase.py` y `esquema_localidades.sql` (índice único en la línea 16) |
 | ADR-005 Persistencia y concurrencia | `FOR SHARE` sobre el evento en la misma transacción (`repositorio_localidad_supabase.py:71` y `:114`) |
 | ADR-008 Tiempo como puerto | `gestionar_localidades.py:90` |
