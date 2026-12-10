@@ -179,7 +179,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Presentar los campos y mensajes de forma legible; no incorporar frameworks ni dedicar tiempo a diseño visual adicional.
 
-- [ ] T-26 Conectar formulario con la API
+- [x] T-26 Conectar formulario con la API
       Archivos: `src/infraestructura/web/organizador/eventos.js`
       Escenarios: E01, E02, E04, E05, E07, E08, E09
       Depende de: T-21, T-23, T-24
