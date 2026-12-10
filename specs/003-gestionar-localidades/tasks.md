@@ -81,7 +81,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: JSON de salida y construcción desde `LocalidadSalida`.
 
-- [ ] T-12 Ampliar RouterAdministracion con las rutas de localidades
+- [x] T-12 Ampliar RouterAdministracion con las rutas de localidades
       Archivos: `src/infraestructura/web/router_administracion.py`
       Escenarios: E01, E02, E03, E04, E05, E06, E07, E09, E10, E11
       Depende de: T-06, T-10, T-11
