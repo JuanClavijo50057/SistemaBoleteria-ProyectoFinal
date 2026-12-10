@@ -60,7 +60,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2 h
       Alcance: Hilo de la biblioteca estándar con `iniciar()` y `detener()`. Primera ejecución al cumplirse un intervalo y cadencia contada de inicio a inicio. Si una ejecución falla, registra el error y sigue. La espera se limita a `threading.TIMEOUT_MAX`.
 
-- [ ] T-09 Ampliar el Composition Root
+- [x] T-09 Ampliar el Composition Root
       Archivos: `src/infraestructura/composicion.py`
       Escenarios: E17, E18
       Depende de: T-05, T-07, T-08
