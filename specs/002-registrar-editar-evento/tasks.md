@@ -172,7 +172,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Crear campos, selector de tipo, recuperación por id, edición y área de estado/resultado. Referenciar los archivos JS y CSS previstos.
 
-- [ ] T-25 Aplicar estilos mínimos al formulario
+- [x] T-25 Aplicar estilos mínimos al formulario
       Archivos: `src/infraestructura/web/organizador/eventos.css`
       Escenarios: E01, E02
       Depende de: T-24
