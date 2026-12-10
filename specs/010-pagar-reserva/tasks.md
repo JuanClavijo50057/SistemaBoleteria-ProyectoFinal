@@ -26,7 +26,7 @@ Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12
       Depende de: T-02, T-03
       Estimación: 1 h
 
-- [ ] T-05 Definir puerto RepositorioPago
+- [x] T-05 Definir puerto RepositorioPago
       Archivos: `src/application/puertos/repositorio_pago.py`
       Escenarios: E01–E11, E13, E15, E16, E17
       Depende de: T-02, T-03; acordar contrato transaccional con CU-08/15
@@ -44,13 +44,13 @@ Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12
       Depende de: T-01
       Estimación: 0.5 h
 
-- [ ] T-08 Implementar validaciones e inicio del pago
+- [x] T-08 Implementar validaciones e inicio del pago
       Archivos: `src/application/pagar_reserva.py`
       Escenarios: E04–E11, E13, E16
       Depende de: T-04–T-07; contratos CU-08/09/15 acordados; implementar confirmación gratuita según plan (E16)
       Estimación: 3 h
 
-- [ ] T-09 Completar procesamiento de estados, derivación tardía e integración de emisión
+- [x] T-09 Completar procesamiento de estados, derivación tardía e integración de emisión
       Archivos: `src/application/pagar_reserva.py`
       Escenarios: E01–E03, E05–E07, E11, E13–E15, E16, E17
       Depende de: T-08; contratos CU-12/15; persistir aprobación tardía según plan; coordinar entrega a CU-11 antes de integrar
@@ -98,7 +98,7 @@ Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12
       Depende de: T-07
       Estimación: 0.75 h
 
-- [ ] T-17 Implementar ruta de pago en RouterComprador
+- [x] T-17 Implementar ruta de pago en RouterComprador
       Archivos: `src/infraestructura/web/router_comprador.py`
       Escenarios: E01–E11, E15, E16, E17
       Depende de: T-09, T-16
@@ -116,13 +116,13 @@ Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12
       Depende de: T-09, T-13–T-18; CU-08/09/12/15 disponibles; coordinar edición con Alan
       Estimación: 2.5 h
 
-- [ ] T-20 Crear pantalla de pago
+- [x] T-20 Crear pantalla de pago
       Archivos: `src/infraestructura/web/comprador/pago.html`
       Escenarios: E01–E05, E08–E10, E14, E16, E17
       Depende de: T-17
       Estimación: 1 h
 
-- [ ] T-21 Aplicar estilos mínimos
+- [x] T-21 Aplicar estilos mínimos
       Archivos: `src/infraestructura/web/comprador/pago.css`
       Escenarios: E01–E05, E14
       Depende de: T-20
