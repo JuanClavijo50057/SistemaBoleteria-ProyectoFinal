@@ -44,7 +44,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-06
       Estimación: 1.5 h
 
-- [ ] T-08 Implementar el reintento de emisiones pendientes
+- [x] T-08 Implementar el reintento de emisiones pendientes
       Archivos: `src/application/emitir_boletas.py`
       Escenarios: E10, E16, E17
       Depende de: T-07

@@ -7,6 +7,7 @@ from src.application.puertos.generador_boleta import GeneradorBoleta
 from src.application.puertos.repositorio_boleta import RepositorioBoleta
 from src.application.puertos.repositorio_localidad import RepositorioLocalidad
 from src.application.puertos.repositorio_pago import RepositorioPago
+from src.application.puertos.repositorio_reserva import RepositorioReserva
 from src.domain.boleta import Boleta
 from src.domain.estado_reserva import EstadoReserva
 from src.domain.reserva import Reserva
@@ -28,12 +29,14 @@ class EmitirBoletas:
         repositorio_boleta: RepositorioBoleta,
         repositorio_localidad: RepositorioLocalidad,
         repositorio_pago: RepositorioPago,
+        repositorio_reserva: RepositorioReserva,
         generador_boleta: GeneradorBoleta,
         enviar_boletas: Callable[[str, list[Boleta]], bool] | None = None,
     ) -> None:
         self._repositorio_boleta = repositorio_boleta
         self._repositorio_localidad = repositorio_localidad
         self._repositorio_pago = repositorio_pago
+        self._repositorio_reserva = repositorio_reserva
         self._generador_boleta = generador_boleta
         self._enviar_boletas = enviar_boletas
 
@@ -63,6 +66,22 @@ class EmitirBoletas:
             emitidas=True,
             enviadas=self._enviar(reserva, boletas),
         )
+
+    def reintentarPendientes(self) -> list[EmisionSalida]:
+        """Emite las boletas de los pagos aprobados sin emisión verificada; no cobra."""
+        salidas: list[EmisionSalida] = []
+        for pago in self._repositorio_pago.recuperarAprobacionesPendientesDeEmision():
+            try:
+                reserva = self._repositorio_reserva.buscarPorId(pago.reservaId)
+                if reserva is None:
+                    raise LookupError("No existe la reserva del pago aprobado.")
+                salidas.append(self.ejecutar(reserva))
+            except Exception:
+                # La falla de una emisión no detiene las demás.
+                _REGISTRO.exception(
+                    "No se pudo reintentar la emisión de la reserva %s.", pago.reservaId
+                )
+        return salidas
 
     def _marcar_emision_verificada(self, reserva: Reserva) -> None:
         try:
