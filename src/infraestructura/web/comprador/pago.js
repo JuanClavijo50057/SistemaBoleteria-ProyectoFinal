@@ -17,8 +17,11 @@ function mostrarRespuesta(pago) {
     ? new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(pago.monto)
     : "No disponible";
 
-  if (pago.boletasEmitidas === true) emisionPago.textContent = "Emisión verificada";
-  else if (pago.boletasEmitidas === false) emisionPago.textContent = "No emitidas";
+  if (pago.boletasEmitidas === true) {
+    if (pago.boletasEnviadas === true) emisionPago.textContent = "Emitidas y enviadas";
+    else if (pago.boletasEnviadas === false) emisionPago.textContent = "Emitidas, no enviadas";
+    else emisionPago.textContent = "Emitidas";
+  } else if (pago.boletasEmitidas === false) emisionPago.textContent = "No emitidas";
   else emisionPago.textContent = "Emisión no verificada";
 
   mensajePago.textContent = pago.mensaje ?? "El servidor no entregó un mensaje.";

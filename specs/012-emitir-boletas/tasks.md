@@ -122,7 +122,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-19
       Estimación: 0.5 h
 
-- [ ] T-21 Mostrar emisión y envío en la pantalla de pago
+- [x] T-21 Mostrar emisión y envío en la pantalla de pago
       Archivos: `src/infraestructura/web/comprador/pago.js`
       Escenarios: E10, E11, E13
       Depende de: T-17, T-19
