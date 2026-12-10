@@ -53,7 +53,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 3 h
       Alcance: Psycopg 3 y SQL parametrizado, como `repositorio_localidad_supabase.py`. `obtenerTodos` filtra por estado y `expira_en <= expiranHasta`. `guardar` actúa en una transacción por reserva: bloquea la fila de la localidad (`FOR UPDATE`) y actualiza solo el estado con `WHERE estado = estado_esperado`; no bloquea al comprador. Fallos de acceso: `RuntimeError`.
 
-- [ ] T-08 Implementar la tarea periódica TareaExpiracion
+- [x] T-08 Implementar la tarea periódica TareaExpiracion
       Archivos: `src/infraestructura/tareas/tarea_expiracion.py`
       Escenarios: E01, E06, E17
       Depende de: T-05
