@@ -32,7 +32,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: ninguna
       Estimación: 0.5 h
 
-- [ ] T-06 Implementar la emisión en EmitirBoletas (Flujo, pasos 2 a 6)
+- [x] T-06 Implementar la emisión en EmitirBoletas (Flujo, pasos 2 a 6)
       Archivos: `src/application/emitir_boletas.py`
       Escenarios: E01–E10, E12, E15
       Depende de: T-02–T-05
