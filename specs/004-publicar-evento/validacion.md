@@ -63,7 +63,7 @@ Los guiones usados son temporales y no se versionan (no se piden pruebas automat
 |---|---|
 | ADR-001 Clean Architecture | Regla en `src/domain/evento.py:105`, coordinación en `src/application/publicar_evento.py`, SQL en `src/infraestructura/repositorios/` |
 | ADR-002 FastAPI | `src/infraestructura/web/router_administracion.py:37` y `:70` |
-| ADR-003 HTML + CSS + JavaScript | `src/infraestructura/web/organizador/eventos.html:74` y `eventos.js:62` |
+| ADR-003 HTML + CSS + JavaScript | `src/infraestructura/web/organizador/eventos.html:74` y `eventos.js:62` (desde el rediseño, `evento.html` y `evento.js`; ver la validación de CU-02) |
 | ADR-004 Supabase / PostgreSQL | `repositorio_evento_supabase.py:122` |
 | ADR-005 Persistencia y concurrencia | `FOR UPDATE` sobre el evento (`repositorio_evento_supabase.py:132`), que se serializa con el `FOR SHARE` de CU-03 (`repositorio_localidad_supabase.py:71` y `:114`) |
 | ADR-008 Tiempo como puerto | `publicar_evento.py:32` |
