@@ -57,8 +57,7 @@ La vista de desarrollo no lista `Reloj` para Administración; CU-03 lo necesita 
 | `src/infraestructura/web/localidad_respuesta.py` | Esquema HTTP de salida. |
 | `src/infraestructura/web/router_administracion.py` | Se amplía: recibe también `GestionarLocalidades` y expone las rutas. |
 | `src/infraestructura/composicion.py` | Se amplía: un solo reloj compartido por CU-02 y CU-03, repositorio y caso de uso nuevos. |
-| `src/infraestructura/web/organizador/localidades.html`, `localidades.js` | Pantalla nueva. |
-| `src/infraestructura/web/organizador/eventos.html`, `eventos.js`, `eventos.css` | Enlace a las localidades del evento recuperado y estilos de la lista. |
+| `src/infraestructura/web/organizador/evento.html`, `evento.js`, `eventos.css` | Bloque de localidades en la pantalla del evento y sus estilos. |
 
 #### Tabla `localidades`
 
@@ -124,7 +123,7 @@ Antes de validar se ejecuta `esquema_localidades.sql` después de `esquema_event
 
 ## Interfaz web
 
-Pantalla del organizador `localidades.html?evento=<id>`: muestra nombre y estado del evento, la lista de localidades (nombre, aforo, precio en COP), un formulario para agregar o modificar y un botón para eliminar. Aforo y precio son campos de texto con `inputmode="numeric"`: el JS envía número si es un entero exacto y, si no, el texto tal cual, para que lo rechace el servidor. Muestra los mensajes del servidor.
+Bloque de localidades de la pantalla `evento.html?id=<id>` (ver el plan de CU-02), que muestra nombre y estado del evento: la lista de localidades (nombre, aforo, precio en COP), un formulario para agregar o modificar y un botón para eliminar, con confirmación. Fuera de BORRADOR solo se muestra la lista. Aforo y precio son campos de texto con `inputmode="numeric"`: el JS envía número si es un entero exacto y, si no, el texto tal cual, para que lo rechace el servidor. Muestra los mensajes del servidor.
 
 | Método | Ruta | Respuesta correcta |
 |---|---|---|
