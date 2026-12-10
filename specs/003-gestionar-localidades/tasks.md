@@ -123,7 +123,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,25 h
       Alcance: Enlace, oculto mientras no haya un evento recuperado.
 
-- [ ] T-18 Activar el enlace con el evento recuperado
+- [x] T-18 Activar el enlace con el evento recuperado
       Archivos: `src/infraestructura/web/organizador/eventos.js`
       Escenarios: E01
       Depende de: T-17

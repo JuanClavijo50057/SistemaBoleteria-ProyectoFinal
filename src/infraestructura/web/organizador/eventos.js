@@ -10,6 +10,7 @@ const botonNuevo = document.getElementById("boton-nuevo");
 const titulo = document.getElementById("titulo-formulario");
 const mensaje = document.getElementById("mensaje");
 const detalle = document.getElementById("detalle");
+const enlaceLocalidades = document.getElementById("enlace-localidades");
 
 // Identificador del evento en edición; null mientras se registra uno nuevo.
 let idEvento = null;
@@ -93,6 +94,8 @@ function cargar(datos) {
     document.getElementById(`detalle-${campo}`).textContent = datos[campo];
   }
   detalle.hidden = false;
+  enlaceLocalidades.href = `localidades.html?evento=${encodeURIComponent(datos.id)}`;
+  enlaceLocalidades.hidden = false;
 }
 
 function reiniciar() {
@@ -100,6 +103,7 @@ function reiniciar() {
   titulo.textContent = "Registrar evento";
   botonGuardar.textContent = "Registrar";
   detalle.hidden = true;
+  enlaceLocalidades.hidden = true;
 }
 
 function mostrarMensaje(texto, clase) {
