@@ -32,13 +32,13 @@ Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12
       Depende de: T-02, T-03; acordar contrato transaccional con CU-08/15
       Estimación: 1.5 h
 
-- [ ] T-06 Definir DTO PagoEntrada
+- [x] T-06 Definir DTO PagoEntrada
       Archivos: `src/application/dto/pago_entrada.py`
       Escenarios: E01, E08–E10, E13
       Depende de: ninguna
       Estimación: 0.5 h
 
-- [ ] T-07 Definir DTO PagoSalida
+- [x] T-07 Definir DTO PagoSalida
       Archivos: `src/application/dto/pago_salida.py`
       Escenarios: E01–E05, E08–E10, E13, E15, E16, E17
       Depende de: T-01
@@ -80,13 +80,13 @@ Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12
       Depende de: T-12; contrato de Reserva confirmado; persistir marcador de aprobación pendiente de entrega según plan
       Estimación: 4 h
 
-- [ ] T-14 Implementar AdaptadorMercadoPago en modo simulado
+- [x] T-14 Implementar AdaptadorMercadoPago en modo simulado
       Archivos: `src/infraestructura/pasarelas/adaptador_mercado_pago.py`
       Escenarios: E01–E03, E11, E12, E15, E17
       Depende de: T-04
       Estimación: 2 h
 
-- [ ] T-15 Implementar AdaptadorWompi en modo simulado
+- [x] T-15 Implementar AdaptadorWompi en modo simulado
       Archivos: `src/infraestructura/pasarelas/adaptador_wompi.py`
       Escenarios: E01–E03, E11, E12, E15, E17
       Depende de: T-04; T-14 como referencia de contrato, sin importar su clase
