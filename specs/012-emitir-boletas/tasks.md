@@ -110,7 +110,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-08
       Estimación: 1.5 h
 
-- [ ] T-19 Integrar CU-12 en el Composition Root
+- [x] T-19 Integrar CU-12 en el Composition Root
       Archivos: `src/infraestructura/composicion.py`
       Escenarios: E01, E11, E13, E16–E18
       Depende de: T-11, T-14, T-16–T-18
