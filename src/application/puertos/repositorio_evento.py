@@ -28,6 +28,11 @@ class RepositorioEvento(ABC):
         EstadoEvento.BORRADOR, actualiza únicamente el registro existente que
         conserve ese estado y falla si no se modifica exactamente una fila, sin
         insertar un reemplazo.
+
+        Si además el evento llega PUBLICADO, es una publicación: cambia solo el
+        estado, de forma atómica y solo si el registro sigue en BORRADOR y tiene
+        alguna localidad. Lanza ValueError si no se cumple, LookupError si el
+        evento no existe y RuntimeError si falla el almacenamiento.
         """
 
     @abstractmethod

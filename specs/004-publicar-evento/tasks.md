@@ -11,7 +11,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: `publicar(cantidadLocalidades, ahora)` exige, en este orden, estado BORRADOR, instante anterior al inicio y al menos una localidad; si algo falla lanza `ValueError` y el estado no cambia. Reutiliza `estaEnBorrador()` y `ventaCerrada(ahora)`. No modifica ningún otro dato.
 
-- [ ] T-02 Documentar la publicación atómica en el puerto RepositorioEvento
+- [x] T-02 Documentar la publicación atómica en el puerto RepositorioEvento
       Archivos: `src/application/puertos/repositorio_evento.py`
       Escenarios: E01, E02, E03, E04
       Depende de: ninguna
