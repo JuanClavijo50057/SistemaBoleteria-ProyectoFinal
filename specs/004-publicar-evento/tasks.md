@@ -39,7 +39,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1,5 h
       Alcance: Inyectar RepositorioEvento, RepositorioLocalidad y Reloj. `publicar(id) -> EventoSalida`: identificador obligatorio; evento inexistente es `LookupError`; contar `obtenerTodos(eventoId=...)`; llamar `evento.publicar(cantidad, reloj.ahora())` y `guardar(evento, estado_esperado=BORRADOR)`. No invocar otros CU.
 
-- [ ] T-06 Publicar de forma atómica en el repositorio de eventos de Supabase
+- [x] T-06 Publicar de forma atómica en el repositorio de eventos de Supabase
       Archivos: `src/infraestructura/repositorios/repositorio_evento_supabase.py`
       Escenarios: E01, E02, E03, E04, E06
       Depende de: T-02
