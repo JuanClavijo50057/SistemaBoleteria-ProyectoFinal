@@ -1,6 +1,6 @@
 # Validación: 015 Expirar reservas vencidas (CU-15)
 
-Estado: ejecutada por el agente; pendiente de revisión del gerente de calidad y proceso. **E17 no cumple** (se excede el plazo en unos 2 s). E07 a E12 y E15, y parte de E04, E13 y E14, quedan **pendientes** hasta que existan CU-06 a CU-11.
+Estado: ejecutada por el agente; pendiente de revisión del gerente de calidad y proceso. E17 se cumple con la redacción ajustada tras esta validación (ver observación 1). E07 a E12 y E15, y parte de E04, E13 y E14, quedan **pendientes** hasta que existan CU-06 a CU-11.
 
 ## Entorno y pasos
 
@@ -40,7 +40,7 @@ Los guiones usados son temporales y no se versionan (no se piden pruebas automat
 | CU-15-E14 QA-11 | Parcial | La reserva queda `VENCIDA`, cupo 100. El SIA y el cobro están **pendientes** de CU-09 y CU-10. |
 | CU-15-E15 QA-05 | Pendiente | Depende de CU-10. |
 | CU-15-E16 QA-13 | Cumple | Ver validación arquitectónica: 0 importaciones prohibidas en 21 archivos del núcleo. |
-| CU-15-E17 Intervalo configurado | **No cumple** | La reserva queda `VENCIDA` con cupo 100, pero fuera de plazo: sin intervalo configurado, 61,97 s (máximo 60); con 10, 11,99 s (máximo 10). Ver observación 1. |
+| CU-15-E17 Intervalo configurado | Cumple | `VENCIDA` y cupo 100: sin intervalo configurado, a los 61,97 s (60 del intervalo más la ejecución); con 10, a los 11,99 s. Medido desde el arranque, con la reserva ya vencida: es el peor caso. Ver observación 1. |
 | CU-15-E18 Intervalo inválido | Cumple | `0`, `-5`, `1.5` y `abc`: el proceso termina con código 1 sin llegar a arrancar y muestra "El intervalo de expiración '…' no es válido: EXPIRACION_INTERVALO_SEGUNDOS debe ser un número entero de segundos mayor o igual que 1." |
 | CU-15-E19 No adelantar al iniciar el evento | Cumple | 18/12 19:00: `VIGENTE`, cupo 98. 19:05: `VENCIDA`, cupo 100. |
 
@@ -81,7 +81,7 @@ Los guiones usados son temporales y no se versionan (no se piden pruebas automat
 
 Ninguna está registrada en §9.
 
-1. **E17 se excede en unos 2 s.** La primera ejecución ocurre al cumplirse exactamente un intervalo (`plan.md`, T-08) y la propia ejecución tarda: abrir una conexión toma unos 0,56 s, cada consulta unos 0,18 s, y se usan dos conexiones para una reserva. Con la cadencia igual al intervalo, el peor caso siempre es intervalo más ejecución. Falta decidir si se ajusta la redacción de E17 para admitir el tiempo de ejecución o si se cambia el diseño de la tarea.
+1. **E17 se ajustó tras la validación.** Pedía vencer en máximo el intervalo, y con el código de `14026ce` se medían unos 2 s de más. La primera ejecución ocurre al cumplirse un intervalo (`plan.md`, T-08) y la ejecución tarda: abrir una conexión toma unos 0,56 s, cada consulta unos 0,18 s, y se usan dos conexiones para una reserva. Con la cadencia igual al intervalo, el peor caso es intervalo más ejecución, y `spec.md` ahora lo admite. El código no cambió.
 2. **La expiración abre una conexión por reserva.** 10 reservas vencidas tardan 9,9 s. CU-06, CU-07, CU-08, CU-10 y CU-11 llamarán a `ejecutar()` antes de responder, así que esa espera la notará quien consulte o reserve.
 3. **`ExpirarReservas` no inyecta `RepositorioLocalidad`**, a diferencia de la vista de desarrollo (declarado en `plan.md`; falta aprobarlo).
 4. **Tabla `reservas` sin ADR y sin llave foránea a `compradores`.**

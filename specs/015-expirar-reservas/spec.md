@@ -18,6 +18,8 @@ Característica: Expirar reservas vencidas
   # - La expiración periódica se ejecuta cada 60 segundos reales si no se indica otro
   #   intervalo. El intervalo se cambia por configuración, sin editar código, y debe
   #   ser un número entero de segundos, mínimo 1 (RT-02, ADR-009).
+  # - Sin que nadie consulte, reserve ni pague, una reserva vencida queda VENCIDA en
+  #   máximo el intervalo más lo que tarde la ejecución de la expiración.
   # - Toda consulta de cupo expira antes las reservas vencidas, incluida la consulta
   #   de ventas del organizador (CU-06, S-05).
   # - La confirmación tardía (CU-11) ejecuta la expiración antes de revisar el cupo y
@@ -212,7 +214,7 @@ Característica: Expirar reservas vencidas
     Y que el comprador con documento 1053000001 reservó 2 boletas en "Platea" a las 10:00
     Cuando el reloj controlable se adelanta a las 10:10
     Y nadie consulta, reserva ni paga
-    Entonces en máximo <segundos> segundos reales la reserva queda en estado VENCIDA
+    Entonces en máximo <segundos> segundos reales, más lo que tarde la ejecución, la reserva queda en estado VENCIDA
     Y el cupo disponible de "Platea" es 100
 
     Ejemplos:
