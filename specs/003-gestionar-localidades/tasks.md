@@ -11,7 +11,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2 h
       Alcance: Datos id, eventoId, nombre, aforo y precioBoleta. Nombre obligatorio y sin espacios al inicio ni al final; aforo entero ≥ 1; precio entero ≥ 0 (rechazar `bool` y decimales). `editar(...)` valida todo antes de asignar. `tieneNombreEquivalenteA` compara con `strip().casefold()`. Sin métodos de cupo.
 
-- [ ] T-02 Definir puerto RepositorioLocalidad
+- [x] T-02 Definir puerto RepositorioLocalidad
       Archivos: `src/application/puertos/repositorio_localidad.py`
       Escenarios: E01, E02, E03, E04, E05, E08, E09
       Depende de: T-01
