@@ -11,7 +11,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,25 h
       Alcance: `EstadoReserva` con VIGENTE, PAGADA, VENCIDA, ANULADA y CANCELADA.
 
-- [ ] T-02 Crear la entidad Reserva con la regla de vencimiento
+- [x] T-02 Crear la entidad Reserva con la regla de vencimiento
       Archivos: `src/domain/reserva.py`
       Escenarios: E01, E02, E03, E05, E19
       Depende de: T-01
