@@ -116,7 +116,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-11, T-14, T-16–T-18
       Estimación: 3 h
 
-- [ ] T-20 Documentar el intervalo de reintento
+- [x] T-20 Documentar el intervalo de reintento
       Archivos: `.env.example`
       Escenarios: E16–E18
       Depende de: T-19
