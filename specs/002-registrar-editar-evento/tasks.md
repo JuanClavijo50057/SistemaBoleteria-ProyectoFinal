@@ -123,7 +123,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Entregar el instante actual consciente de zona horaria en UTC, sin trasladar la lectura al núcleo.
 
-- [ ] T-18 Implementar RelojControlable
+- [x] T-18 Implementar RelojControlable
       Archivos: `src/infraestructura/relojes/reloj_controlable.py`
       Escenarios: E06, E07, E08
       Depende de: T-07
