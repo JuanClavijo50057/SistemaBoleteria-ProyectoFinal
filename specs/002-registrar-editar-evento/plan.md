@@ -70,9 +70,10 @@ Los DTO son artefactos auxiliares del caso de uso exigidos por AGENTS.md, no nue
 | `src/infraestructura/web/evento_respuesta.py` | Esquema HTTP de salida, separado de los DTO del núcleo. |
 | `src/infraestructura/web/router_administracion.py` | `RouterAdministracion`: operaciones de registro, recuperación de datos para editar y guardado de edición; transforma errores de datos o reglas en respuestas comprensibles. No replica la lógica de negocio. |
 | `src/infraestructura/composicion.py` | Composition Root único: configura los adaptadores disponibles, construye CU-02 e inyecta dependencias en el router. Se amplía progresivamente con otros CU. |
-| `src/infraestructura/web/organizador/eventos.html` | Formulario de registro y edición de eventos. |
-| `src/infraestructura/web/organizador/eventos.js` | Carga y envío de datos y visualización del resultado. |
-| `src/infraestructura/web/organizador/eventos.css` | Estilos mínimos de la pantalla. |
+| `src/infraestructura/web/organizador/eventos.html`, `eventos.js` | Lista de eventos con filtro por estado. |
+| `src/infraestructura/web/organizador/evento.html`, `evento.js` | Registro y edición de un evento (también aloja las localidades y la publicación). |
+| `src/infraestructura/web/organizador/comun.js` | Llamadas a la API, avisos y formatos compartidos. |
+| `src/infraestructura/web/organizador/eventos.css` | Estilos de las pantallas del organizador. |
 
 ### Archivos de apoyo y persistencia
 
@@ -144,7 +145,14 @@ El Composition Root instancia `RepositorioEventoSupabase`, `RelojSistema` o `Rel
 
 ## Interfaz web
 
-Una pantalla HTML del organizador permite registrar un evento y recuperar uno existente para editarlo. Campos: selector Concierto/Obra de teatro/Conferencia, nombre, fecha, hora de inicio y lugar. Muestra estado BORRADOR y confirmación o rechazo de la operación; una edición exitosa conserva el mismo id. HTML/JS puede comprobar campos por comodidad, pero el servidor vuelve a validar cada regla. El router ofrece POST `/admin/eventos` (registro), GET `/admin/eventos/{id}` (recuperación para edición) y PUT `/admin/eventos/{id}` (edición de los cinco datos). La pantalla puede recuperar un evento mediante su identificador; no exige un CU adicional de listado. El JSON de entrada usa `tipo`, `nombre`, `fecha` (AAAA-MM-DD), `horaInicio` (HH:MM), `lugar`; la respuesta incluye también `id` y `estado`. La interfaz presenta las fechas/horas locales. Los errores de datos y de estado se comunican de manera clara, sin exponer SQL o credenciales. No incluye publicación, cancelación, gestión de localidades ni compra. CU-01 proveerá el acceso autenticado; cualquier validación aislada previa a su integración se limita a un entorno de desarrollo, no a un módulo administrativo público de producción.
+La interfaz del organizador tiene una barra lateral (Todos los eventos, Nuevo evento) y dos pantallas:
+
+- `eventos.html`: lista de eventos con filtro por estado (`?estado=`), ordenada como la entrega el servidor. Cada evento se abre con **Editar** (BORRADOR) o **Ver** (los demás) (E10 a E12). El filtro es solo de presentación.
+- `evento.html`: crea un evento o, con `?id=<id>`, lo muestra para editarlo junto con sus localidades (CU-03) y la publicación (CU-04). Un evento que no está en BORRADOR se muestra sin acciones de cambio; el servidor sigue rechazando cualquier cambio.
+
+Para listar, el router ofrece GET `/admin/eventos`: `RegistrarEditarEvento.obtenerTodos()` usa `RepositorioEvento.obtenerTodos()`, omite los ELIMINADO y responde una lista con el mismo esquema que la consulta de un evento. No se crea otro CU. `comun.js` reúne lo que comparten las dos pantallas y `eventos.css` es su hoja de estilos.
+
+Campos: selector Concierto/Obra de teatro/Conferencia, nombre, fecha, hora de inicio y lugar. Muestra estado BORRADOR y confirmación o rechazo de la operación; una edición exitosa conserva el mismo id. HTML/JS puede comprobar campos por comodidad, pero el servidor vuelve a validar cada regla. El router ofrece POST `/admin/eventos` (registro), GET `/admin/eventos/{id}` (recuperación para edición) y PUT `/admin/eventos/{id}` (edición de los cinco datos). La pantalla recupera un evento mediante su identificador, tomado de la lista. El JSON de entrada usa `tipo`, `nombre`, `fecha` (AAAA-MM-DD), `horaInicio` (HH:MM), `lugar`; la respuesta incluye también `id` y `estado`. La interfaz presenta las fechas/horas locales. Los errores de datos y de estado se comunican de manera clara, sin exponer SQL o credenciales. No incluye publicación, cancelación, gestión de localidades ni compra. CU-01 proveerá el acceso autenticado; cualquier validación aislada previa a su integración se limita a un entorno de desarrollo, no a un módulo administrativo público de producción.
 
 ## Fuera de alcance
 

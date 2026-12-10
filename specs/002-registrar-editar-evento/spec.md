@@ -166,6 +166,50 @@ Característica: Registrar y editar evento en borrador
       | lugar          | VACIO      |
       | lugar          | ESPACIOS   |
 
+  # Consulta de eventos desde la administración (aprobado con el rediseño de la interfaz):
+  # - La lista muestra los eventos en cualquier estado, salvo los ELIMINADO (descartados),
+  #   ordenados por fecha y hora de inicio.
+  # - El filtro por estado solo cambia lo que se muestra; no modifica ningún evento.
+  # - Solo los eventos en BORRADOR se abren para editar; los demás, solo para consulta.
+
+  Escenario: CU-02-E10 - Consultar todos los eventos con su estado
+    Dado que un organizador tiene acceso al módulo de administración
+    Y que existen los siguientes eventos:
+      | nombre                  | fecha      | estado    |
+      | Obra de cierre cultural | 19/12/2026 | BORRADOR  |
+      | Concierto de fin de año | 18/12/2026 | PUBLICADO |
+      | Evento descartado       | 20/12/2026 | ELIMINADO |
+    Cuando consulta la lista de eventos
+    Entonces ve "Concierto de fin de año" y "Obra de cierre cultural", en ese orden
+    Y de cada uno ve el tipo, el nombre, la fecha, la hora de inicio, el lugar y el estado
+    Y "Evento descartado" no aparece
+
+  Esquema del escenario: CU-02-E11 - Filtrar los eventos por estado
+    Dado que un organizador tiene acceso al módulo de administración
+    Y que existen el evento "Obra de cierre cultural" en BORRADOR y "Concierto de fin de año" en PUBLICADO
+    Cuando filtra la lista por <filtro>
+    Entonces la lista muestra <eventos>
+
+    Ejemplos:
+      | filtro     | eventos                      |
+      | Todos      | los dos eventos              |
+      | Borrador   | solo "Obra de cierre cultural" |
+      | Publicado  | solo "Concierto de fin de año" |
+      | Cancelado  | ningún evento y lo informa   |
+      | Finalizado | ningún evento y lo informa   |
+
+  Esquema del escenario: CU-02-E12 - Abrir un evento desde la lista
+    Dado que un organizador tiene acceso al módulo de administración
+    Y que la lista muestra un evento en estado <estado>
+    Cuando lo abre desde la lista
+    Entonces ve los datos y las localidades del evento
+    Y el evento se abre <modo>
+
+    Ejemplos:
+      | estado    | modo                                        |
+      | BORRADOR  | para editar sus datos                       |
+      | PUBLICADO | solo para consulta, sin acciones de cambio  |
+
   # Límites de CU-02: las localidades se gestionan en CU-03 y la publicación en CU-04.
   # E03 comprueba el efecto observable de BORRADOR; la integración con cartelera y reservas se verifica al disponer de CU-07 y CU-08.
   # QA-05 (cierre de ventas al inicio) se verifica en CU-08, CU-10 y CU-11, según drivers.md §2; no es una operación de CU-02.

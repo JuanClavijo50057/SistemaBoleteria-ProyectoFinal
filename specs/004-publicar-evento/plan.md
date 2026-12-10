@@ -50,7 +50,7 @@ La entrada es solo el identificador, como en `obtenerPorId` de CU-02. La vista d
 | `src/infraestructura/repositorios/repositorio_evento_supabase.py` | `guardar` atiende la publicación según las precisiones. Estado cambiado o sin localidades: `ValueError`; inexistencia: `LookupError`; fallo de acceso: `RuntimeError`. |
 | `src/infraestructura/web/router_administracion.py` | Recibe `PublicarEvento` y expone la ruta; reutiliza `_ejecutar` y `EventoRespuesta`. |
 | `src/infraestructura/composicion.py` | Construye `PublicarEvento` con los repositorios y el reloj existentes. |
-| `src/infraestructura/web/organizador/eventos.html`, `eventos.js` | Botón «Publicar». |
+| `src/infraestructura/web/organizador/evento.html`, `evento.js` | Botón «Publicar». |
 
 No hay tablas nuevas ni cambios de esquema: `eventos.estado` ya admite PUBLICADO.
 
@@ -98,7 +98,7 @@ Sin variables nuevas: usa `DATABASE_URL`, `RELOJ_ADAPTADOR` y `RELOJ_INSTANTE_IN
 
 ## Interfaz web
 
-En `eventos.html`, un botón «Publicar» junto al enlace de localidades, visible con un evento cargado. No decide reglas: el servidor rechaza y la pantalla muestra su mensaje. Si se publica, actualiza el estado mostrado.
+En `evento.html`, un bloque «Publicar» debajo de las localidades, visible con un evento en BORRADOR. Pide confirmación y se deshabilita mientras haya cambios del evento sin guardar. No decide reglas: el servidor rechaza y la pantalla muestra su mensaje. Si se publica, actualiza el estado mostrado y la pantalla queda de solo lectura.
 
 | Método | Ruta | Respuesta correcta |
 |---|---|---|

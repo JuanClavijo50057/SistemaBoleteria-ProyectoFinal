@@ -32,6 +32,7 @@ class RouterAdministracion:
         self._publicar_evento = publicar_evento
         self.router = APIRouter(prefix="/admin/eventos", tags=["administración"])
         self.router.add_api_route("", self.registrar, methods=["POST"], status_code=201)
+        self.router.add_api_route("", self.listar, methods=["GET"])
         self.router.add_api_route("/{id}", self.obtener, methods=["GET"])
         self.router.add_api_route("/{id}", self.editar, methods=["PUT"])
         self.router.add_api_route("/{id}/publicar", self.publicar, methods=["POST"])
@@ -56,6 +57,10 @@ class RouterAdministracion:
             lambda: self._registrar_editar_evento.registrar(solicitud.a_entrada())
         )
         return EventoRespuesta.desde_salida(salida)
+
+    def listar(self) -> list[EventoRespuesta]:
+        salidas = self._ejecutar(self._registrar_editar_evento.obtenerTodos)
+        return [EventoRespuesta.desde_salida(salida) for salida in salidas]
 
     def obtener(self, id: str) -> EventoRespuesta:
         salida = self._ejecutar(lambda: self._registrar_editar_evento.obtenerPorId(id))
