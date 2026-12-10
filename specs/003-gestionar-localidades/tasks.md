@@ -109,7 +109,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Lista y acciones legibles; sin frameworks ni cambios al formulario de eventos.
 
-- [ ] T-16 Conectar la pantalla de localidades con la API
+- [x] T-16 Conectar la pantalla de localidades con la API
       Archivos: `src/infraestructura/web/organizador/localidades.js`
       Escenarios: E01, E02, E03, E04, E05, E06, E07, E09, E10, E11
       Depende de: T-12, T-13, T-14
