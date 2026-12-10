@@ -102,91 +102,91 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Crear tabla eventos con los siete campos y restricciones del plan, sin destruir datos; ejecutar el script en Supabase de desarrollo. Sin tabla de localidades ni CHECK basado en el reloj del servidor.
 
-- [ ] T-15 Implementar lectura e inserción del repositorio Supabase
+- [x] T-15 Implementar lectura e inserción del repositorio Supabase
       Archivos: `src/infraestructura/repositorios/repositorio_evento_supabase.py`
       Escenarios: E01, E02, E03, E05, E06
       Depende de: T-06, T-03, T-04, T-05, T-12, T-14
       Estimación: 3 h
       Alcance: Implementar la conexión configurada, consultas parametrizadas, buscarPorId, obtenerTodos e inserción; mapear discriminador a clase concreta, UUID y estado. Recuperar eventos históricos sin revalidar la fecha frente a ahora. No exponer detalles SQL al núcleo.
 
-- [ ] T-16 Completar escritura condicionada del repositorio Supabase
+- [x] T-16 Completar escritura condicionada del repositorio Supabase
       Archivos: `src/infraestructura/repositorios/repositorio_evento_supabase.py`
       Escenarios: E02, E04, E06, E08, E09
       Depende de: T-15
       Estimación: 2 h
       Alcance: Completar guardar con UPDATE condicionado por id y BORRADOR, exigir una fila afectada y confirmar o revertir la transacción. Nunca insertar al fallar una edición. Completar el contrato eliminar del puerto sin exponerlo en CU-02; no implementar flujos de eliminación del evento.
 
-- [ ] T-17 Implementar RelojSistema
+- [x] T-17 Implementar RelojSistema
       Archivos: `src/infraestructura/relojes/reloj_sistema.py`
       Escenarios: E01, E02, E06, E07, E08
       Depende de: T-07
       Estimación: 0,5 h
       Alcance: Entregar el instante actual consciente de zona horaria en UTC, sin trasladar la lectura al núcleo.
 
-- [ ] T-18 Implementar RelojControlable
+- [x] T-18 Implementar RelojControlable
       Archivos: `src/infraestructura/relojes/reloj_controlable.py`
       Escenarios: E06, E07, E08
       Depende de: T-07
       Estimación: 0,75 h
       Alcance: Recibir el instante inicial con zona horaria, normalizar a UTC y permitir fijar el instante en memoria. No crear rutas públicas de control.
 
-- [ ] T-19 Definir esquema HTTP EventoSolicitud
+- [x] T-19 Definir esquema HTTP EventoSolicitud
       Archivos: `src/infraestructura/web/evento_solicitud.py`
       Escenarios: E01, E02, E05, E09
       Depende de: T-08, T-12
       Estimación: 0,75 h
       Alcance: Representar los cinco datos de entrada según el JSON del plan; interpretar fecha y hora, rechazar formatos inválidos y campos ausentes, sin admitir cambio de estado.
 
-- [ ] T-20 Definir esquema HTTP EventoRespuesta
+- [x] T-20 Definir esquema HTTP EventoRespuesta
       Archivos: `src/infraestructura/web/evento_respuesta.py`
       Escenarios: E01, E02, E03
       Depende de: T-09, T-12
       Estimación: 0,5 h
       Alcance: Representar el JSON de respuesta con id, tipo, nombre, fecha, horaInicio, lugar y estado.
 
-- [ ] T-21 Implementar RouterAdministracion para eventos
+- [x] T-21 Implementar RouterAdministracion para eventos
       Archivos: `src/infraestructura/web/router_administracion.py`
       Escenarios: E01, E02, E04, E05, E06, E07, E08, E09
       Depende de: T-11, T-19, T-20
       Estimación: 2,5 h
       Alcance: Exponer POST /admin/eventos, GET /admin/eventos/{id} y PUT /admin/eventos/{id}; traducir DTO y errores sin replicar reglas de dominio ni filtrar credenciales. Mantener CU-01 como precondición de acceso; validar aisladamente solo en desarrollo mientras no esté integrado.
 
-- [ ] T-22 Documentar configuración inicial
+- [x] T-22 Documentar configuración inicial
       Archivos: `.env.example`
       Escenarios: E01, E06, E07, E08
       Depende de: T-13
       Estimación: 0,25 h
       Alcance: Documentar DATABASE_URL, RELOJ_ADAPTADOR y RELOJ_INSTANTE_INICIAL con ejemplos sin secretos; modo controlable con instante UTC. No exigir variables de otros CU.
 
-- [ ] T-23 Implementar Composition Root
+- [x] T-23 Implementar Composition Root
       Archivos: `src/infraestructura/composicion.py`
       Escenarios: E01, E02, E06, E07, E08
       Depende de: T-12, T-13, T-16, T-17, T-18, T-21, T-22
       Estimación: 2 h
       Alcance: Leer y validar configuración; seleccionar reloj, construir repositorio y caso de uso, inyectar en el router y exponer app FastAPI. Servir la interfaz del organizador prevista en el plan; comprobar arranque cuando estén sus archivos. No compartir transacciones globales ni exigir adaptadores de otros CU.
 
-- [ ] T-24 Construir formulario del organizador
+- [x] T-24 Construir formulario del organizador
       Archivos: `src/infraestructura/web/organizador/eventos.html`
       Escenarios: E01, E02, E04, E05, E07, E08, E09
       Depende de: T-23
       Estimación: 1 h
       Alcance: Crear campos, selector de tipo, recuperación por id, edición y área de estado/resultado. Referenciar los archivos JS y CSS previstos.
 
-- [ ] T-25 Aplicar estilos mínimos al formulario
+- [x] T-25 Aplicar estilos mínimos al formulario
       Archivos: `src/infraestructura/web/organizador/eventos.css`
       Escenarios: E01, E02
       Depende de: T-24
       Estimación: 0,5 h
       Alcance: Presentar los campos y mensajes de forma legible; no incorporar frameworks ni dedicar tiempo a diseño visual adicional.
 
-- [ ] T-26 Conectar formulario con la API
+- [x] T-26 Conectar formulario con la API
       Archivos: `src/infraestructura/web/organizador/eventos.js`
       Escenarios: E01, E02, E04, E05, E07, E08, E09
       Depende de: T-21, T-23, T-24
       Estimación: 1,5 h
       Alcance: Enviar POST/PUT y recuperar con GET; mantener id al editar, mostrar los datos y estado devueltos y comunicar rechazos. El servidor es autoridad de validación.
 
-- [ ] T-27 Validar CU-02 y registrar evidencias
+- [x] T-27 Validar CU-02 y registrar evidencias
       Archivos: `specs/002-registrar-editar-evento/validacion.md`
       Escenarios: E01, E02, E03, E04, E05, E06, E07, E08, E09
       Depende de: T-25, T-26

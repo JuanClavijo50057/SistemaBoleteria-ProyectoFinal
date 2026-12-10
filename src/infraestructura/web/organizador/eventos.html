@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizador: eventos</title>
+  <link rel="stylesheet" href="eventos.css">
+</head>
+<body>
+  <main>
+    <h1>Eventos culturales</h1>
+
+    <section aria-labelledby="titulo-recuperar">
+      <h2 id="titulo-recuperar">Recuperar un evento</h2>
+      <form id="formulario-recuperar" novalidate>
+        <label for="id-buscado">Identificador del evento</label>
+        <input id="id-buscado" name="id" type="text" autocomplete="off">
+        <button type="submit">Recuperar</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Registrar evento</h2>
+      <!-- Sin validación del navegador: el servidor tiene la última palabra. -->
+      <form id="formulario-evento" novalidate>
+        <label for="tipo">Tipo</label>
+        <select id="tipo" name="tipo">
+          <option value="">Seleccione un tipo</option>
+          <option value="Concierto">Concierto</option>
+          <option value="Obra de teatro">Obra de teatro</option>
+          <option value="Conferencia">Conferencia</option>
+        </select>
+
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text">
+
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date">
+
+        <label for="horaInicio">Hora de inicio (hora de Colombia)</label>
+        <input id="horaInicio" name="horaInicio" type="time">
+
+        <label for="lugar">Lugar</label>
+        <input id="lugar" name="lugar" type="text">
+
+        <div class="acciones">
+          <button id="boton-guardar" type="submit">Registrar</button>
+          <button id="boton-nuevo" type="button">Nuevo evento</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Resultado</h2>
+      <p id="mensaje" role="status" aria-live="polite">Aún no hay operaciones.</p>
+      <dl id="detalle" hidden>
+        <dt>Identificador</dt>
+        <dd id="detalle-id"></dd>
+        <dt>Estado</dt>
+        <dd id="detalle-estado"></dd>
+        <dt>Tipo</dt>
+        <dd id="detalle-tipo"></dd>
+        <dt>Nombre</dt>
+        <dd id="detalle-nombre"></dd>
+        <dt>Fecha</dt>
+        <dd id="detalle-fecha"></dd>
+        <dt>Hora de inicio</dt>
+        <dd id="detalle-horaInicio"></dd>
+        <dt>Lugar</dt>
+        <dd id="detalle-lugar"></dd>
+      </dl>
+    </section>
+  </main>
+  <script src="eventos.js" defer></script>
+</body>
+</html>
