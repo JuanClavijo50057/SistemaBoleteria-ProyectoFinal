@@ -18,7 +18,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,25 h
       Alcance: Misma firma. El contrato de `guardar` indica que, si el evento llega PUBLICADO con `estado_esperado=BORRADOR`, se cambia solo el estado, de forma atómica y solo si sigue en BORRADOR y tiene alguna localidad.
 
-- [ ] T-03 Agregar EventoSalida.desde_evento
+- [x] T-03 Agregar EventoSalida.desde_evento
       Archivos: `src/application/dto/evento_salida.py`
       Escenarios: E01, E02
       Depende de: ninguna
