@@ -4,7 +4,7 @@ Entrada: `spec.md` y `plan.md` de esta carpeta; `AGENTS.md`, `docs/arquitectura.
 
 Estado: propuesta para revisión del gerente de planeación. Las estimaciones son horas-persona; todas las tareas tienen un único archivo y un máximo de 4 horas. Los escenarios abreviados E01–E11 corresponden a CU-03-E01–CU-03-E11 de `spec.md`.
 
-- [ ] T-01 Implementar Localidad y sus invariantes
+- [x] T-01 Implementar Localidad y sus invariantes
       Archivos: `src/domain/localidad.py`
       Escenarios: E01, E02, E03, E06, E07, E08, E09, E10
       Depende de: ninguna
