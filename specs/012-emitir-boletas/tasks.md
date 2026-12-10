@@ -128,7 +128,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-17, T-19
       Estimación: 1 h
 
-- [ ] T-22 Validar CU-12 y registrar evidencias
+- [x] T-22 Validar CU-12 y registrar evidencias
       Archivos: `specs/012-emitir-boletas/validacion.md`
       Escenarios: E01–E18
       Depende de: T-01–T-21; esquemas de reservas, pagos y boletas aplicados en Supabase
