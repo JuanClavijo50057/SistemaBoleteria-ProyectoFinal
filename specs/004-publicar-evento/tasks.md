@@ -74,7 +74,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Mostrar el botón con un evento cargado y ocultarlo al reiniciar; enviar el POST, actualizar el estado mostrado si se publica y mostrar el mensaje del servidor si se rechaza. La pantalla no decide reglas.
 
-- [ ] T-11 Validar CU-04 y registrar evidencias
+- [x] T-11 Validar CU-04 y registrar evidencias
       Archivos: `specs/004-publicar-evento/validacion.md`
       Escenarios: E01, E02, E03, E04, E05, E06, E07, E08
       Depende de: T-04, T-10
