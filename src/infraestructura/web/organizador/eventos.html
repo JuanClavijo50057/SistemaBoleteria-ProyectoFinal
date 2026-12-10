@@ -7,74 +7,46 @@
   <link rel="stylesheet" href="eventos.css">
 </head>
 <body>
+  <aside class="barra-lateral">
+    <a class="marca" href="eventos.html">Boletería<small>Organizador</small></a>
+    <nav aria-label="Menú principal">
+      <p class="grupo">Eventos</p>
+      <a href="eventos.html" aria-current="page">Todos los eventos</a>
+      <a href="evento.html">Nuevo evento</a>
+    </nav>
+  </aside>
+
   <main>
-    <h1>Eventos culturales</h1>
+    <header class="encabezado">
+      <div>
+        <h1>Eventos culturales</h1>
+        <p class="subtitulo">Consulta, edita y publica los eventos de la universidad.</p>
+      </div>
+      <a class="boton boton-principal" href="evento.html">+ Nuevo evento</a>
+    </header>
 
-    <section aria-labelledby="titulo-recuperar">
-      <h2 id="titulo-recuperar">Recuperar un evento</h2>
-      <form id="formulario-recuperar" novalidate>
-        <label for="id-buscado">Identificador del evento</label>
-        <input id="id-buscado" name="id" type="text" autocomplete="off">
-        <button type="submit">Recuperar</button>
-      </form>
-    </section>
+    <div class="filtros" role="group" aria-label="Filtrar por estado" id="filtros"></div>
 
-    <section aria-labelledby="titulo-formulario">
-      <h2 id="titulo-formulario">Registrar evento</h2>
-      <!-- Sin validación del navegador: el servidor tiene la última palabra. -->
-      <form id="formulario-evento" novalidate>
-        <label for="tipo">Tipo</label>
-        <select id="tipo" name="tipo">
-          <option value="">Seleccione un tipo</option>
-          <option value="Concierto">Concierto</option>
-          <option value="Obra de teatro">Obra de teatro</option>
-          <option value="Conferencia">Conferencia</option>
-        </select>
+    <p id="aviso" role="status" aria-live="polite" hidden></p>
+    <p id="cargando" class="vacio">Cargando eventos…</p>
+    <p id="vacio" class="vacio" hidden></p>
+    <ul id="lista-eventos" class="tarjetas"></ul>
 
-        <label for="nombre">Nombre</label>
-        <input id="nombre" name="nombre" type="text">
-
-        <label for="fecha">Fecha</label>
-        <input id="fecha" name="fecha" type="date">
-
-        <label for="horaInicio">Hora de inicio (hora de Colombia)</label>
-        <input id="horaInicio" name="horaInicio" type="time">
-
-        <label for="lugar">Lugar</label>
-        <input id="lugar" name="lugar" type="text">
-
-        <div class="acciones">
-          <button id="boton-guardar" type="submit">Registrar</button>
-          <button id="boton-nuevo" type="button">Nuevo evento</button>
+    <template id="plantilla-evento">
+      <li class="tarjeta tarjeta-evento">
+        <div class="tarjeta-cabecera">
+          <span class="evento-estado"></span>
+          <span class="evento-tipo"></span>
         </div>
-      </form>
-    </section>
-
-    <section aria-labelledby="titulo-resultado">
-      <h2 id="titulo-resultado">Resultado</h2>
-      <p id="mensaje" role="status" aria-live="polite">Aún no hay operaciones.</p>
-      <dl id="detalle" hidden>
-        <dt>Identificador</dt>
-        <dd id="detalle-id"></dd>
-        <dt>Estado</dt>
-        <dd id="detalle-estado"></dd>
-        <dt>Tipo</dt>
-        <dd id="detalle-tipo"></dd>
-        <dt>Nombre</dt>
-        <dd id="detalle-nombre"></dd>
-        <dt>Fecha</dt>
-        <dd id="detalle-fecha"></dd>
-        <dt>Hora de inicio</dt>
-        <dd id="detalle-horaInicio"></dd>
-        <dt>Lugar</dt>
-        <dd id="detalle-lugar"></dd>
-      </dl>
-      <p>
-        <a id="enlace-localidades" href="localidades.html" hidden>Gestionar localidades</a>
-        <button id="boton-publicar" type="button" hidden>Publicar</button>
-      </p>
-    </section>
+        <h2 class="evento-nombre"></h2>
+        <p class="evento-inicio"></p>
+        <p class="evento-lugar"></p>
+        <a class="boton evento-abrir"></a>
+      </li>
+    </template>
   </main>
+
+  <script src="comun.js" defer></script>
   <script src="eventos.js" defer></script>
 </body>
 </html>

@@ -1,62 +1,502 @@
+:root {
+  --fondo: #f5f6fa;
+  --superficie: #ffffff;
+  --borde: #e3e5ee;
+  --texto: #1d2030;
+  --suave: #62677a;
+  --primario: #4338ca;
+  --primario-oscuro: #3730a3;
+  --primario-claro: #eef0ff;
+  --lateral: #1e1b4b;
+  --exito: #166534;
+  --exito-fondo: #ecfdf3;
+  --error: #b00020;
+  --error-fondo: #fdecef;
+  --radio: 0.6rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
-  padding: 1rem;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
   font-family: system-ui, sans-serif;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
-main {
-  max-width: 32rem;
-  margin: 0 auto;
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
-form {
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 2px;
+}
+
+/* Barra lateral */
+
+.barra-lateral {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 1.5rem 1rem;
+  background: var(--lateral);
+  color: #fff;
+}
+
+.marca {
+  display: block;
+  padding: 0 0.75rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marca small {
+  display: block;
+  color: #a5b4fc;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.barra-lateral nav {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.25rem;
+  margin-top: 2rem;
 }
 
-input,
-select,
-button {
+.grupo {
+  padding: 0 0.75rem;
+  color: #a5b4fc;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.barra-lateral nav a {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radio);
+  color: #e0e7ff;
+  text-decoration: none;
+}
+
+.barra-lateral nav a:hover {
+  background: rgb(255 255 255 / 8%);
+}
+
+.barra-lateral nav a[aria-current="page"] {
+  background: var(--primario);
+  color: #fff;
+}
+
+/* Contenido */
+
+main {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+main.angosto {
+  max-width: 52rem;
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.subtitulo {
+  color: var(--suave);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: var(--primario);
+  text-decoration: none;
+}
+
+.tarjeta {
+  padding: 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 5%);
+}
+
+section.tarjeta {
+  margin-bottom: 1rem;
+}
+
+section.tarjeta > h2 {
+  margin-bottom: 1rem;
+}
+
+/* Botones */
+
+.boton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
   font: inherit;
-  padding: 0.4rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  border-color: var(--primario);
+}
+
+.boton-principal {
+  border-color: var(--primario);
+  background: var(--primario);
+  color: #fff;
+}
+
+.boton-principal:hover {
+  background: var(--primario-oscuro);
+}
+
+.boton-peligro {
+  color: var(--error);
+}
+
+.boton-peligro:hover {
+  border-color: var(--error);
+  background: var(--error-fondo);
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .acciones {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.5rem;
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 }
 
-#mensaje.exito {
-  color: #1b5e20;
+/* Lista de eventos */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
 }
 
-#mensaje.error {
-  color: #b00020;
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
 }
 
-dt {
-  font-weight: bold;
+.filtro[aria-pressed="true"] {
+  border-color: var(--primario);
+  background: var(--primario-claro);
+  color: var(--primario-oscuro);
+  font-weight: 600;
 }
 
-dd {
-  margin: 0 0 0.5rem;
+.contador {
+  color: var(--suave);
+  font-size: 0.8rem;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta-evento {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tarjeta-evento .boton {
+  margin-top: auto;
+}
+
+.tarjeta-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.evento-tipo,
+.evento-inicio,
+.evento-lugar {
+  color: var(--suave);
+  font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
 
-#lista-localidades {
-  list-style: none;
+.evento-lugar {
+  margin-bottom: 0.75rem;
+}
+
+.etiqueta {
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.etiqueta-borrador {
+  background: #fef3c7;
+  color: #854d0e;
+}
+
+.etiqueta-publicado {
+  background: #dcfce7;
+  color: var(--exito);
+}
+
+.etiqueta-cancelado {
+  background: var(--error-fondo);
+  color: var(--error);
+}
+
+.etiqueta-finalizado {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.vacio {
+  padding: 1rem 0;
+  color: var(--suave);
+}
+
+/* Formularios */
+
+fieldset {
   margin: 0;
   padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rejilla-3 {
+  grid-template-columns: 2fr 1fr 1.4fr;
+}
+
+.ancho {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #c9ccd9;
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 400;
+}
+
+input:disabled,
+select:disabled {
+  background: var(--fondo);
+  color: var(--suave);
+}
+
+/* Localidades y publicación */
+
+.localidades {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .localidad {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid #ccc;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.4fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--borde);
   overflow-wrap: anywhere;
+}
+
+.localidad-acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.formulario-localidad {
+  margin-top: 1.25rem;
+}
+
+.formulario-localidad h3 {
+  margin-bottom: 0.75rem;
+}
+
+.tarjeta-publicar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pista {
+  color: #854d0e;
+  font-size: 0.9rem;
+}
+
+/* Avisos y diálogo */
+
+.aviso {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radio);
+  overflow-wrap: anywhere;
+}
+
+.aviso.exito {
+  background: var(--exito-fondo);
+  color: var(--exito);
+}
+
+.aviso.error {
+  background: var(--error-fondo);
+  color: var(--error);
+}
+
+.aviso.nota {
+  background: var(--primario-claro);
+  color: var(--primario-oscuro);
+}
+
+dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 0;
+  border-radius: var(--radio);
+  box-shadow: 0 10px 40px rgb(16 24 40 / 25%);
+}
+
+dialog::backdrop {
+  background: rgb(16 24 40 / 45%);
+}
+
+dialog p {
+  margin-top: 0.5rem;
+}
+
+/* Pantallas angostas: la barra lateral pasa arriba */
+
+@media (max-width: 48rem) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .barra-lateral {
+    position: static;
+    height: auto;
+    padding: 0.75rem 1rem;
+  }
+
+  .marca {
+    padding: 0;
+  }
+
+  .marca small,
+  .grupo {
+    display: none;
+  }
+
+  .barra-lateral nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  main {
+    padding: 1.25rem 1rem;
+  }
+
+  .rejilla,
+  .localidad {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

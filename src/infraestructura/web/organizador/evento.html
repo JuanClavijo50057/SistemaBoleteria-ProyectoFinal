@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizador: evento</title>
+  <link rel="stylesheet" href="eventos.css">
+</head>
+<body>
+  <aside class="barra-lateral">
+    <a class="marca" href="eventos.html">Boletería<small>Organizador</small></a>
+    <nav aria-label="Menú principal">
+      <p class="grupo">Eventos</p>
+      <a href="eventos.html">Todos los eventos</a>
+      <a id="menu-nuevo" href="evento.html">Nuevo evento</a>
+    </nav>
+  </aside>
+
+  <main class="angosto">
+    <a class="volver" href="eventos.html">← Todos los eventos</a>
+
+    <header class="encabezado">
+      <div>
+        <h1 id="titulo">Evento</h1>
+        <p class="subtitulo" id="identificador" hidden></p>
+      </div>
+      <span id="estado" hidden></span>
+    </header>
+
+    <p id="aviso-pagina" role="status" aria-live="polite" hidden></p>
+    <p id="solo-lectura" class="aviso nota" hidden>
+      Este evento solo se puede consultar: únicamente los borradores se pueden modificar.
+    </p>
+
+    <div id="contenido" hidden>
+      <section class="tarjeta" aria-labelledby="titulo-datos">
+        <h2 id="titulo-datos">Datos del evento</h2>
+        <!-- Sin validación del navegador: el servidor tiene la última palabra. -->
+        <form id="formulario-evento" novalidate>
+          <fieldset id="campos-evento" class="rejilla">
+            <label>Tipo
+              <select name="tipo">
+                <option value="">Seleccione un tipo</option>
+                <option value="Concierto">Concierto</option>
+                <option value="Obra de teatro">Obra de teatro</option>
+                <option value="Conferencia">Conferencia</option>
+              </select>
+            </label>
+            <label>Nombre
+              <input name="nombre" type="text" autocomplete="off">
+            </label>
+            <label>Fecha
+              <input name="fecha" type="date">
+            </label>
+            <label>Hora de inicio (Colombia)
+              <input name="horaInicio" type="time">
+            </label>
+            <label class="ancho">Lugar
+              <input name="lugar" type="text">
+            </label>
+          </fieldset>
+          <p id="aviso-evento" role="status" aria-live="polite" hidden></p>
+          <div class="acciones">
+            <button id="guardar-evento" class="boton boton-principal" type="submit">Crear evento</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-localidades">
+        <h2 id="titulo-localidades">Localidades</h2>
+        <p id="localidades-pendientes" class="vacio" hidden>
+          Crea el evento para poder agregar sus localidades.
+        </p>
+
+        <div id="bloque-localidades" hidden>
+          <p id="sin-localidades" class="vacio" hidden>El evento no tiene localidades.</p>
+          <ul id="lista-localidades" class="localidades"></ul>
+          <p id="aviso-localidades" role="status" aria-live="polite" hidden></p>
+
+          <form id="formulario-localidad" class="formulario-localidad" novalidate>
+            <h3 id="titulo-localidad">Agregar localidad</h3>
+            <div class="rejilla rejilla-3">
+              <label>Nombre
+                <input name="nombre" type="text" autocomplete="off">
+              </label>
+              <label>Aforo
+                <input name="aforo" type="text" inputmode="numeric" autocomplete="off">
+              </label>
+              <label>Precio de la boleta (COP)
+                <input name="precio" type="text" inputmode="numeric" autocomplete="off">
+              </label>
+            </div>
+            <div class="acciones">
+              <button id="guardar-localidad" class="boton boton-principal" type="submit">Agregar</button>
+              <button id="cancelar-localidad" class="boton" type="button" hidden>Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="tarjeta tarjeta-publicar" id="bloque-publicar" aria-labelledby="titulo-publicar" hidden>
+        <div>
+          <h2 id="titulo-publicar">Publicar</h2>
+          <p>Al publicarlo se habilita para los compradores y ya no se puede modificar.</p>
+          <p id="cambios-pendientes" class="pista" hidden>Guarda los cambios del evento antes de publicar.</p>
+          <p id="aviso-publicar" role="status" aria-live="polite" hidden></p>
+        </div>
+        <button id="publicar" class="boton boton-principal" type="button">Publicar evento</button>
+      </section>
+    </div>
+
+    <template id="plantilla-localidad">
+      <li class="localidad">
+        <strong class="localidad-nombre"></strong>
+        <span class="localidad-aforo"></span>
+        <span class="localidad-precio"></span>
+        <div class="localidad-acciones">
+          <button class="boton boton-modificar" type="button">Modificar</button>
+          <button class="boton boton-peligro boton-eliminar" type="button">Eliminar</button>
+        </div>
+      </li>
+    </template>
+
+    <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+      <form method="dialog">
+        <h2 id="dialogo-titulo"></h2>
+        <p id="dialogo-texto"></p>
+        <div class="acciones">
+          <button class="boton" value="cancelar" autofocus>Cancelar</button>
+          <button id="dialogo-aceptar" class="boton boton-principal" value="aceptar"></button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="comun.js" defer></script>
+  <script src="evento.js" defer></script>
+</body>
+</html>
