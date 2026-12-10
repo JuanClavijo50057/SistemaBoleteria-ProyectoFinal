@@ -74,7 +74,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,75 h
       Alcance: `nombre: str`, `aforo: StrictInt`, `precio: StrictInt`, `extra="forbid"` y conversión a `LocalidadEntrada`.
 
-- [ ] T-11 Definir esquema HTTP LocalidadRespuesta
+- [x] T-11 Definir esquema HTTP LocalidadRespuesta
       Archivos: `src/infraestructura/web/localidad_respuesta.py`
       Escenarios: E01, E02, E03, E10
       Depende de: T-04
