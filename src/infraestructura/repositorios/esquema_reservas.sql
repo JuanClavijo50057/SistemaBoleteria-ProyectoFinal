@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS reservas (
     evento_id UUID NOT NULL REFERENCES eventos (id),
     localidad_id UUID NOT NULL REFERENCES localidades (id),
     cantidad INTEGER NOT NULL,
-    total BIGINT NOT NULL,
+    total BIGINT NULL,
     descuento_aplicado BIGINT NOT NULL DEFAULT 0,
     creada_en TIMESTAMPTZ NOT NULL,
     expira_en TIMESTAMPTZ NOT NULL,

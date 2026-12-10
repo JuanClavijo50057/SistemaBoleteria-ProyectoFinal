@@ -1,4 +1,5 @@
 from datetime import datetime
+import uuid
 
 from src.domain.estado_reserva import EstadoReserva
 
@@ -15,18 +16,18 @@ class Reserva:
         eventoId: str,
         localidadId: str,
         cantidad: int,
-        total: int,
+        total: int | None,
         descuentoAplicado: int,
         creadaEn: datetime,
         expiraEn: datetime,
         estado: EstadoReserva = EstadoReserva.VIGENTE,
     ) -> None:
-        self._id = self._validar_texto_obligatorio(id, "id")
-        self._comprador_id = self._validar_texto_obligatorio(compradorId, "compradorId")
-        self._evento_id = self._validar_texto_obligatorio(eventoId, "eventoId")
-        self._localidad_id = self._validar_texto_obligatorio(localidadId, "localidadId")
+        self._id = self._validar_uuid(id, "id")
+        self._comprador_id = self._validar_uuid(compradorId, "compradorId")
+        self._evento_id = self._validar_uuid(eventoId, "eventoId")
+        self._localidad_id = self._validar_uuid(localidadId, "localidadId")
         self._cantidad = self._validar_cantidad(cantidad)
-        self._total = self._validar_monto(total, "total")
+        self._total = self._validar_total(total)
         self._descuento_aplicado = self._validar_monto(descuentoAplicado, "descuentoAplicado")
         self._creada_en = self._validar_instante(creadaEn, "creadaEn")
         self._expira_en = self._validar_instante(expiraEn, "expiraEn")
@@ -57,7 +58,7 @@ class Reserva:
         return self._cantidad
 
     @property
-    def total(self) -> int:
+    def total(self) -> int | None:
         return self._total
 
     @property
@@ -84,6 +85,33 @@ class Reserva:
         """Indica si el plazo ya se cumplió: expiraEn es menor o igual que ahora."""
         return self._expira_en <= self._validar_instante(ahora, "ahora")
 
+    def estaPagada(self) -> bool:
+        """Indica si el pago de la reserva fue confirmado."""
+        return self._estado == EstadoReserva.PAGADA
+
+    def ocupaCupo(self, ahora: datetime) -> bool:
+        """Indica si la reserva mantiene ocupado el cupo en el instante recibido."""
+        instante = self._validar_instante(ahora, "ahora")
+        return self._estado == EstadoReserva.PAGADA or (
+            self._estado == EstadoReserva.VIGENTE and self._expira_en > instante
+        )
+
+    def marcarPagada(self, ahora: datetime) -> None:
+        """Confirma una reserva VIGENTE cuyo plazo todavía no se haya cumplido."""
+        if self._estado != EstadoReserva.VIGENTE:
+            raise ValueError("Solo puede pagarse una reserva en estado VIGENTE.")
+        if self.estaVencida(ahora):
+            raise ValueError("No se puede pagar una reserva cuyo plazo ya se cumplió.")
+        self._estado = EstadoReserva.PAGADA
+
+    def marcarPagadaTrasConfirmacionTardia(self, ahora: datetime) -> None:
+        """Permite VENCIDA → PAGADA tras la revalidación transaccional de CU-11."""
+        if self._estado != EstadoReserva.VENCIDA:
+            raise ValueError("Solo puede confirmarse tarde una reserva en estado VENCIDA.")
+        if not self.estaVencida(ahora):
+            raise ValueError("La reserva todavía no había vencido al recibir la confirmación.")
+        self._estado = EstadoReserva.PAGADA
+
     def vencer(self, ahora: datetime) -> None:
         """Pasa a VENCIDA una reserva VIGENTE cuyo plazo ya se cumplió."""
         if self._estado != EstadoReserva.VIGENTE:
@@ -97,6 +125,15 @@ class Reserva:
         if not isinstance(valor, str) or not valor.strip():
             raise ValueError(f"El campo '{campo}' es obligatorio y no puede estar vacío.")
         return valor.strip()
+
+    @staticmethod
+    def _validar_uuid(valor: str, campo: str) -> str:
+        if not isinstance(valor, str) or not valor.strip():
+            raise ValueError(f"El campo '{campo}' debe ser un UUID válido.")
+        try:
+            return str(uuid.UUID(valor.strip()))
+        except (ValueError, AttributeError, TypeError) as error:
+            raise ValueError(f"El campo '{campo}' debe ser un UUID válido.") from error
 
     @classmethod
     def _validar_cantidad(cls, valor: int) -> int:
@@ -112,9 +149,17 @@ class Reserva:
         return valor
 
     @staticmethod
+    def _validar_total(valor: int | None) -> int | None:
+        if valor is None:
+            return None
+        if isinstance(valor, bool) or not isinstance(valor, int) or valor < 0:
+            raise ValueError("El campo 'total' debe ser un entero mayor o igual que 0.")
+        return valor
+
+    @staticmethod
     def _validar_monto(valor: int, campo: str) -> int:
         if isinstance(valor, bool) or not isinstance(valor, int) or valor < 0:
-            raise ValueError(f"El campo '{campo}' debe ser un número entero mayor o igual que 0.")
+            raise ValueError(f"El campo '{campo}' debe ser un entero mayor o igual que 0.")
         return valor
 
     @staticmethod
