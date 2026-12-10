@@ -74,7 +74,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-03; esquema de reservas aplicado en Supabase
       Estimación: 1 h
 
-- [ ] T-13 Implementar consultas y eliminación en el repositorio de boletas
+- [x] T-13 Implementar consultas y eliminación en el repositorio de boletas
       Archivos: `src/infraestructura/repositorios/repositorio_boleta_supabase.py`
       Escenarios: E07, E09, E15
       Depende de: T-03, T-12
