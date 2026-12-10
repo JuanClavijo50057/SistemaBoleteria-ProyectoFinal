@@ -1,37 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pagar reserva | Boletería cultural</title>
-    <link rel="stylesheet" href="pago.css">
-    <script src="pago.js" defer></script>
-  </head>
-  <body>
-    <main class="contenedor">
-      <header class="encabezado">
-        <p class="marca">Universidad de Caldas · Eventos culturales</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprador: pagar reserva</title>
+  <link rel="stylesheet" href="pago.css">
+</head>
+<body>
+  <header class="barra-superior">
+    <a class="marca" href="pago.html">Boletería<small>Comprador</small></a>
+  </header>
+
+  <main class="angosto">
+    <header class="encabezado">
+      <div>
         <h1>Pagar reserva</h1>
-        <p>El sistema verificará el total y el estado de la reserva antes de iniciar el pago.</p>
-      </header>
+        <p class="subtitulo">
+          Tus boletas quedan apartadas 10 minutos. Paga antes de que venza el plazo:
+          el sistema verifica la reserva y su total antes de cobrar.
+        </p>
+      </div>
+    </header>
 
-      <section class="panel" aria-labelledby="titulo-pago">
-        <h2 id="titulo-pago">Datos de la reserva</h2>
-        <form id="formulario-pago">
-          <label for="reserva-id">Identificador de reserva</label>
-          <input id="reserva-id" name="reservaId" type="text" required autocomplete="off">
-          <button id="boton-pagar" type="submit">Consultar y pagar</button>
-        </form>
+    <section class="tarjeta" aria-labelledby="titulo-pago">
+      <h2 id="titulo-pago">Tu reserva</h2>
+      <!-- Sin validación del navegador: el servidor tiene la última palabra. -->
+      <form id="formulario-pago" novalidate>
+        <label>Identificador de la reserva
+          <input id="reserva-id" name="reservaId" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="Ej.: 3f2b8c1e-7a4d-4e1f-9b6a-2c8d5e7f1a90">
+        </label>
+        <div class="acciones">
+          <button id="boton-pagar" class="boton boton-principal" type="submit">Pagar reserva</button>
+        </div>
+      </form>
 
-        <dl id="detalle-pago" class="detalle" hidden>
-          <div><dt>Estado</dt><dd id="estado-pago"></dd></div>
-          <div><dt>Total</dt><dd id="total-pago"></dd></div>
-          <div><dt>Boletas</dt><dd id="emision-pago"></dd></div>
-        </dl>
-        <p id="mensaje-pago" role="status" aria-live="polite">Aún no se ha solicitado el pago.</p>
-      </section>
+      <p id="mensaje-pago" role="status" aria-live="polite" hidden></p>
 
-      <footer>Los datos del pago se validan en el servidor. Esta pantalla no solicita datos de tarjeta.</footer>
-    </main>
-  </body>
+      <dl id="detalle-pago" class="detalle" hidden>
+        <div><dt>Estado del pago</dt><dd><span id="estado-pago"></span></dd></div>
+        <div><dt>Total</dt><dd id="total-pago"></dd></div>
+        <div><dt>Boletas</dt><dd id="emision-pago"></dd></div>
+      </dl>
+    </section>
+
+    <p class="pie">Esta pantalla no solicita datos de tarjeta: el cobro lo procesa la pasarela configurada.</p>
+  </main>
+
+  <script src="pago.js" defer></script>
+</body>
 </html>
