@@ -1,12 +1,12 @@
 # Arquitectura del sistema de boletería cultural — Universidad de Caldas
 
 ## Estado
-Borrador base de arquitectura (Iteración 1 y SDD en Iteración 2)
+Iteración 2 en curso. Construidos CU-02, CU-03, CU-04 y CU-15; CU-10 en desarrollo; los demás casos de uso, pendientes.
 
 ## 1. Propósito y alcance
 Este documento consolida la arquitectura base del sistema de boletería para eventos culturales de la Universidad de Caldas, articulando las decisiones registradas en los `ADR-001` a `ADR-011`, las vistas arquitectónicas y de secuencia del sistema, y la deuda técnica inicial aceptada.
 
-En esta primera fase el objetivo es consolidar la documentación base del proyecto (ADR, vistas, normas/roles, actas de iteración y este documento de arquitectura), dejando la redacción de especificaciones (`spec.md`), planes (`plan.md`), tareas (`tasks.md`) y la implementación funcional bajo Specification-Driven Development (SDD) para la Iteración 2.
+La Iteración 1 consolidó la documentación base (ADR, vistas, normas, roles y este documento). Las especificaciones y la implementación bajo Specification-Driven Development (SDD) se hacen en la Iteración 2, caso de uso por caso de uso (`specs/`).
 
 ## 2. Estilo arquitectónico y regla de dependencia
 El sistema adopta **Clean Architecture** (`ADR-001`) como estilo arquitectónico principal:
@@ -75,4 +75,29 @@ QA-13 (regla de dependencia) no tiene secuencia: se verifica en la revisión de 
 - **Simulación del SIA y entorno de pruebas:** Se utiliza un SIA simulado y entornos de prueba de pasarelas/mensajería en lugar de integraciones productivas institucionales, lo cual deberá mantenerse acotado tras su puerto para facilitar pruebas y demostraciones.
 - **Descuento académico por documento no verificado (R-05):** como el comprador no se autentica, cualquier persona puede digitar el documento de un estudiante o egresado y obtener el descuento. El sistema solo consulta al SIA por documento; queda como punto a validar con el docente.
 - **Arquitectura frontend sin framework SPA:** Usar HTML + CSS + JS directo agiliza la implementación inicial, pero exige disciplina de organización de archivos y estados en el cliente conforme crezcan las vistas en Iteración 2.
-- **Aplazamiento de artefactos SDD (`spec.md`, `plan.md`, `tasks.md`) e implementación a Iteración 2:** La Iteración 1 cierra con la base documental y estructural lista, trasladando la especificación detallada por caso de uso y la construcción del código a la siguiente iteración.
+
+Las siguientes provienen de las observaciones de los `validacion.md`:
+
+**Seguridad**
+
+- **Tablas abiertas por la API de datos de Supabase (CU-02, CU-03, CU-15):** `eventos`, `localidades` y `reservas` no tienen RLS, y en `eventos` y `localidades` se comprobó que los roles `anon` y `authenticated` tienen todos los permisos. Con la clave anónima del proyecto se pueden modificar sin pasar por las reglas. Resolver antes de usar datos reales.
+- **Sin control de acceso (CU-01 sin construir):** las rutas `/admin` son públicas y una publicación no se puede deshacer. Usar solo en desarrollo.
+
+**Diseño y documentación**
+
+- **Tablas sin ADR:** `localidades` y `reservas` se crearon como excepción declarada en sus planes. `reservas.comprador_id` no tiene llave foránea hasta que exista `compradores`.
+- **Vistas desactualizadas:** la vista de desarrollo no lista `Reloj` para Administración (CU-03 y CU-04 lo usan); `ExpirarReservas` no inyecta `RepositorioLocalidad`, al contrario de la vista; la vista lógica indica que un evento tiene `1..*` localidades y los borradores admiten cero.
+- **Pasarela simulada:** `specs/015-expirar-reservas/spec.md` la menciona y no está en la vista de desarrollo ni en `ADR-007`. Decidir antes de cerrar CU-10.
+- **`RepositorioEvento.guardar` no escribe estados distintos de PUBLICADO:** CU-05 (cancelar) tendrá que ampliar el puerto o el adaptador.
+
+**Funcionamiento**
+
+- **Expiración con una conexión por reserva (CU-15):** vencer 10 reservas tarda unos 10 s, y los casos de uso que expiran antes de responder harán sentir esa espera.
+- **Reloj controlable fijo:** solo se establece al arrancar; cambiar la hora exige reiniciar.
+- **Lista de eventos sin paginación (CU-02).**
+- **Mensajes de formato parcialmente en inglés,** generados por Pydantic.
+
+**Validación pendiente**
+
+- Escenarios que dependen de casos de uso sin construir: CU-02-E03, CU-04-E05 y varios de CU-15 (ver su `validacion.md`).
+- El rediseño de la interfaz del organizador se validó con repositorios en memoria; las evidencias de interfaz anteriores de CU-02 a CU-04 corresponden a las pantallas reemplazadas.
