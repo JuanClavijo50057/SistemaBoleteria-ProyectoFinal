@@ -12,11 +12,15 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from src.application.gestionar_localidades import GestionarLocalidades
 from src.application.puertos.reloj import Reloj
 from src.application.registrar_editar_evento import RegistrarEditarEvento
 from src.infraestructura.relojes.reloj_controlable import RelojControlable
 from src.infraestructura.relojes.reloj_sistema import RelojSistema
 from src.infraestructura.repositorios.repositorio_evento_supabase import RepositorioEventoSupabase
+from src.infraestructura.repositorios.repositorio_localidad_supabase import (
+    RepositorioLocalidadSupabase,
+)
 from src.infraestructura.web.router_administracion import RouterAdministracion
 
 _RAIZ_PROYECTO = Path(__file__).resolve().parents[2]
@@ -47,17 +51,22 @@ def _crear_reloj() -> Reloj:
 
 
 def crear_app() -> FastAPI:
-    """Lee y valida la configuración, construye CU-02 y expone la aplicación web."""
+    """Lee y valida la configuración, construye CU-02 y CU-03 y expone la aplicación web."""
     load_dotenv(_RAIZ_PROYECTO / ".env", override=False)
     url_base_datos = _leer_obligatoria("DATABASE_URL")
 
-    repositorio_evento = RepositorioEventoSupabase(
-        lambda: psycopg.connect(url_base_datos, connect_timeout=10)
-    )
-    registrar_editar_evento = RegistrarEditarEvento(repositorio_evento, _crear_reloj())
+    def conectar() -> psycopg.Connection:
+        return psycopg.connect(url_base_datos, connect_timeout=10)
+
+    reloj = _crear_reloj()
+    repositorio_evento = RepositorioEventoSupabase(conectar)
+    repositorio_localidad = RepositorioLocalidadSupabase(conectar)
+    registrar_editar_evento = RegistrarEditarEvento(repositorio_evento, reloj)
+    gestionar_localidades = GestionarLocalidades(repositorio_evento, repositorio_localidad, reloj)
 
     app = FastAPI(title="Sistema de Boletería")
-    app.include_router(RouterAdministracion(registrar_editar_evento).router)
+    router_administracion = RouterAdministracion(registrar_editar_evento, gestionar_localidades)
+    app.include_router(router_administracion.router)
     app.mount(
         "/organizador",
         StaticFiles(directory=_DIRECTORIO_ORGANIZADOR, check_dir=False),
