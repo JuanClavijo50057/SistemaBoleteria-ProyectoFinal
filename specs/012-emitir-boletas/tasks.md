@@ -2,7 +2,7 @@
 
 E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones de persona. Los datos de demostración que falten para validar se crean fuera del repositorio, porque `plan.md` no nombra ningún archivo para ellos.
 
-- [ ] T-01 Definir EstadoBoleta
+- [x] T-01 Definir EstadoBoleta
       Archivos: `src/domain/estado_boleta.py`
       Escenarios: E01
       Depende de: ninguna
