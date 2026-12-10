@@ -67,7 +67,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 3 h
       Alcance: `guardar` y `eliminar` en una transacción que bloquea la fila del evento (`FOR SHARE`) y comprueba el estado esperado. Traducir nombre repetido, número fuera de rango y estado cambiado a `ValueError`; inexistencia a `LookupError`. Una modificación fallida nunca inserta.
 
-- [ ] T-10 Definir esquema HTTP LocalidadSolicitud
+- [x] T-10 Definir esquema HTTP LocalidadSolicitud
       Archivos: `src/infraestructura/web/localidad_solicitud.py`
       Escenarios: E01, E03, E06, E07, E10
       Depende de: T-03
