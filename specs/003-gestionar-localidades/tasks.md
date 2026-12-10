@@ -102,7 +102,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Nombre y estado del evento, lista de localidades, formulario de alta y modificación, botón de eliminar y área de mensajes. Aforo y precio como texto con `inputmode="numeric"`. Referenciar `eventos.css` y `localidades.js`.
 
-- [ ] T-15 Añadir estilos de la lista de localidades
+- [x] T-15 Añadir estilos de la lista de localidades
       Archivos: `src/infraestructura/web/organizador/eventos.css`
       Escenarios: E01, E02
       Depende de: T-14
