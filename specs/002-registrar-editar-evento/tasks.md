@@ -186,7 +186,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1,5 h
       Alcance: Enviar POST/PUT y recuperar con GET; mantener id al editar, mostrar los datos y estado devueltos y comunicar rechazos. El servidor es autoridad de validación.
 
-- [ ] T-27 Validar CU-02 y registrar evidencias
+- [x] T-27 Validar CU-02 y registrar evidencias
       Archivos: `specs/002-registrar-editar-evento/validacion.md`
       Escenarios: E01, E02, E03, E04, E05, E06, E07, E08, E09
       Depende de: T-25, T-26
