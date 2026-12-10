@@ -32,7 +32,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: id, eventoId, nombre, aforo y precio.
 
-- [ ] T-05 Implementar consulta y alta en GestionarLocalidades
+- [x] T-05 Implementar consulta y alta en GestionarLocalidades
       Archivos: `src/application/gestionar_localidades.py`
       Escenarios: E01, E02, E05, E06, E08, E09, E10, E11
       Depende de: T-01, T-02, T-03, T-04
