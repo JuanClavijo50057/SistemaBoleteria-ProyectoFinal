@@ -18,7 +18,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: `buscarPorId(id)`, `obtenerTodos(*, eventoId=None)`, `guardar(localidad, *, estado_evento_esperado, es_nueva)` y `eliminar(id, *, estado_evento_esperado)`.
 
-- [ ] T-03 Definir DTO LocalidadEntrada
+- [x] T-03 Definir DTO LocalidadEntrada
       Archivos: `src/application/dto/localidad_entrada.py`
       Escenarios: E01, E02, E03, E06, E07, E08
       Depende de: ninguna
