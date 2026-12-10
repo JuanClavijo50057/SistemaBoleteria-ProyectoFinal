@@ -38,7 +38,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-02–T-05
       Estimación: 3 h
 
-- [ ] T-07 Marcar la emisión verificada y enviar las boletas (Flujo, pasos 7 y 8)
+- [x] T-07 Marcar la emisión verificada y enviar las boletas (Flujo, pasos 7 y 8)
       Archivos: `src/application/emitir_boletas.py`
       Escenarios: E01, E04, E05, E07, E08, E11
       Depende de: T-06
