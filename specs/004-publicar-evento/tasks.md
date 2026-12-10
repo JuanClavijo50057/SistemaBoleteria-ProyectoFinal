@@ -4,7 +4,7 @@ Entrada: `spec.md` y `plan.md` de esta carpeta; `AGENTS.md`, `docs/arquitectura.
 
 Estado: propuesta para revisión del gerente de planeación. Las estimaciones son horas-persona; todas las tareas tienen un único archivo y un máximo de 4 horas. Los escenarios abreviados E01–E08 corresponden a CU-04-E01–CU-04-E08 de `spec.md`.
 
-- [ ] T-01 Implementar la transición Evento.publicar
+- [x] T-01 Implementar la transición Evento.publicar
       Archivos: `src/domain/evento.py`
       Escenarios: E01, E02, E03, E04, E06, E08
       Depende de: ninguna
