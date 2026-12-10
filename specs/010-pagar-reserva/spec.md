@@ -144,5 +144,37 @@ Característica: Pagar reserva
     Y bloquea nuevos cobros para R1 mientras se verifica el intento original
     Y no emite boletas ni extiende el plazo de la reserva
 
-  # [NECESITA ACLARACIÓN: las fuentes permiten precios de 0 COP y no definen el pago de un total cero. ¿Se confirma una reserva gratuita sin cobro o se usa otro flujo? Propuesta: confirmación sin cargo, a revisar antes de implementarla; no tratar cero como total ausente.]
-  # [NECESITA ACLARACIÓN: si una respuesta APROBADO a la solicitud inicial llega después del vencimiento o cierre, o tras cancelarse el evento, ¿cómo se entrega al procesamiento CU-11 sin crear una dependencia CU-10 -> CU-11 no prevista? Propuesta: conservar el intento PENDIENTE y la respuesta/referencia recuperable, y resolverlo por CU-11 desde infraestructura; nunca confirmar fuera de plazo ni repetir el cobro.]
+  Escenario: CU-10-E16 — Confirmar una reserva gratuita sin cobro externo
+    Dado que R1 tiene total definitivo de 0 COP porque el precio de General es 0 COP
+    Y el reloj marca "2026-12-10T15:01:00Z"
+    Cuando el comprador solicita pagar R1
+    Entonces se registra una única operación aprobada de 0 COP y R1 queda PAGADA
+    Y se realizan 0 llamadas a la pasarela de pago
+    Y se solicita emitir exactamente 2 boletas mediante CU-12
+    Y quedan 8 cupos disponibles, sin descontar dos veces los cupos reservados
+    Cuando el comprador solicita pagar R1 nuevamente
+    Entonces se rechaza la solicitud sin crear otra operación ni emitir otras boletas
+
+  Esquema del escenario: CU-10-E17 — Conservar una aprobación recibida fuera de las condiciones de confirmación normal
+    Dado que R1 tiene total definitivo de 45000 COP
+    Y el reloj marca "<solicitud>"
+    Y R1 vence en "<vence>" y el evento inicia en "<inicio>"
+    Y se admite un único intento de pago de R1 antes de que cambien las condiciones
+    Cuando la pasarela simulada responde APROBADO con referencia "P-TARDIO" en "<respuesta>" y la reserva y el evento se encuentran en los estados <reserva> y <evento>
+    Entonces se conserva de forma persistente la aprobación recibida, su referencia y la identidad del intento original
+    Y el intento permanece pendiente de resolución por CU-11, sin registrar un rechazo ficticio
+    Y CU-10 no confirma la reserva ni solicita emisión de boletas ni inicia otro cobro
+    Y el comprador recibe un resultado pendiente de resolución
+    Cuando el sistema reinicia y recupera el resultado pendiente
+    Entonces la aprobación permanece disponible para CU-11 desde infraestructura
+    Y la resolución posterior no requiere efectuar un nuevo cobro
+    Ejemplos:
+      | solicitud            | vence                | inicio               | respuesta            | reserva | evento    |
+      | 2026-12-10T15:01:00Z | 2026-12-10T15:10:00Z | 2026-12-10T17:00:00Z | 2026-12-10T15:10:00Z | VENCIDA | PUBLICADO |
+      | 2026-12-10T15:01:00Z | 2026-12-10T15:10:00Z | 2026-12-10T15:05:00Z | 2026-12-10T15:05:00Z | VIGENTE | PUBLICADO |
+      | 2026-12-10T15:01:00Z | 2026-12-10T15:10:00Z | 2026-12-10T17:00:00Z | 2026-12-10T15:02:00Z | ANULADA | CANCELADO |
+
+  # Los escenarios son independientes; los datos específicos de cada escenario sustituyen los del antecedente cuando corresponda.
+  # Aclaraciones resueltas y aprobadas: total cero sin cargo externo; aprobación fuera de las condiciones normales conservada para CU-11 desde infraestructura.
+  # La demostración inicial usa Mercado Pago y Wompi simulados (S-04); no acredita una integración sandbox real.
+  # No quedan marcas de aclaración abiertas. Los escenarios integrados requieren los CU indicados en la traza.
