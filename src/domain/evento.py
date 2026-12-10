@@ -102,6 +102,17 @@ class Evento(ABC):
     def estaPublicado(self) -> bool:
         return self._estado == EstadoEvento.PUBLICADO
 
+    def publicar(self, cantidadLocalidades: int, ahora: datetime) -> None:
+        """Pasa el evento de BORRADOR a PUBLICADO si aún no inicia y tiene localidades."""
+        if not self.estaEnBorrador():
+            raise ValueError("Solo se pueden publicar eventos en estado BORRADOR.")
+        if self.ventaCerrada(ahora):
+            raise ValueError("No se puede publicar un evento desde su hora de inicio.")
+        if cantidadLocalidades < 1:
+            raise ValueError("El evento debe tener al menos una localidad para publicarse.")
+
+        self._estado = EstadoEvento.PUBLICADO
+
     def obtenerInicio(self) -> datetime:
         """Combina fecha y hora en America/Bogota y retorna el instante en UTC."""
         return self._combinar_inicio_utc(self._fecha, self._hora_inicio)
