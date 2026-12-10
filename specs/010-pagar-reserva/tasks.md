@@ -2,25 +2,25 @@
 
 Estado: actualizado con las aclaraciones aprobadas por el desarrollador el 09/12/2026. T-01 a T-04 están habilitadas para iniciar; no iniciar tareas con dependencias ausentes ni asumir aprobación de contratos compartidos. Cada tarea modifica un archivo de producto (más la casilla de seguimiento prevista en fase 4). Los E01–E17 son los escenarios CU-10-E01 a CU-10-E17. Las horas son estimaciones, no duración del agente. T-01–T-04 pueden implementarse ahora; T-05–T-07 pueden seguir tras revisar sus contratos y dependencias; no crear componentes de otros CU. Reutilizar archivos compartidos si ya existen. Si una decisión pendiente afecta una tarea, detener esa tarea, no improvisar. Las tareas de simulación no equivalen a sandbox real; si se exige, aprobar la ampliación del plan y agregar las tareas correspondientes antes de declarar el CU completo.
 
-- [ ] T-01 Definir EstadoPago
+- [x] T-01 Definir EstadoPago
       Archivos: `src/domain/estado_pago.py`
       Escenarios: E01–E06, E11, E13, E15, E16, E17
       Depende de: ninguna
       Estimación: 0.5 h
 
-- [ ] T-02 Implementar Pago e invariantes
+- [x] T-02 Implementar Pago e invariantes
       Archivos: `src/domain/pago.py`
       Escenarios: E01–E05, E11, E13, E15, E16, E17
       Depende de: T-01
       Estimación: 2 h
 
-- [ ] T-03 Definir DTO ResultadoPago
+- [x] T-03 Definir DTO ResultadoPago
       Archivos: `src/application/dto/resultado_pago.py`
       Escenarios: E01–E03, E12, E13, E15, E17
       Depende de: T-01
       Estimación: 0.5 h
 
-- [ ] T-04 Definir puerto PasarelaPago
+- [x] T-04 Definir puerto PasarelaPago
       Archivos: `src/application/puertos/pasarela_pago.py`
       Escenarios: E01–E03, E11–E13, E15, E17
       Depende de: T-02, T-03
