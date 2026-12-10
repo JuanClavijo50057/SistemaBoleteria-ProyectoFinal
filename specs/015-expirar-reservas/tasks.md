@@ -39,7 +39,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Inyectar RepositorioReserva y Reloj. `ejecutar() -> ExpiracionSalida`: obtener `ahora`, pedir las reservas VIGENTE con `expiranHasta=ahora`, llamar `vencer(ahora)` y `guardar(reserva, estado_esperado=VIGENTE)` por cada una, y contar solo las que se guardaron. No consulta pagos ni usa otro CU. En E07 a E15, este CU solo aporta la expiración bajo demanda; cada CU la llama en su propio plan.
 
-- [ ] T-06 Crear el esquema de la tabla reservas
+- [x] T-06 Crear el esquema de la tabla reservas
       Archivos: `src/infraestructura/repositorios/esquema_reservas.sql`
       Escenarios: E01, E04, E05
       Depende de: ninguna
