@@ -165,7 +165,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2 h
       Alcance: Leer y validar configuración; seleccionar reloj, construir repositorio y caso de uso, inyectar en el router y exponer app FastAPI. Servir la interfaz del organizador prevista en el plan; comprobar arranque cuando estén sus archivos. No compartir transacciones globales ni exigir adaptadores de otros CU.
 
-- [ ] T-24 Construir formulario del organizador
+- [x] T-24 Construir formulario del organizador
       Archivos: `src/infraestructura/web/organizador/eventos.html`
       Escenarios: E01, E02, E04, E05, E07, E08, E09
       Depende de: T-23
