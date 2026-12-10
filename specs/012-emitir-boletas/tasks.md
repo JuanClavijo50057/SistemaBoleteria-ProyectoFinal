@@ -80,7 +80,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-03, T-12
       Estimación: 1.5 h
 
-- [ ] T-14 Implementar el guardado atómico de la emisión
+- [x] T-14 Implementar el guardado atómico de la emisión
       Archivos: `src/infraestructura/repositorios/repositorio_boleta_supabase.py`
       Escenarios: E01, E02, E08–E10, E12
       Depende de: T-13

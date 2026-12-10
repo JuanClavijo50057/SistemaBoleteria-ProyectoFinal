@@ -8,6 +8,7 @@ import psycopg
 from src.application.puertos.repositorio_boleta import RepositorioBoleta
 from src.domain.boleta import Boleta
 from src.domain.estado_boleta import EstadoBoleta
+from src.domain.estado_reserva import EstadoReserva
 
 
 class RepositorioBoletaSupabase(RepositorioBoleta):
@@ -55,6 +56,43 @@ class RepositorioBoletaSupabase(RepositorioBoleta):
         with self._transaccion() as conexion:
             filas = conexion.execute(f"{sentencia} ORDER BY reserva_id, id", parametros).fetchall()
         return [self._a_boleta(fila) for fila in filas]
+
+    def guardar(self, boletas: list[Boleta]) -> bool:
+        reservas = {boleta.reservaId for boleta in boletas}
+        if len(reservas) != 1:
+            raise ValueError("El lote debe contener boletas de una sola reserva.")
+        reserva_id = uuid.UUID(reservas.pop())
+
+        with self._transaccion() as conexion:
+            # El bloqueo de la reserva serializa dos emisiones simultáneas. No se piden
+            # otros bloqueos para no invertir el orden localidad → reserva.
+            fila = conexion.execute(
+                "SELECT estado FROM public.reservas WHERE id = %s FOR UPDATE", (reserva_id,)
+            ).fetchone()
+            if fila is None:
+                raise LookupError("No existe la reserva de las boletas.")
+            if fila[0] != EstadoReserva.PAGADA.value:
+                raise ValueError("Solo se emiten boletas de una reserva PAGADA.")
+            if conexion.execute(
+                "SELECT 1 FROM public.boletas WHERE reserva_id = %s LIMIT 1", (reserva_id,)
+            ).fetchone():
+                return False
+            for boleta in boletas:
+                conexion.execute(
+                    "INSERT INTO public.boletas "
+                    "(id, reserva_id, codigo, imagen_qr, valor, con_descuento, estado) "
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s)",
+                    (
+                        uuid.UUID(boleta.id),
+                        reserva_id,
+                        boleta.codigo,
+                        boleta.imagenQR,
+                        boleta.valor,
+                        boleta.conDescuento,
+                        boleta.estado.value,
+                    ),
+                )
+        return True
 
     def eliminar(self, id: str) -> bool:
         boleta_id = self._a_uuid(id)
