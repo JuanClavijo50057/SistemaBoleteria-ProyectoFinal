@@ -32,7 +32,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Reemplazar `_a_salida` y `_NOMBRES_TIPO` por `EventoSalida.desde_evento`. El comportamiento de CU-02 no cambia, incluido el rechazo de editar fuera de BORRADOR.
 
-- [ ] T-05 Implementar el caso de uso PublicarEvento
+- [x] T-05 Implementar el caso de uso PublicarEvento
       Archivos: `src/application/publicar_evento.py`
       Escenarios: E01, E02, E03, E04, E05, E07, E08
       Depende de: T-01, T-02, T-03
