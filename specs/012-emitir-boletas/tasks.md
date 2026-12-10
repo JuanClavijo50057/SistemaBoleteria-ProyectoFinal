@@ -20,7 +20,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-02
       Estimación: 0.75 h
 
-- [ ] T-04 Definir puerto GeneradorBoleta
+- [x] T-04 Definir puerto GeneradorBoleta
       Archivos: `src/application/puertos/generador_boleta.py`
       Escenarios: E01, E09, E10, E12, E14, E15
       Depende de: ninguna
