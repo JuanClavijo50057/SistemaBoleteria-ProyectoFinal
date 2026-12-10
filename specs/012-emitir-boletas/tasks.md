@@ -56,13 +56,13 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: ninguna
       Estimación: 0.5 h
 
-- [ ] T-10 Actualizar la spec de CU-10: emisión y envío por separado
+- [x] T-10 Actualizar la spec de CU-10: emisión y envío por separado
       Archivos: `specs/010-pagar-reserva/spec.md`
       Escenarios: E10, E11
       Depende de: ninguna; va en el mismo commit que T-11
       Estimación: 0.5 h
 
-- [ ] T-11 Adaptar PagarReserva al resultado de CU-12 y sus mensajes
+- [x] T-11 Adaptar PagarReserva al resultado de CU-12 y sus mensajes
       Archivos: `src/application/pagar_reserva.py`
       Escenarios: E01, E10, E11
       Depende de: T-07, T-09, T-10
