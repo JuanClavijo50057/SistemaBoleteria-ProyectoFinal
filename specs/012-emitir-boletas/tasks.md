@@ -98,7 +98,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-04, T-15
       Estimación: 1.5 h
 
-- [ ] T-17 Agregar boletasEnviadas a la respuesta HTTP
+- [x] T-17 Agregar boletasEnviadas a la respuesta HTTP
       Archivos: `src/infraestructura/web/pago_respuesta.py`
       Escenarios: E11
       Depende de: T-09
