@@ -53,7 +53,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Recibir `PublicarEvento` y exponer `POST /admin/eventos/{id}/publicar` (200) con `_ejecutar` y `EventoRespuesta`; errores 404, 422 y 503. Las demás rutas no cambian.
 
-- [ ] T-08 Ampliar el Composition Root
+- [x] T-08 Ampliar el Composition Root
       Archivos: `src/infraestructura/composicion.py`
       Escenarios: E01, E08
       Depende de: T-05, T-06, T-07
