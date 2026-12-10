@@ -60,7 +60,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2 h
       Alcance: Conexión inyectada, `buscarPorId` y `obtenerTodos` con Psycopg 3 y SQL parametrizado; reconstruir `Localidad`; fallos de acceso a `RuntimeError`.
 
-- [ ] T-09 Completar escritura condicionada del repositorio de localidades
+- [x] T-09 Completar escritura condicionada del repositorio de localidades
       Archivos: `src/infraestructura/repositorios/repositorio_localidad_supabase.py`
       Escenarios: E01, E02, E03, E04, E05, E09, E10, E11
       Depende de: T-08
