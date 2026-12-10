@@ -116,7 +116,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2 h
       Alcance: Completar guardar con UPDATE condicionado por id y BORRADOR, exigir una fila afectada y confirmar o revertir la transacción. Nunca insertar al fallar una edición. Completar el contrato eliminar del puerto sin exponerlo en CU-02; no implementar flujos de eliminación del evento.
 
-- [ ] T-17 Implementar RelojSistema
+- [x] T-17 Implementar RelojSistema
       Archivos: `src/infraestructura/relojes/reloj_sistema.py`
       Escenarios: E01, E02, E06, E07, E08
       Depende de: T-07
