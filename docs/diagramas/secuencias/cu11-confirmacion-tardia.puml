@@ -5,6 +5,7 @@ participant "Pasarela de pago\n(Mercado Pago o Wompi)" as Proveedor
 participant "WebhookPasarela" as Webhook
 participant "ProcesarConfirmacionTardia\n<<CU-11>>" as CU11
 participant "Reloj\n<<puerto>>" as Reloj
+participant "ExpirarReservas\n<<CU-15>>" as CU15
 participant "Repositorios\n(Supabase)" as Repo
 participant "EmitirBoletas\n<<CU-12>>" as CU12
 participant "ReembolsarPago\n<<CU-16>>" as CU16
@@ -25,6 +26,8 @@ alt resultado RECHAZADO
 else resultado APROBADO
   CU11 -> Reloj : ahora()
   Reloj --> CU11 : instante actual
+  CU11 -> CU15 : ejecutar()
+  note right : Libera antes las reservas vencidas, fuera de la\ntransacción de la confirmación (ADR-008)
   CU11 -> Repo : abre transacción y bloquea la fila del comprador\ny después la de la localidad (ADR-005, ADR-011)
   CU11 -> Repo : obtiene Reserva, Evento, Localidad\ny boletas del comprador en el evento
 

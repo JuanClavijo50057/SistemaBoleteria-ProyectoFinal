@@ -2,7 +2,7 @@
 title CU-15 Expirar reservas vencidas (cumple QA-04; ADR-005, ADR-008)
 
 participant "TareaExpiracion\n(periódica)" as Tarea
-participant "ConsultarCartelera, ReservarBoletas\no PagarReserva (bajo demanda)" as Demanda
+participant "ConsultarVentasEvento, ConsultarCartelera,\nReservarBoletas, PagarReserva o\nProcesarConfirmacionTardia (bajo demanda)" as Demanda
 participant "ExpirarReservas\n<<CU-15>>" as CU15
 participant "Reloj\n<<puerto>>\n(sistema o controlable)" as Reloj
 participant "Repositorios\n(Supabase)" as Repo
