@@ -8,7 +8,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: ninguna
       Estimación: 0.5 h
 
-- [ ] T-02 Implementar Boleta, sus invariantes y el reparto de valores
+- [x] T-02 Implementar Boleta, sus invariantes y el reparto de valores
       Archivos: `src/domain/boleta.py`
       Escenarios: E01–E03, E05, E09
       Depende de: T-01
