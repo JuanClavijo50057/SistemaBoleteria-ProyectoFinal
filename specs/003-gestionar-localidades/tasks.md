@@ -95,7 +95,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Un solo reloj compartido por CU-02 y CU-03; construir el repositorio y el caso de uso nuevos e inyectarlos en el router. Sin variables nuevas.
 
-- [ ] T-14 Construir la pantalla de localidades
+- [x] T-14 Construir la pantalla de localidades
       Archivos: `src/infraestructura/web/organizador/localidades.html`
       Escenarios: E01, E02, E03, E04, E06, E07
       Depende de: T-13

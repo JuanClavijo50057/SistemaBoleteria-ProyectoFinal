@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizador: localidades</title>
+  <link rel="stylesheet" href="eventos.css">
+</head>
+<body>
+  <main>
+    <h1>Localidades del evento</h1>
+    <p><a href="eventos.html">Volver a eventos</a></p>
+
+    <section aria-labelledby="titulo-evento">
+      <h2 id="titulo-evento">Evento</h2>
+      <dl id="detalle-evento" hidden>
+        <dt>Nombre</dt>
+        <dd id="evento-nombre"></dd>
+        <dt>Estado</dt>
+        <dd id="evento-estado"></dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Localidades registradas</h2>
+      <p id="sin-localidades" hidden>El evento no tiene localidades.</p>
+      <ul id="lista-localidades"></ul>
+      <template id="plantilla-localidad">
+        <li class="localidad">
+          <strong class="localidad-nombre"></strong>
+          <span class="localidad-aforo"></span>
+          <span class="localidad-precio"></span>
+          <div class="acciones">
+            <button class="boton-modificar" type="button">Modificar</button>
+            <button class="boton-eliminar" type="button">Eliminar</button>
+          </div>
+        </li>
+      </template>
+    </section>
+
+    <section aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Agregar localidad</h2>
+      <!-- Sin validación del navegador: el servidor tiene la última palabra. -->
+      <form id="formulario-localidad" novalidate>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="off">
+
+        <label for="aforo">Aforo</label>
+        <input id="aforo" name="aforo" type="text" inputmode="numeric" autocomplete="off">
+
+        <label for="precio">Precio de la boleta (COP)</label>
+        <input id="precio" name="precio" type="text" inputmode="numeric" autocomplete="off">
+
+        <div class="acciones">
+          <button id="boton-guardar" type="submit">Agregar</button>
+          <button id="boton-cancelar" type="button">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Resultado</h2>
+      <p id="mensaje" role="status" aria-live="polite">Aún no hay operaciones.</p>
+    </section>
+  </main>
+  <script src="localidades.js" defer></script>
+</body>
+</html>
