@@ -130,7 +130,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,75 h
       Alcance: Recibir el instante inicial con zona horaria, normalizar a UTC y permitir fijar el instante en memoria. No crear rutas públicas de control.
 
-- [ ] T-19 Definir esquema HTTP EventoSolicitud
+- [x] T-19 Definir esquema HTTP EventoSolicitud
       Archivos: `src/infraestructura/web/evento_solicitud.py`
       Escenarios: E01, E02, E05, E09
       Depende de: T-08, T-12
