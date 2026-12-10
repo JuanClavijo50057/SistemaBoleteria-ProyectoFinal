@@ -130,7 +130,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Apuntar a `localidades.html?evento=<id>` al registrar o recuperar un evento.
 
-- [ ] T-19 Validar CU-03 y registrar evidencias
+- [x] T-19 Validar CU-03 y registrar evidencias
       Archivos: `specs/003-gestionar-localidades/validacion.md`
       Escenarios: E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11
       Depende de: T-15, T-16, T-18
