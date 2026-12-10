@@ -104,7 +104,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-09
       Estimación: 0.5 h
 
-- [ ] T-18 Implementar TareaEmision
+- [x] T-18 Implementar TareaEmision
       Archivos: `src/infraestructura/tareas/tarea_emision.py`
       Escenarios: E16, E17
       Depende de: T-08
