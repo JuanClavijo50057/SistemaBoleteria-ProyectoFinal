@@ -46,7 +46,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,75 h
       Alcance: Tabla `reservas` e índice `(estado, expira_en)` con las columnas y restricciones de `plan.md`, sin borrar datos. `comprador_id` queda sin llave foránea. Se ejecuta después de `esquema_localidades.sql`.
 
-- [ ] T-07 Implementar el repositorio de reservas en Supabase
+- [x] T-07 Implementar el repositorio de reservas en Supabase
       Archivos: `src/infraestructura/repositorios/repositorio_reserva_supabase.py`
       Escenarios: E01, E02, E03, E05, E06
       Depende de: T-03, T-06
