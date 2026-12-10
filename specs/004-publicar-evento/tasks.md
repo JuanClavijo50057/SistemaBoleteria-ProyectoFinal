@@ -46,7 +46,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 3 h
       Alcance: Cuando el evento llega PUBLICADO, en una transacción: bloquear la fila del evento (`FOR UPDATE`), comprobar que siga en BORRADOR y que exista alguna localidad, y actualizar solo `estado`. Estado cambiado o sin localidades: `ValueError`; inexistencia: `LookupError`; fallo de acceso: `RuntimeError`. La edición de CU-02 no cambia.
 
-- [ ] T-07 Exponer la ruta de publicación en RouterAdministracion
+- [x] T-07 Exponer la ruta de publicación en RouterAdministracion
       Archivos: `src/infraestructura/web/router_administracion.py`
       Escenarios: E01, E02, E03, E04, E08
       Depende de: T-05
