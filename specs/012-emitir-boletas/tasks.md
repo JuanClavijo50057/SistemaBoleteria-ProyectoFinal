@@ -86,7 +86,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-13
       Estimación: 2.5 h
 
-- [ ] T-15 Agregar la librería de QR
+- [x] T-15 Agregar la librería de QR
       Archivos: `requirements.txt`
       Escenarios: E01, E05
       Depende de: ninguna
