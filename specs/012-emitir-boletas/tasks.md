@@ -92,7 +92,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: ninguna
       Estimación: 0.5 h
 
-- [ ] T-16 Implementar GeneradorBoletaQR
+- [x] T-16 Implementar GeneradorBoletaQR
       Archivos: `src/infraestructura/boletas/generador_boleta_qr.py`
       Escenarios: E01, E05, E12, E14
       Depende de: T-04, T-15
