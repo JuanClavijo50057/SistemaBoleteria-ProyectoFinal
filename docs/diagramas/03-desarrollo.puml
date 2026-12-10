@@ -79,7 +79,7 @@ package "domain" as dominio {
 }
 
 package "infraestructura: adaptadores de salida" as salida {
-    class "Repositorios Supabase\n(uno por repositorio, ADR-004, ADR-005)" as repos
+    class "Repositorios Supabase\n(uno por repositorio, ADR-004, ADR-005, ADR-011)" as repos
     class AdaptadorMercadoPago
     class AdaptadorWompi
     class MensajeriaSMTP

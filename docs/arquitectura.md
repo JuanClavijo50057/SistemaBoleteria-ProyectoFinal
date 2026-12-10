@@ -4,7 +4,7 @@
 Borrador base de arquitectura (Iteración 1 y SDD en Iteración 2)
 
 ## 1. Propósito y alcance
-Este documento consolida la arquitectura base del sistema de boletería para eventos culturales de la Universidad de Caldas, articulando las decisiones registradas en los `ADR-001` a `ADR-010`, las vistas arquitectónicas y de secuencia del sistema, y la deuda técnica inicial aceptada.
+Este documento consolida la arquitectura base del sistema de boletería para eventos culturales de la Universidad de Caldas, articulando las decisiones registradas en los `ADR-001` a `ADR-011`, las vistas arquitectónicas y de secuencia del sistema, y la deuda técnica inicial aceptada.
 
 En esta primera fase el objetivo es consolidar la documentación base del proyecto (ADR, vistas, normas/roles, actas de iteración y este documento de arquitectura), dejando la redacción de especificaciones (`spec.md`), planes (`plan.md`), tareas (`tasks.md`) y la implementación funcional bajo Specification-Driven Development (SDD) para la Iteración 2.
 
@@ -22,18 +22,18 @@ El sistema adopta **Clean Architecture** (`ADR-001`) como estilo arquitectónico
 - **Configuración y composición:** **Variables de entorno** (documentadas en `.env.example`) leídas en un punto único de composición fuera del núcleo (`ADR-009`), permitiendo intercambiar adaptadores sin modificar el núcleo.
 
 ## 4. Resolución de drivers, reglas y flujos clave
-- **Persistencia, identidad y concurrencia (`ADR-005`):** Uso de transacciones relacionales ACID con bloqueo pesimista a nivel de fila/localidad en PostgreSQL para evitar sobreventas ante reservas/pagos concurrentes, manteniendo llamadas externas fuera de bloqueos prolongados. El comprador se identifica por su documento de identidad (sin contraseña), conservando sus datos de contacto y respetando el límite máximo de 4 boletas por evento y documento.
-- **Modelo de integración con pasarelas (`ADR-006`):** Puerto único de pasarela con estados canónicos (**APROBADO**, **RECHAZADO**, **PENDIENTE**), control de idempotencia por intento/referencia, bloqueo de nuevos intentos conflictivos mientras exista un pago pendiente o aprobado sobre la reserva y reembolso automático cuando llegue una confirmación aprobada sobre una reserva vencida o cancelada.
+- **Persistencia, identidad y concurrencia (`ADR-005`):** Uso de transacciones relacionales ACID con bloqueo pesimista a nivel de fila/localidad en PostgreSQL para evitar sobreventas ante reservas/pagos concurrentes, manteniendo llamadas externas fuera de bloqueos prolongados. El comprador se identifica por su documento de identidad (sin contraseña), conservando sus datos de contacto y respetando el límite máximo de 4 boletas por evento y documento. Para garantizar ese límite y el descuento único, se bloquea primero la fila del comprador y después la de la localidad (`ADR-011`).
+- **Modelo de integración con pasarelas (`ADR-006`):** Puerto único de pasarela con estados canónicos (**APROBADO**, **RECHAZADO**, **PENDIENTE**), control de idempotencia por intento/referencia, bloqueo de nuevos intentos conflictivos mientras exista un pago pendiente o aprobado sobre la reserva y, cuando llegue una confirmación aprobada sobre una reserva vencida, confirmación de la compra si todavía hay cupo o reembolso automático si no lo hay, si el evento ya inició o si fue cancelado; también se reembolsa si confirmar superaría el límite de 4 boletas o repetiría el descuento (`ADR-011`).
 - **Pasarelas concretas, mensajería y SIA (`ADR-007`):** **Mercado Pago Colombia** y **Wompi** como pasarelas intercambiables por configuración; **correo electrónico gratuito (SMTP / plan gratuito)** junto con un **adaptador simulado** para notificación/entrega de boletas; y un **adaptador SIA simulado** con datos controlados de estudiantes y egresados para el cálculo de tarifas diferenciales.
 - **Tiempo y expiración (`ADR-008`):** Puerto de reloj con adaptadores de **reloj del sistema** y **reloj controlable** (para pruebas deterministas), combinando expiración al consultar/reservar/confirmar con un proceso periódico para reservas de 10 minutos y el cierre de venta al inicio del evento.
 - **Emisión de boletas (`ADR-010`):** Generación de código único aleatorio no consecutivo y generación local gratuita de código/imagen QR detrás de un puerto en la capa externa.
 
 ## 5. Vistas arquitectónicas y diagramas de secuencia
-Las vistas y diagramas de secuencia se documentan de forma modular en `docs/vistas/`:
+El contexto está en `docs/contexto.md`, las vistas en `docs/vistas/` y sus diagramas en `docs/diagramas/` (las secuencias en `docs/diagramas/secuencias/`):
 
-- **Vista de contexto:** Relación del sistema con organizador, comprador, reloj, base de datos relacional (Supabase), pasarelas de pago, SIA simulado, mensajería y emisión de QR.
-- **Vista lógica:** Estructura del núcleo (entidades, reglas, casos de uso y puertos) y su relación con las interfaces web.
-- **Vista de desarrollo:** Organización de carpetas/módulos y dirección de dependencias entre capas.
+- **Vista de contexto:** El sistema como caja negra, con el comprador, el organizador y tres sistemas externos: pasarela de pago, SIA y servicio de mensajería.
+- **Vista lógica:** Modelo de dominio: entidades, relaciones, reglas y estados.
+- **Vista de desarrollo:** Capas, casos de uso, puertos, adaptadores y dirección de las dependencias.
 - **Vista de procesos:** Coordinación en tiempo de ejecución de concurrencia/bloqueos, expiración de 10 minutos, estados de pago, confirmaciones tardías con reembolso y cierre al inicio del evento.
 - **Vista física / despliegue:** Nodos y componentes en ejecución (navegador con HTML/CSS/JS, servidor FastAPI, base de datos en Supabase y servicios externos).
 - **Diagramas de secuencia de casos de uso primarios:** Secuencias detalladas para los casos de uso primarios del sistema.
@@ -49,6 +49,7 @@ Las vistas y diagramas de secuencia se documentan de forma modular en `docs/vist
 - `ADR-008`: Tiempo y expiración — Puerto de reloj, expiración al consultar/periódica y cierre al inicio del evento.
 - `ADR-009`: Configuración y composición de adaptadores — Variables de entorno y punto único de composición.
 - `ADR-010`: Emisión de boletas — Código aleatorio no consecutivo y generación de QR detrás de puertos.
+- `ADR-011`: Límite de boletas y descuento por comprador — Bloqueo del comprador además de la localidad.
 
 ## 7. Contexto del sistema
 Detalle en [`contexto.md`](contexto.md) (nivel 1 de C4).
@@ -61,10 +62,10 @@ Los casos de uso que más condicionan la arquitectura están en `drivers.md` §4
 
 | Caso de uso | Escenarios de calidad | ADR |
 |-------------|-----------------------|-----|
-| CU-08 Reservar boletas | QA-01, QA-04, QA-05 | `ADR-005`, `ADR-008` |
-| CU-09 Calcular tarifa diferencial | QA-08, QA-11 | `ADR-007` |
+| CU-08 Reservar boletas | QA-01, QA-04, QA-05 | `ADR-005`, `ADR-008`, `ADR-011` |
+| CU-09 Calcular tarifa diferencial | QA-08, QA-11 | `ADR-007`, `ADR-011` |
 | CU-10 Pagar reserva | QA-02, QA-05, QA-06 | `ADR-006`, `ADR-007`, `ADR-008` |
-| CU-11 Procesar confirmación tardía de pago | QA-06, QA-07 | `ADR-005`, `ADR-006`, `ADR-008` |
+| CU-11 Procesar confirmación tardía de pago | QA-06, QA-07 | `ADR-005`, `ADR-006`, `ADR-008`, `ADR-011` |
 | CU-13 Notificar al comprador (con CU-12) | QA-03, QA-10, QA-12 | `ADR-007`, `ADR-009`, `ADR-010` |
 | CU-15 Expirar reservas vencidas | QA-04 | `ADR-005`, `ADR-008` |
 
@@ -72,5 +73,6 @@ QA-13 (regla de dependencia) no tiene secuencia: se verifica en la revisión de 
 
 ## 9. Deuda técnica aceptada
 - **Simulación del SIA y entorno de pruebas:** Se utiliza un SIA simulado y entornos de prueba de pasarelas/mensajería en lugar de integraciones productivas institucionales, lo cual deberá mantenerse acotado tras su puerto para facilitar pruebas y demostraciones.
+- **Descuento académico por documento no verificado (R-05):** como el comprador no se autentica, cualquier persona puede digitar el documento de un estudiante o egresado y obtener el descuento. El sistema solo consulta al SIA por documento; queda como punto a validar con el docente.
 - **Arquitectura frontend sin framework SPA:** Usar HTML + CSS + JS directo agiliza la implementación inicial, pero exige disciplina de organización de archivos y estados en el cliente conforme crezcan las vistas en Iteración 2.
 - **Aplazamiento de artefactos SDD (`spec.md`, `plan.md`, `tasks.md`) e implementación a Iteración 2:** La Iteración 1 cierra con la base documental y estructural lista, trasladando la especificación detallada por caso de uso y la construcción del código a la siguiente iteración.

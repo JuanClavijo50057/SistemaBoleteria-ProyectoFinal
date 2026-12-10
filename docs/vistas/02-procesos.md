@@ -23,7 +23,7 @@ Diagrama: [diagramas/02-procesos.puml](../diagramas/02-procesos.puml)
 
 ### Concurrencia
 
-- **Reserva y confirmación:** cada operación que aparta o libera cupo abre una transacción corta y bloquea la fila de la localidad. Dos compradores sobre el mismo último cupo se atienden en turno (ADR-005).
+- **Reserva y confirmación:** cada operación que aparta o libera cupo abre una transacción corta y bloquea la fila de la localidad. Dos compradores sobre el mismo último cupo se atienden en turno (ADR-005). Al reservar, asignar el descuento o confirmar tarde se bloquea antes la fila del comprador, para respetar el límite de boletas y el descuento único (ADR-011).
 - **Llamadas externas:** la pasarela, el SIA y la mensajería se llaman fuera de la transacción, para no retener bloqueos mientras se espera la red (ADR-005).
 - **Tiempo:** las reservas vencen de dos formas: con la tarea periódica y bajo demanda, antes de consultar cupo, reservar o confirmar un pago. Las dos usan el puerto Reloj (ADR-008).
 - **Webhook:** la confirmación tardía puede llegar repetida; se procesa una sola vez por referencia externa (idempotencia, ADR-006).
@@ -31,7 +31,7 @@ Diagrama: [diagramas/02-procesos.puml](../diagramas/02-procesos.puml)
 ## 3. Justificación
 
 - RT-05: dos interfaces web sobre una sola API, es decir, el mismo núcleo (ADR-001, ADR-003).
-- RT-03, OB-01 y QA-01: Supabase (PostgreSQL) con transacciones y bloqueo pesimista sobre la localidad (ADR-004, ADR-005).
+- RT-03, OB-01 y QA-01: Supabase (PostgreSQL) con transacciones y bloqueo pesimista sobre la localidad y el comprador (ADR-004, ADR-005, ADR-011).
 - OB-04, QA-02 y QA-03: la API solo conoce puertos; la pasarela activa y el canal de mensajería se eligen con variables de entorno (ADR-007, ADR-009).
 - OB-05, RT-04 y QA-04: tarea periódica más expiración bajo demanda (ADR-008).
 - R-02, QA-06 y QA-07: el pago pendiente bloquea reintentos y el webhook es idempotente (ADR-006).

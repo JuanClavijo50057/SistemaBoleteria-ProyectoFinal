@@ -1,7 +1,7 @@
 # ADR-005: Persistencia y concurrencia — Transacciones relacionales, bloqueo de cupos y comprador por documento
 
 ## Estado
-Aceptado
+Aceptado. Complementado por [ADR-011](ADR-011-limite-boletas-y-descuento-por-comprador.md): además de la localidad se bloquea al comprador para garantizar el límite de boletas y el descuento único.
 
 ## Contexto
 El sistema de boletería para eventos culturales de la Universidad de Caldas debe evitar la sobreventa de boletas cuando múltiples compradores reservan o pagan al mismo tiempo, garantizando que el cupo disponible por localidad respete el aforo congelado al publicar, las boletas pagadas, las reservas vigentes (de 10 minutos) y el límite máximo de 4 boletas por evento y documento de identidad, sin exigir contraseña al comprador y conservando sus datos de contacto y el historial de reservas/pagos/boletas (**OB-01**, **RN-01**, **RN-02**, **RN-03**, **R-01**, **RT-03**, **QA-01**, **CU-08**).

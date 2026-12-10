@@ -1,5 +1,5 @@
 @startuml cu09
-title CU-09 Calcular tarifa diferencial (cumple QA-08 y QA-11; ADR-007)
+title CU-09 Calcular tarifa diferencial (cumple QA-08 y QA-11; ADR-007, ADR-011)
 
 actor Comprador
 participant "Interfaz web\ndel comprador" as Web
@@ -26,15 +26,40 @@ else el SIA no responde
     Web -> CU09 : clasificarConTarifaPlena(documento, correo, celular)\n(vía RouterComprador, JSON / HTTPS)
     CU09 -> CU09 : General (0 %)
   else elige esperar
-    note over Web, CU09 : La reserva sigue con el plazo de 10 min corriendo; no se puede pagar\nhasta que el SIA responda. Si no responde a tiempo, la reserva vence (QA-11).
+    note over Web, CU09 : La reserva sigue con el plazo de 10 min corriendo;\nno se puede pagar mientras no tenga total (S-06).
+    loop cada 10 s, máximo 6 veces, mientras el SIA no responda
+      Web -> CU09 : reintentarConsulta(reservaId)\n(vía RouterComprador, JSON / HTTPS)
+      CU09 -> SIA : consultarVinculo(documento)
+      SIA --> CU09 : vínculo o sin respuesta
+      CU09 --> Web : clasificación o "SIA sin respuesta"
+    end
+    opt los 6 reintentos quedan sin respuesta
+      Web --> Comprador : "¿aceptar la tarifa sin descuento o cancelar la reserva?"
+      alt acepta la tarifa sin descuento
+        Comprador -> Web : tarifa sin descuento
+        Web -> CU09 : clasificarConTarifaPlena(documento, correo, celular)\n(vía RouterComprador, JSON / HTTPS)
+        CU09 -> CU09 : General (0 %)
+      else cancela la reserva
+        Comprador -> Web : cancelar la reserva
+        Web -> CU08 : cancelarReserva(reservaId)\n(vía RouterComprador, JSON / HTTPS)
+        CU08 -> Repo : bloquea la localidad, Reserva CANCELADA\ny libera su cupo
+      end
+    end
+    note over Web, CU09 : Si el comprador no elige a tiempo, la reserva vence (QA-11).
   end
 end
 
+break la reserva quedó CANCELADA o VENCIDA sin total
+  note over CU08, Repo : No se calcula el total
+end
+
 CU09 -> Reloj : ahora()
+CU09 -> Repo : abre transacción y bloquea la fila del comprador (ADR-011)
 CU09 -> Repo : ¿el comprador ya tiene una boleta con descuento\nen el evento? (reservas vigentes y pagadas, S-02)
 Repo --> CU09 : descuentoDisponible
 CU09 -> CU09 : calcularTotal(comprador, localidad, cantidad)\ndescuento a una sola boleta, el resto a precio completo,\nmontos enteros redondeados al peso (S-08)
 CU09 -> Repo : guarda el total y el descuento en la Reserva
+CU09 -> Repo : confirma la transacción
 CU09 --> CU08 : total
 
 note across : 100 % de las compras elegibles con la tarifa correcta, sin intervención manual: cumple QA-08
