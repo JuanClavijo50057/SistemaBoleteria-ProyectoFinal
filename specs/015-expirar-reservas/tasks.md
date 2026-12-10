@@ -25,7 +25,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: `obtenerTodos(*, estado=None, expiranHasta=None)` y `guardar(reserva, *, estado_esperado) -> bool`, falso si la reserva ya no estaba en el estado esperado. Sin operaciones para buscar, crear o eliminar.
 
-- [ ] T-04 Crear el DTO ExpiracionSalida
+- [x] T-04 Crear el DTO ExpiracionSalida
       Archivos: `src/application/dto/expiracion_salida.py`
       Escenarios: E01, E06
       Depende de: ninguna
