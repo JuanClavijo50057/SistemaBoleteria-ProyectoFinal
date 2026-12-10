@@ -158,7 +158,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,25 h
       Alcance: Documentar DATABASE_URL, RELOJ_ADAPTADOR y RELOJ_INSTANTE_INICIAL con ejemplos sin secretos; modo controlable con instante UTC. No exigir variables de otros CU.
 
-- [ ] T-23 Implementar Composition Root
+- [x] T-23 Implementar Composition Root
       Archivos: `src/infraestructura/composicion.py`
       Escenarios: E01, E02, E06, E07, E08
       Depende de: T-12, T-13, T-16, T-17, T-18, T-21, T-22
