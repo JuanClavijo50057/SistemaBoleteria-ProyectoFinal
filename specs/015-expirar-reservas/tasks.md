@@ -4,7 +4,7 @@ Entrada: `spec.md` y `plan.md` de esta carpeta; `AGENTS.md`, `docs/arquitectura.
 
 Estado: propuesta para revisión del gerente de planeación. Las estimaciones son horas-persona; todas las tareas tienen un único archivo y un máximo de 4 horas. Los escenarios abreviados E01–E19 corresponden a CU-15-E01–CU-15-E19 de `spec.md`.
 
-- [ ] T-01 Crear la enumeración EstadoReserva
+- [x] T-01 Crear la enumeración EstadoReserva
       Archivos: `src/domain/estado_reserva.py`
       Escenarios: E01, E05
       Depende de: ninguna
