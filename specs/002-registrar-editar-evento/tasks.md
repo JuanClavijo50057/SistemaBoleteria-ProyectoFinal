@@ -137,7 +137,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,75 h
       Alcance: Representar los cinco datos de entrada según el JSON del plan; interpretar fecha y hora, rechazar formatos inválidos y campos ausentes, sin admitir cambio de estado.
 
-- [ ] T-20 Definir esquema HTTP EventoRespuesta
+- [x] T-20 Definir esquema HTTP EventoRespuesta
       Archivos: `src/infraestructura/web/evento_respuesta.py`
       Escenarios: E01, E02, E03
       Depende de: T-09, T-12
