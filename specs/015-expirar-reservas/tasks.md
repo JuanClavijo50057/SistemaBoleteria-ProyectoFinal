@@ -67,7 +67,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1,5 h
       Alcance: Leer `EXPIRACION_INTERVALO_SEGUNDOS` (ausente o vacía vale 60) y no arrancar, con un mensaje claro, si no es un entero mayor o igual que 1. Construir repositorio, caso de uso y tarea reutilizando `reloj` y `conectar`, y arrancar y detener la tarea con el `lifespan` de FastAPI.
 
-- [ ] T-10 Documentar el intervalo de expiración
+- [x] T-10 Documentar el intervalo de expiración
       Archivos: `.env.example`
       Escenarios: E17, E18
       Depende de: T-09
