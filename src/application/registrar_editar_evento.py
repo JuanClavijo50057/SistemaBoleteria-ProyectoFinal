@@ -19,9 +19,6 @@ class RegistrarEditarEvento:
         "Obra de teatro": ObraTeatro,
         "Conferencia": Conferencia,
     }
-    _NOMBRES_TIPO: dict[type[Evento], str] = {
-        clase: nombre for nombre, clase in _TIPOS_EVENTO.items()
-    }
 
     def __init__(self, repositorio_evento: RepositorioEvento, reloj: Reloj) -> None:
         self._repositorio_evento = repositorio_evento
@@ -41,7 +38,7 @@ class RegistrarEditarEvento:
             ahora=ahora,
         )
         self._repositorio_evento.guardar(evento)
-        return self._a_salida(evento)
+        return EventoSalida.desde_evento(evento)
 
     def obtenerPorId(self, id: str) -> EventoSalida:
         """Recupera un evento existente por su identificador."""
@@ -52,7 +49,7 @@ class RegistrarEditarEvento:
         evento = self._repositorio_evento.buscarPorId(evento_id)
         if evento is None:
             raise LookupError(f"No existe un evento con identificador '{evento_id}'.")
-        return self._a_salida(evento)
+        return EventoSalida.desde_evento(evento)
 
     def editar(self, entrada: EventoEntrada) -> EventoSalida:
         """Valida y actualiza los datos de un evento existente en estado BORRADOR."""
@@ -80,7 +77,7 @@ class RegistrarEditarEvento:
             evento_actualizado,
             estado_esperado=EstadoEvento.BORRADOR,
         )
-        return self._a_salida(evento_actualizado)
+        return EventoSalida.desde_evento(evento_actualizado)
 
     @classmethod
     def _resolver_clase_evento(cls, tipo: str) -> type[Evento]:
@@ -89,15 +86,3 @@ class RegistrarEditarEvento:
                 "El tipo de evento debe ser 'Concierto', 'Obra de teatro' o 'Conferencia'."
             )
         return cls._TIPOS_EVENTO[tipo.strip()]
-
-    @classmethod
-    def _a_salida(cls, evento: Evento) -> EventoSalida:
-        return EventoSalida(
-            id=evento.id,
-            tipo=cls._NOMBRES_TIPO[type(evento)],
-            nombre=evento.nombre,
-            fecha=evento.fecha,
-            horaInicio=evento.horaInicio,
-            lugar=evento.lugar,
-            estado=evento.estado,
-        )

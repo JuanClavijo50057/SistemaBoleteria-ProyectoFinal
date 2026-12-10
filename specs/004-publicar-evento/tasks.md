@@ -25,7 +25,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: `desde_evento(evento)` construye el DTO con los nombres de tipo "Concierto", "Obra de teatro" y "Conferencia".
 
-- [ ] T-04 Usar desde_evento en RegistrarEditarEvento
+- [x] T-04 Usar desde_evento en RegistrarEditarEvento
       Archivos: `src/application/registrar_editar_evento.py`
       Escenarios: E06
       Depende de: T-03
