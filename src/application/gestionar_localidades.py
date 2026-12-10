@@ -47,6 +47,32 @@ class GestionarLocalidades:
         )
         return self._a_salida(localidad)
 
+    def modificar(self, entrada: LocalidadEntrada) -> LocalidadSalida:
+        """Actualiza una localidad de un evento en borrador conservando su identidad."""
+        evento = self._obtener_evento_modificable(entrada.eventoId)
+        localidad = self._obtener_localidad(evento.id, entrada.id)
+        self._exigir_nombre_disponible(evento.id, entrada.nombre, excepto_id=localidad.id)
+        localidad.editar(
+            nombre=entrada.nombre,
+            aforo=entrada.aforo,
+            precioBoleta=entrada.precio,
+        )
+        self._repositorio_localidad.guardar(
+            localidad,
+            estado_evento_esperado=EstadoEvento.BORRADOR,
+            es_nueva=False,
+        )
+        return self._a_salida(localidad)
+
+    def eliminar(self, eventoId: str, id: str) -> None:
+        """Elimina una localidad de un evento en borrador."""
+        evento = self._obtener_evento_modificable(eventoId)
+        localidad = self._obtener_localidad(evento.id, id)
+        self._repositorio_localidad.eliminar(
+            localidad.id,
+            estado_evento_esperado=EstadoEvento.BORRADOR,
+        )
+
     def _obtener_evento(self, evento_id: str) -> Evento:
         if not isinstance(evento_id, str) or not evento_id.strip():
             raise ValueError("El identificador del evento es obligatorio.")
@@ -65,9 +91,27 @@ class GestionarLocalidades:
             raise ValueError("No se pueden gestionar localidades desde la hora de inicio del evento.")
         return evento
 
-    def _exigir_nombre_disponible(self, evento_id: str, nombre: str) -> None:
+    def _obtener_localidad(self, evento_id: str, localidad_id: str | None) -> Localidad:
+        """Recupera una localidad exigiendo que pertenezca al evento indicado."""
+        if not isinstance(localidad_id, str) or not localidad_id.strip():
+            raise ValueError("El identificador de la localidad es obligatorio.")
+
+        localidad = self._repositorio_localidad.buscarPorId(localidad_id.strip())
+        if localidad is None or localidad.eventoId != evento_id:
+            raise LookupError(
+                f"El evento no tiene una localidad con identificador '{localidad_id.strip()}'."
+            )
+        return localidad
+
+    def _exigir_nombre_disponible(
+        self,
+        evento_id: str,
+        nombre: str,
+        *,
+        excepto_id: str | None = None,
+    ) -> None:
         for localidad in self._repositorio_localidad.obtenerTodos(eventoId=evento_id):
-            if localidad.tieneNombreEquivalenteA(nombre):
+            if localidad.id != excepto_id and localidad.tieneNombreEquivalenteA(nombre):
                 raise ValueError("Ya existe una localidad con ese nombre en el evento.")
 
     @staticmethod

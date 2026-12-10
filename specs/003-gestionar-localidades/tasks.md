@@ -39,7 +39,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2 h
       Alcance: Inyectar RepositorioEvento, RepositorioLocalidad y Reloj. Guarda común: evento existente, `estaEnBorrador()` y no `ventaCerrada(reloj.ahora())`. `agregar` genera UUID textual, rechaza nombre equivalente y guarda con estado esperado BORRADOR y `es_nueva=True`. `consultar` exige solo que el evento exista.
 
-- [ ] T-06 Completar modificación y eliminación en GestionarLocalidades
+- [x] T-06 Completar modificación y eliminación en GestionarLocalidades
       Archivos: `src/application/gestionar_localidades.py`
       Escenarios: E03, E04, E05, E07, E08, E09, E11
       Depende de: T-05
