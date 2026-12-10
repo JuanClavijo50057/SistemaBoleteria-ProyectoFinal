@@ -70,6 +70,21 @@ Los guiones usados son temporales y no se versionan (no se piden pruebas automat
 - Pasarela y mensajería: CU-02 no las usa.
 - Convenciones: una clase por archivo, nombres en español, DTO en la entrada y salida del caso de uso, esquemas HTTP solo en infraestructura y `.env` sin versionar.
 
+## Rediseño de la interfaz (CU-02-E10 a E12)
+
+- Fecha: 2026-12-09. Código validado: cambios sobre `1560f92`; el listado (T-28) se confirmó en la rama `feat/cu-02-registrar-editar-evento` y las pantallas (T-29 a T-31) en la rama `frontend`.
+- **Sin Supabase:** se montó `RouterAdministracion` y la carpeta `organizador/` con repositorios en memoria y `RelojControlable` en 09/12/2026 10:00. La interfaz se recorrió con Edge sin ventana (protocolo DevTools). Los guiones son temporales y no se versionan.
+
+| Escenario | Resultado | Evidencia |
+|---|---|---|
+| CU-02-E10 Consultar todos los eventos | Cumple en memoria; **pendiente contra Supabase** | La lista muestra tipo, nombre, fecha, hora, lugar y estado, ordenada por fecha; un evento ELIMINADO sembrado no aparece. |
+| CU-02-E11 Filtrar por estado | Cumple | Todos: 2; Borrador y Publicado: 1 cada uno; Cancelado y Finalizado: "No hay eventos en estado …". El filtro se conserva en la URL. |
+| CU-02-E12 Abrir desde la lista | Cumple | BORRADOR: "Editar", formulario habilitado. PUBLICADO: "Ver", campos deshabilitados, sin botones de guardar, localidades ni publicar. |
+
+Con la pantalla nueva se repitió: crear con fecha y hora vacías (rechazado), crear, publicar sin localidades (rechazado), agregar, nombre repetido y aforo decimal (rechazados), modificar, eliminar, publicar e id inexistente. Sin excepciones de JavaScript y sin desborde horizontal a 390 px. Las demás evidencias de interfaz de este archivo y las de CU-03 y CU-04 corresponden a las pantallas anteriores.
+
+QA-13: la búsqueda de la validación arquitectónica, repetida sobre `src/domain` y `src/application`, no tiene coincidencias.
+
 ## Observaciones y deuda para `docs/arquitectura.md` §9
 
 Ninguna está registrada todavía en §9.

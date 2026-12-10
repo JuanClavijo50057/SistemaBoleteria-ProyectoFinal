@@ -40,6 +40,14 @@ class RegistrarEditarEvento:
         self._repositorio_evento.guardar(evento)
         return EventoSalida.desde_evento(evento)
 
+    def obtenerTodos(self) -> list[EventoSalida]:
+        """Retorna los eventos en cualquier estado, salvo los descartados (ELIMINADO)."""
+        return [
+            EventoSalida.desde_evento(evento)
+            for evento in self._repositorio_evento.obtenerTodos()
+            if evento.estado != EstadoEvento.ELIMINADO
+        ]
+
     def obtenerPorId(self, id: str) -> EventoSalida:
         """Recupera un evento existente por su identificador."""
         if not isinstance(id, str) or not id.strip():

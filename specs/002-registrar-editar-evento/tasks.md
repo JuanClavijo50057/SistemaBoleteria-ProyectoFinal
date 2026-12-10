@@ -193,6 +193,45 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 3 h
       Alcance: Ejecutar manualmente los escenarios y sus ejemplos con el reloj controlable y datos de desarrollo; comprobar persistencia, identidad, rechazos y cero importaciones prohibidas (QA-13). Registrar pasos, resultados reales y evidencias, sin pruebas automatizadas obligatorias. E03 solo se comprueba integralmente al disponer de CU-07 y CU-08: registrar lo comprobado y dejar pendiente la parte no verificable; dejar explícita la integración pendiente con CU-01 si aún no existe. No afirmar aprobación de escenarios no ejecutados.
 
+## Rediseño de la interfaz y consulta de eventos
+
+Tareas añadidas después del cierre de planeación. Por decisión de la persona se implementan en una sola sesión.
+
+- [x] T-28 Listar eventos desde la administración
+      Archivos: `src/application/registrar_editar_evento.py`, `src/infraestructura/web/router_administracion.py`
+      Escenarios: E10
+      Depende de: T-21
+      Estimación: 0,5 h
+      Alcance: `obtenerTodos()` sin los ELIMINADO y GET /admin/eventos.
+
+- [x] T-29 Crear la base común y los estilos del organizador
+      Archivos: `src/infraestructura/web/organizador/comun.js`, `eventos.css`
+      Escenarios: E10, E11, E12
+      Depende de: T-26
+      Estimación: 1 h
+      Alcance: Barra lateral, tarjetas, etiquetas de estado, formularios y vista angosta; llamadas a la API y avisos compartidos.
+
+- [x] T-30 Construir la lista de eventos con filtro por estado
+      Archivos: `src/infraestructura/web/organizador/eventos.html`, `eventos.js`
+      Escenarios: E10, E11, E12
+      Depende de: T-28, T-29
+      Estimación: 1 h
+      Alcance: Tarjetas con Editar o Ver, filtro en la URL y mensajes de lista vacía.
+
+- [x] T-31 Unificar la pantalla del evento
+      Archivos: `src/infraestructura/web/organizador/evento.html`, `evento.js`; se eliminan `localidades.html` y `localidades.js`
+      Escenarios: E01, E02, E04, E05, E07, E08, E09, E12
+      Depende de: T-29
+      Estimación: 2 h
+      Alcance: Datos, localidades (CU-03) y publicación (CU-04) en una página; solo lectura fuera de BORRADOR.
+
+- [x] T-32 Validar el rediseño
+      Archivos: `specs/002-registrar-editar-evento/validacion.md`
+      Escenarios: E10, E11, E12
+      Depende de: T-30, T-31
+      Estimación: 1 h
+      Alcance: Recorrer las pantallas y registrar evidencias.
+
 ## Cierre de planeación
 
 - Total: 27 tareas; 31,5 horas-persona estimadas, incluyendo validación inicial.
