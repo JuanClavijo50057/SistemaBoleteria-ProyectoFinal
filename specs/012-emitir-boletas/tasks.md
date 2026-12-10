@@ -68,7 +68,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-07, T-09, T-10
       Estimación: 2 h
 
-- [ ] T-12 Crear el esquema relacional de boletas
+- [x] T-12 Crear el esquema relacional de boletas
       Archivos: `src/infraestructura/repositorios/esquema_boletas.sql`
       Escenarios: E01, E07–E10, E12
       Depende de: T-03; esquema de reservas aplicado en Supabase
