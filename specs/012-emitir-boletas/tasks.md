@@ -14,7 +14,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-01
       Estimación: 2 h
 
-- [ ] T-03 Definir puerto RepositorioBoleta
+- [x] T-03 Definir puerto RepositorioBoleta
       Archivos: `src/application/puertos/repositorio_boleta.py`
       Escenarios: E01, E07–E10, E15
       Depende de: T-02
