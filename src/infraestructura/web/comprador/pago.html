@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagar reserva | Boletería cultural</title>
+    <link rel="stylesheet" href="pago.css">
+    <script src="pago.js" defer></script>
+  </head>
+  <body>
+    <main class="contenedor">
+      <header class="encabezado">
+        <p class="marca">Universidad de Caldas · Eventos culturales</p>
+        <h1>Pagar reserva</h1>
+        <p>El sistema verificará el total y el estado de la reserva antes de iniciar el pago.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="titulo-pago">
+        <h2 id="titulo-pago">Datos de la reserva</h2>
+        <form id="formulario-pago">
+          <label for="reserva-id">Identificador de reserva</label>
+          <input id="reserva-id" name="reservaId" type="text" required autocomplete="off">
+          <button id="boton-pagar" type="submit">Consultar y pagar</button>
+        </form>
+
+        <dl id="detalle-pago" class="detalle" hidden>
+          <div><dt>Estado</dt><dd id="estado-pago"></dd></div>
+          <div><dt>Total</dt><dd id="total-pago"></dd></div>
+          <div><dt>Boletas</dt><dd id="emision-pago"></dd></div>
+        </dl>
+        <p id="mensaje-pago" role="status" aria-live="polite">Aún no se ha solicitado el pago.</p>
+      </section>
+
+      <footer>Los datos del pago se validan en el servidor. Esta pantalla no solicita datos de tarjeta.</footer>
+    </main>
+  </body>
+</html>

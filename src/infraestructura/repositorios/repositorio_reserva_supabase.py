@@ -22,6 +22,20 @@ class RepositorioReservaSupabase(RepositorioReserva):
     def __init__(self, proveedor_conexion: Callable[[], psycopg.Connection]) -> None:
         self._proveedor_conexion = proveedor_conexion
 
+    def buscarPorId(self, id: str) -> Reserva | None:
+        reserva_id = self._a_uuid(id)
+        if reserva_id is None:
+            return None
+        try:
+            with self._proveedor_conexion() as conexion:
+                fila = conexion.execute(
+                    f"{self._CONSULTA} WHERE id = %s",
+                    (reserva_id,),
+                ).fetchone()
+        except psycopg.Error as error:
+            raise RuntimeError(self._MENSAJE_FALLO) from error
+        return None if fila is None else self._a_reserva(fila)
+
     def obtenerTodos(
         self,
         *,
@@ -72,6 +86,13 @@ class RepositorioReservaSupabase(RepositorioReserva):
             raise RuntimeError(self._MENSAJE_FALLO) from error
 
         return actualizadas == 1
+
+    @staticmethod
+    def _a_uuid(id: str) -> uuid.UUID | None:
+        try:
+            return uuid.UUID(id)
+        except (ValueError, AttributeError, TypeError):
+            return None
 
     @staticmethod
     def _a_reserva(fila: tuple[Any, ...]) -> Reserva:

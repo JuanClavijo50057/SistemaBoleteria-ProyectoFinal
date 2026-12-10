@@ -9,6 +9,10 @@ class RepositorioReserva(ABC):
     """Puerto de persistencia para consultar y guardar reservas."""
 
     @abstractmethod
+    def buscarPorId(self, id: str) -> Reserva | None:
+        """Retorna la reserva por identificador, o None si no existe."""
+
+    @abstractmethod
     def obtenerTodos(
         self,
         *,
