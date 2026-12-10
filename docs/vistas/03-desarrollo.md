@@ -23,8 +23,9 @@ Diagrama: [diagramas/03-desarrollo.puml](../diagramas/03-desarrollo.puml)
 ConsultarCartelera (CU-07)  ──usa──> ExpirarReservas (CU-15)
 ReservarBoletas (CU-08)     ──usa──> ExpirarReservas (CU-15) y CalcularTarifa (CU-09)
 PagarReserva (CU-10)        ──usa──> ExpirarReservas (CU-15) y EmitirBoletas (CU-12)
-ProcesarConfirmacionTardia (CU-11) ──usa──> EmitirBoletas (CU-12) y ReembolsarPago (CU-16)
+ProcesarConfirmacionTardia (CU-11) ──usa──> ExpirarReservas (CU-15), EmitirBoletas (CU-12) y ReembolsarPago (CU-16)
 CancelarEvento (CU-05)      ──usa──> ReembolsarPago (CU-16) y NotificarComprador (CU-13)
+ConsultarVentasEvento (CU-06) ──usa──> ExpirarReservas (CU-15)
 EmitirBoletas (CU-12)       ──usa──> NotificarComprador (CU-13)
 ReembolsarPago (CU-16)      ──usa──> NotificarComprador (CU-13)
 ReenviarBoletas (CU-14)     ──usa──> NotificarComprador (CU-13)
@@ -56,12 +57,12 @@ El Composition Root es lo único que conoce todas las capas. Lee las variables d
 | RouterComprador | Adaptador de entrada | Endpoints de la interfaz del comprador (ADR-002) | CU-07 a CU-10 y CU-14 |
 | WebhookPasarela | Adaptador de entrada | Recibe la confirmación tardía y la traduce a referencia y EstadoPago (ADR-006) | CU-11 |
 | TareaExpiracion | Adaptador de entrada | Dispara la expiración de forma periódica (ADR-008) | CU-15 |
-| Administración (CU-01 a CU-06) | Casos de uso | Sesión del organizador, eventos, localidades, publicación, cancelación y ventas | RepositorioEvento, RepositorioLocalidad, RepositorioReserva, RepositorioBoleta, RepositorioPago; CU-13 y CU-16 |
+| Administración (CU-01 a CU-06) | Casos de uso | Sesión del organizador, eventos, localidades, publicación, cancelación y ventas | RepositorioEvento, RepositorioLocalidad, RepositorioReserva, RepositorioBoleta, RepositorioPago; CU-13, CU-16 y, para las ventas (CU-06), CU-15 |
 | ConsultarCartelera (CU-07) | Caso de uso | Eventos publicados y cupo por localidad | RepositorioEvento, RepositorioLocalidad; CU-15 |
 | ReservarBoletas (CU-08) | Caso de uso | Aparta cupo con límite de 4 boletas y cierre de venta | RepositorioEvento, RepositorioLocalidad, RepositorioReserva, Reloj; CU-09 y CU-15 |
 | CalcularTarifa (CU-09) | Caso de uso | Clasifica al comprador y calcula el total | RepositorioComprador, RepositorioReserva, ConsultaAcademica, Reloj |
 | PagarReserva (CU-10) | Caso de uso | Cobra con la pasarela activa y procesa el resultado | RepositorioReserva, RepositorioPago, RepositorioEvento, PasarelaPago, Reloj; CU-12 y CU-15 |
-| ProcesarConfirmacionTardia (CU-11) | Caso de uso | Confirma o reembolsa un pago pendiente | RepositorioPago, RepositorioReserva, RepositorioLocalidad, RepositorioEvento, Reloj; CU-12 y CU-16 |
+| ProcesarConfirmacionTardia (CU-11) | Caso de uso | Confirma o reembolsa un pago pendiente | RepositorioPago, RepositorioReserva, RepositorioLocalidad, RepositorioEvento, Reloj; CU-12, CU-15 y CU-16 |
 | EmitirBoletas (CU-12) | Caso de uso | Una boleta por cupo, con código y QR | RepositorioBoleta, RepositorioLocalidad, GeneradorBoleta; CU-13 |
 | NotificarComprador (CU-13) | Caso de uso | Envía boletas, reembolsos y cancelaciones | RepositorioComprador, ServicioMensajeria |
 | ReenviarBoletas (CU-14) | Caso de uso | Reenvía las boletas a los datos registrados | RepositorioComprador, RepositorioReserva, RepositorioBoleta; CU-13 |
@@ -94,7 +95,7 @@ El Composition Root es lo único que conoce todas las capas. Lee las variables d
 
 - CU-08 dentro de la API: RouterComprador, ReservarBoletas, ExpirarReservas, Reloj y los repositorios ([cu08-reservar-boletas.puml](../diagramas/secuencias/cu08-reservar-boletas.puml)).
 - CU-10 dentro de la API: PagarReserva, PasarelaPago y EmitirBoletas ([cu10-pagar-reserva.puml](../diagramas/secuencias/cu10-pagar-reserva.puml)).
-- CU-11 dentro de la API: WebhookPasarela, ProcesarConfirmacionTardia y ReembolsarPago ([cu11-confirmacion-tardia.puml](../diagramas/secuencias/cu11-confirmacion-tardia.puml)).
+- CU-11 dentro de la API: WebhookPasarela, ProcesarConfirmacionTardia, ExpirarReservas y ReembolsarPago ([cu11-confirmacion-tardia.puml](../diagramas/secuencias/cu11-confirmacion-tardia.puml)).
 
 ## 5. Vistas relacionadas
 
