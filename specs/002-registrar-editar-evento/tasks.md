@@ -151,7 +151,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2,5 h
       Alcance: Exponer POST /admin/eventos, GET /admin/eventos/{id} y PUT /admin/eventos/{id}; traducir DTO y errores sin replicar reglas de dominio ni filtrar credenciales. Mantener CU-01 como precondición de acceso; validar aisladamente solo en desarrollo mientras no esté integrado.
 
-- [ ] T-22 Documentar configuración inicial
+- [x] T-22 Documentar configuración inicial
       Archivos: `.env.example`
       Escenarios: E01, E06, E07, E08
       Depende de: T-13
