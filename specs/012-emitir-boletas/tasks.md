@@ -50,7 +50,7 @@ E01 a E18 son los escenarios CU-12-E01 a CU-12-E18. Las horas son estimaciones d
       Depende de: T-07
       Estimación: 1.5 h
 
-- [ ] T-09 Agregar boletasEnviadas a PagoSalida
+- [x] T-09 Agregar boletasEnviadas a PagoSalida
       Archivos: `src/application/dto/pago_salida.py`
       Escenarios: E11
       Depende de: ninguna
