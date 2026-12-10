@@ -102,7 +102,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Crear tabla eventos con los siete campos y restricciones del plan, sin destruir datos; ejecutar el script en Supabase de desarrollo. Sin tabla de localidades ni CHECK basado en el reloj del servidor.
 
-- [ ] T-15 Implementar lectura e inserción del repositorio Supabase
+- [x] T-15 Implementar lectura e inserción del repositorio Supabase
       Archivos: `src/infraestructura/repositorios/repositorio_evento_supabase.py`
       Escenarios: E01, E02, E03, E05, E06
       Depende de: T-06, T-03, T-04, T-05, T-12, T-14
