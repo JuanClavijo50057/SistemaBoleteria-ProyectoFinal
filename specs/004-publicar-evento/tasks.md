@@ -60,7 +60,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Construir `PublicarEvento` con los repositorios y el reloj existentes e inyectarlo en el router. Sin variables nuevas.
 
-- [ ] T-09 Agregar el botón «Publicar» en la pantalla de eventos
+- [x] T-09 Agregar el botón «Publicar» en la pantalla de eventos
       Archivos: `src/infraestructura/web/organizador/eventos.html`
       Escenarios: E01
       Depende de: T-08
