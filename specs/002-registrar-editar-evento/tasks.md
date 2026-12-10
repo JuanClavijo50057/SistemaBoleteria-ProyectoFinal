@@ -109,7 +109,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 3 h
       Alcance: Implementar la conexión configurada, consultas parametrizadas, buscarPorId, obtenerTodos e inserción; mapear discriminador a clase concreta, UUID y estado. Recuperar eventos históricos sin revalidar la fecha frente a ahora. No exponer detalles SQL al núcleo.
 
-- [ ] T-16 Completar escritura condicionada del repositorio Supabase
+- [x] T-16 Completar escritura condicionada del repositorio Supabase
       Archivos: `src/infraestructura/repositorios/repositorio_evento_supabase.py`
       Escenarios: E02, E04, E06, E08, E09
       Depende de: T-15

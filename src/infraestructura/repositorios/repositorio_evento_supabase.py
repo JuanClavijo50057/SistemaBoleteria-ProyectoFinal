@@ -62,12 +62,23 @@ class RepositorioEventoSupabase(RepositorioEvento):
         *,
         estado_esperado: EstadoEvento | None = None,
     ) -> None:
-        if estado_esperado is not None:
-            raise NotImplementedError("La actualización de eventos aún no está implementada.")
-        self._insertar(evento)
+        if estado_esperado is None:
+            self._insertar(evento)
+        else:
+            self._actualizar(evento, estado_esperado)
 
     def eliminar(self, id: str) -> None:
-        raise NotImplementedError("La eliminación de eventos aún no está implementada.")
+        """Descarta lógicamente un evento en BORRADOR dejándolo en estado ELIMINADO."""
+        evento_id = self._a_uuid(id)
+        if evento_id is None:
+            raise LookupError(f"No existe un evento con identificador '{id}'.")
+
+        self._modificar_una_fila(
+            "UPDATE eventos SET estado = %s WHERE id = %s AND estado = %s",
+            (EstadoEvento.ELIMINADO.value, evento_id, EstadoEvento.BORRADOR.value),
+            evento_id,
+            EstadoEvento.BORRADOR,
+        )
 
     def _insertar(self, evento: Evento) -> None:
         try:
@@ -85,6 +96,46 @@ class RepositorioEventoSupabase(RepositorioEvento):
                         evento.estado.value,
                     ),
                 )
+        except psycopg.Error as error:
+            raise RuntimeError(self._MENSAJE_FALLO) from error
+
+    def _actualizar(self, evento: Evento, estado_esperado: EstadoEvento) -> None:
+        evento_id = uuid.UUID(evento.id)
+        self._modificar_una_fila(
+            "UPDATE eventos SET nombre = %s, tipo = %s, fecha = %s, hora_inicio = %s, lugar = %s "
+            "WHERE id = %s AND estado = %s",
+            (
+                evento.nombre,
+                self._TIPOS_POR_CLASE[type(evento)],
+                evento.fecha,
+                evento.horaInicio,
+                evento.lugar,
+                evento_id,
+                estado_esperado.value,
+            ),
+            evento_id,
+            estado_esperado,
+        )
+
+    def _modificar_una_fila(
+        self,
+        sentencia: str,
+        parametros: tuple[Any, ...],
+        evento_id: uuid.UUID,
+        estado_esperado: EstadoEvento,
+    ) -> None:
+        """Ejecuta la sentencia en una transacción que se revierte si no modifica una sola fila."""
+        try:
+            with self._proveedor_conexion() as conexion:
+                if conexion.execute(sentencia, parametros).rowcount == 1:
+                    return
+                existe = conexion.execute(
+                    "SELECT 1 FROM eventos WHERE id = %s",
+                    (evento_id,),
+                ).fetchone()
+                if existe is None:
+                    raise LookupError(f"No existe un evento con identificador '{evento_id}'.")
+                raise ValueError(f"El evento ya no está en estado {estado_esperado.value}.")
         except psycopg.Error as error:
             raise RuntimeError(self._MENSAJE_FALLO) from error
 
