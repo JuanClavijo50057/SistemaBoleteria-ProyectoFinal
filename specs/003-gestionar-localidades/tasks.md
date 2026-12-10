@@ -88,7 +88,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 2,5 h
       Alcance: Recibir `GestionarLocalidades` y exponer GET (200), POST (201), PUT (200) y DELETE (204) bajo `/admin/eventos/{id}/localidades`; errores 404, 422 y 503 como en CU-02. Las rutas de eventos no cambian de comportamiento.
 
-- [ ] T-13 Ampliar el Composition Root
+- [x] T-13 Ampliar el Composition Root
       Archivos: `src/infraestructura/composicion.py`
       Escenarios: E01, E11
       Depende de: T-09, T-12
