@@ -67,7 +67,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,25 h
       Alcance: Botón junto al enlace de localidades, oculto mientras no haya un evento cargado.
 
-- [ ] T-10 Conectar el botón «Publicar» con la API
+- [x] T-10 Conectar el botón «Publicar» con la API
       Archivos: `src/infraestructura/web/organizador/eventos.js`
       Escenarios: E01, E02, E03, E04, E08
       Depende de: T-08, T-09

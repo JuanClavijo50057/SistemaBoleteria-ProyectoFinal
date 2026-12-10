@@ -11,6 +11,7 @@ const titulo = document.getElementById("titulo-formulario");
 const mensaje = document.getElementById("mensaje");
 const detalle = document.getElementById("detalle");
 const enlaceLocalidades = document.getElementById("enlace-localidades");
+const botonPublicar = document.getElementById("boton-publicar");
 
 // Identificador del evento en edición; null mientras se registra uno nuevo.
 let idEvento = null;
@@ -58,6 +59,19 @@ botonNuevo.addEventListener("click", () => {
   mostrarMensaje("Aún no hay operaciones.", "");
 });
 
+botonPublicar.addEventListener("click", async () => {
+  botonPublicar.disabled = true;
+  const publicado = await solicitar(`${API}/${encodeURIComponent(idEvento)}/publicar`, {
+    method: "POST",
+  });
+  botonPublicar.disabled = false;
+
+  if (publicado) {
+    cargar(publicado);
+    mostrarMensaje("Evento publicado.", "exito");
+  }
+});
+
 // Devuelve el evento recibido, o null después de comunicar el rechazo.
 async function solicitar(ruta, opciones) {
   try {
@@ -96,6 +110,7 @@ function cargar(datos) {
   detalle.hidden = false;
   enlaceLocalidades.href = `localidades.html?evento=${encodeURIComponent(datos.id)}`;
   enlaceLocalidades.hidden = false;
+  botonPublicar.hidden = false;
 }
 
 function reiniciar() {
@@ -104,6 +119,7 @@ function reiniciar() {
   botonGuardar.textContent = "Registrar";
   detalle.hidden = true;
   enlaceLocalidades.hidden = true;
+  botonPublicar.hidden = true;
 }
 
 function mostrarMensaje(texto, clase) {
