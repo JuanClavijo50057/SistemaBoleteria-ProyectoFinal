@@ -44,13 +44,27 @@ function enviar(ruta, metodo, datos) {
   });
 }
 
+// Nombre que ve el organizador para cada campo que puede llegar en un error de formato.
+const ETIQUETAS_CAMPO = {
+  tipo: "Tipo",
+  nombre: "Nombre",
+  fecha: "Fecha",
+  horaInicio: "Hora de inicio",
+  lugar: "Lugar",
+  aforo: "Aforo",
+  precio: "Precio",
+};
+
 // Las reglas llegan como texto; los errores de formato, como una lista por campo.
 function describirError(detalleError) {
   if (!Array.isArray(detalleError)) {
     return detalleError;
   }
   return detalleError
-    .map((error) => `${error.loc[error.loc.length - 1]}: ${error.msg.replace("Value error, ", "")}`)
+    .map((error) => {
+      const campo = error.loc[error.loc.length - 1];
+      return `${ETIQUETAS_CAMPO[campo] ?? campo}: ${error.msg.replace("Value error, ", "")}`;
+    })
     .join(" ");
 }
 
