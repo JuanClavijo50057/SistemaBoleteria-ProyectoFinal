@@ -2,6 +2,7 @@ import uuid
 from collections.abc import Callable
 from datetime import datetime
 
+from src.application.dto.emision_salida import EmisionSalida
 from src.application.dto.pago_entrada import PagoEntrada
 from src.application.dto.pago_salida import PagoSalida
 from src.application.dto.resultado_pago import ResultadoPago
@@ -30,7 +31,7 @@ class PagarReserva:
         reloj: Reloj,
         expirar_reservas: ExpirarReservas,
         proveedor_pasarela: str,
-        emitir_boletas: Callable[[Reserva], object] | None = None,
+        emitir_boletas: Callable[[Reserva], EmisionSalida] | None = None,
     ) -> None:
         if not isinstance(proveedor_pasarela, str) or not proveedor_pasarela.strip():
             raise ValueError("El proveedor de pasarela es obligatorio.")
@@ -173,16 +174,33 @@ class PagarReserva:
                 pago,
                 f"{mensaje} La emisión no pudo verificarse; no se repetirá el cobro.",
             )
-        emitidas = None
-        if resultado is True:
-            try:
-                if self._repositorio_pago.marcarEmisionVerificada(pago.id):
-                    emitidas = True
-            except Exception:
-                emitidas = None
-        elif resultado is False:
-            emitidas = False
-        return self._salida(pago, mensaje, boletas_emitidas=emitidas)
+        if not isinstance(resultado, EmisionSalida):
+            return self._salida(
+                pago,
+                f"{mensaje} La emisión no pudo verificarse; no se repetirá el cobro.",
+            )
+        return self._salida(
+            pago,
+            self._mensaje_emision(resultado),
+            boletas_emitidas=resultado.emitidas,
+            boletas_enviadas=resultado.enviadas,
+        )
+
+    @staticmethod
+    def _mensaje_emision(emision: EmisionSalida) -> str:
+        if not emision.emitidas:
+            return (
+                "Pago aprobado. Sus boletas todavía no se han emitido; "
+                "el sistema lo reintentará."
+            )
+        if emision.enviadas is None:
+            return "Pago aprobado. Sus boletas quedaron emitidas."
+        if emision.enviadas:
+            return "Pago aprobado. Sus boletas fueron enviadas."
+        return (
+            "Pago aprobado. Sus boletas quedaron emitidas, pero no se pudieron enviar. "
+            "Reinténtelo en Reenviar boletas."
+        )
 
     @staticmethod
     def _salida(
@@ -190,6 +208,7 @@ class PagarReserva:
         mensaje: str,
         *,
         boletas_emitidas: bool | None = None,
+        boletas_enviadas: bool | None = None,
     ) -> PagoSalida:
         return PagoSalida(
             pagoId=pago.id,
@@ -198,4 +217,5 @@ class PagarReserva:
             monto=pago.monto,
             mensaje=mensaje,
             boletasEmitidas=boletas_emitidas,
+            boletasEnviadas=boletas_enviadas,
         )

@@ -5,7 +5,11 @@ from src.domain.estado_pago import EstadoPago
 
 @dataclass(frozen=True)
 class PagoSalida:
-    """Resultado del pago; boletasEmitidas es None si la emisión no se verificó."""
+    """Resultado del pago.
+
+    boletasEmitidas es None si la emisión no se verificó; boletasEnviadas es None
+    si no se intentó el envío.
+    """
 
     pagoId: str
     reservaId: str
@@ -13,6 +17,7 @@ class PagoSalida:
     monto: int
     mensaje: str
     boletasEmitidas: bool | None = None
+    boletasEnviadas: bool | None = None
 
     def __post_init__(self) -> None:
         for nombre, valor in (("pagoId", self.pagoId), ("reservaId", self.reservaId)):
@@ -26,3 +31,5 @@ class PagoSalida:
             raise ValueError("El mensaje del resultado es obligatorio.")
         if self.boletasEmitidas is not None and not isinstance(self.boletasEmitidas, bool):
             raise ValueError("boletasEmitidas debe ser True, False o None si no se verificó.")
+        if self.boletasEnviadas is not None and not isinstance(self.boletasEnviadas, bool):
+            raise ValueError("boletasEnviadas debe ser True, False o None si no se intentó.")

@@ -11,6 +11,7 @@ package "infraestructura: adaptadores de entrada (FastAPI, ADR-002)" as entrada 
     class RouterComprador
     class WebhookPasarela
     class TareaExpiracion
+    class TareaEmision
 }
 
 package "application: casos de uso" as casos {
@@ -98,6 +99,7 @@ RouterAdministracion --> admin
 RouterComprador --> compra
 WebhookPasarela --> ProcesarConfirmacionTardia
 TareaExpiracion --> ExpirarReservas
+TareaEmision --> EmitirBoletas
 
 ' ---- Casos de uso hacia puertos y dominio ----
 casos --> puertos : usa

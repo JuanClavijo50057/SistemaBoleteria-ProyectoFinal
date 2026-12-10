@@ -15,6 +15,7 @@ class PagoRespuesta(BaseModel):
     monto: int
     mensaje: str
     boletasEmitidas: bool | None = None
+    boletasEnviadas: bool | None = None
 
     @classmethod
     def desde_salida(cls, salida: PagoSalida) -> Self:
@@ -26,4 +27,5 @@ class PagoRespuesta(BaseModel):
             monto=salida.monto,
             mensaje=salida.mensaje,
             boletasEmitidas=salida.boletasEmitidas,
+            boletasEnviadas=salida.boletasEnviadas,
         )

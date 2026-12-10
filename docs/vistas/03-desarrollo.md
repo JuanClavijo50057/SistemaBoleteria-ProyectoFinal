@@ -42,7 +42,7 @@ o ExpirarReservas usando otro caso de uso)
 
 | Capa | Contenido | Puede usar |
 |------|-----------|------------|
-| infraestructura | Routers de FastAPI, webhook de la pasarela, tarea periódica, repositorios Supabase, adaptadores de Mercado Pago y Wompi, mensajería SMTP y simulada, SIA simulado, relojes y generador de código y QR | application y domain (implementa los puertos) |
+| infraestructura | Routers de FastAPI, webhook de la pasarela, tareas periódicas, repositorios Supabase, adaptadores de Mercado Pago y Wompi, mensajería SMTP y simulada, SIA simulado, relojes y generador de código y QR | application y domain (implementa los puertos) |
 | application | Casos de uso CU-01 a CU-16 y puertos en `application/puertos` | domain |
 | domain | Entidades y reglas: Evento, Localidad, Comprador, Tarifa, Reserva, Pago, Boleta y sus estados ([vista lógica](01-logica.md)) | nada externo |
 
@@ -57,13 +57,14 @@ El Composition Root es lo único que conoce todas las capas. Lee las variables d
 | RouterComprador | Adaptador de entrada | Endpoints de la interfaz del comprador (ADR-002) | CU-07 a CU-10 y CU-14 |
 | WebhookPasarela | Adaptador de entrada | Recibe la confirmación tardía y la traduce a referencia y EstadoPago (ADR-006) | CU-11 |
 | TareaExpiracion | Adaptador de entrada | Dispara la expiración de forma periódica (ADR-008) | CU-15 |
+| TareaEmision | Adaptador de entrada | Reintenta de forma periódica las emisiones de boletas que fallaron | CU-12 |
 | Administración (CU-01 a CU-06) | Casos de uso | Sesión del organizador, eventos, localidades, publicación, cancelación y ventas | RepositorioEvento, RepositorioLocalidad, RepositorioReserva, RepositorioBoleta, RepositorioPago; CU-13, CU-16 y, para las ventas (CU-06), CU-15 |
 | ConsultarCartelera (CU-07) | Caso de uso | Eventos publicados y cupo por localidad | RepositorioEvento, RepositorioLocalidad; CU-15 |
 | ReservarBoletas (CU-08) | Caso de uso | Aparta cupo con límite de 4 boletas y cierre de venta | RepositorioEvento, RepositorioLocalidad, RepositorioReserva, Reloj; CU-09 y CU-15 |
 | CalcularTarifa (CU-09) | Caso de uso | Clasifica al comprador y calcula el total | RepositorioComprador, RepositorioReserva, ConsultaAcademica, Reloj |
 | PagarReserva (CU-10) | Caso de uso | Cobra con la pasarela activa y procesa el resultado | RepositorioReserva, RepositorioPago, RepositorioEvento, PasarelaPago, Reloj; CU-12 y CU-15 |
 | ProcesarConfirmacionTardia (CU-11) | Caso de uso | Confirma o reembolsa un pago pendiente | RepositorioPago, RepositorioReserva, RepositorioLocalidad, RepositorioEvento, Reloj; CU-12, CU-15 y CU-16 |
-| EmitirBoletas (CU-12) | Caso de uso | Una boleta por cupo, con código y QR | RepositorioBoleta, RepositorioLocalidad, GeneradorBoleta; CU-13 |
+| EmitirBoletas (CU-12) | Caso de uso | Una boleta por cupo, con código y QR | RepositorioBoleta, RepositorioLocalidad, RepositorioPago, RepositorioReserva, GeneradorBoleta; CU-13 |
 | NotificarComprador (CU-13) | Caso de uso | Envía boletas, reembolsos y cancelaciones | RepositorioComprador, ServicioMensajeria |
 | ReenviarBoletas (CU-14) | Caso de uso | Reenvía las boletas a los datos registrados | RepositorioComprador, RepositorioReserva, RepositorioBoleta; CU-13 |
 | ExpirarReservas (CU-15) | Caso de uso | Vence reservas con `expiraEn <= ahora` y libera cupo | RepositorioReserva, RepositorioLocalidad, Reloj |

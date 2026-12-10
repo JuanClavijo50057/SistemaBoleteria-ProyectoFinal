@@ -22,6 +22,7 @@ Característica: Pagar reserva
     Y se solicita emitir exactamente 2 boletas con QR mediante CU-12
     Y quedan 8 cupos disponibles, sin descontar dos veces los cupos reservados
     Y el comprador recibe el resultado aprobado
+    Y se informa por separado si las boletas quedaron emitidas y si se pudieron enviar
 
   Escenario: CU-10-E02 — Pago rechazado y reintento dentro del plazo
     Dado que el reloj marca "2026-12-10T15:01:00Z"
@@ -174,6 +175,14 @@ Característica: Pagar reserva
       | 2026-12-10T15:01:00Z | 2026-12-10T15:10:00Z | 2026-12-10T15:05:00Z | 2026-12-10T15:05:00Z | VIGENTE | PUBLICADO |
       | 2026-12-10T15:01:00Z | 2026-12-10T15:10:00Z | 2026-12-10T17:00:00Z | 2026-12-10T15:02:00Z | ANULADA | CANCELADO |
 
+  # Emisión y envío (CU-12) se informan por separado. Con el pago aprobado, el mensaje es:
+  #   - emitidas y enviadas: "Pago aprobado. Sus boletas fueron enviadas."
+  #   - emitidas y no enviadas: "Pago aprobado. Sus boletas quedaron emitidas, pero no se
+  #     pudieron enviar. Reinténtelo en Reenviar boletas."
+  #   - emitidas sin intento de envío en esta solicitud, porque otra ejecución las emitió:
+  #     "Pago aprobado. Sus boletas quedaron emitidas."
+  #   - no emitidas: "Pago aprobado. Sus boletas todavía no se han emitido; el sistema lo
+  #     reintentará."
   # Los escenarios son independientes; los datos específicos de cada escenario sustituyen los del antecedente cuando corresponda.
   # Aclaraciones resueltas y aprobadas: total cero sin cargo externo; aprobación fuera de las condiciones normales conservada para CU-11 desde infraestructura.
   # La demostración inicial usa Mercado Pago y Wompi simulados (S-04); no acredita una integración sandbox real.
