@@ -144,7 +144,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: Representar el JSON de respuesta con id, tipo, nombre, fecha, horaInicio, lugar y estado.
 
-- [ ] T-21 Implementar RouterAdministracion para eventos
+- [x] T-21 Implementar RouterAdministracion para eventos
       Archivos: `src/infraestructura/web/router_administracion.py`
       Escenarios: E01, E02, E04, E05, E06, E07, E08, E09
       Depende de: T-11, T-19, T-20
