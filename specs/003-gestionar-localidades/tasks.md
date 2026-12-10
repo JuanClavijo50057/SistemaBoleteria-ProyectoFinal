@@ -25,7 +25,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 0,5 h
       Alcance: eventoId, nombre, aforo, precio e id (solo al modificar). Sin Pydantic.
 
-- [ ] T-04 Definir DTO LocalidadSalida
+- [x] T-04 Definir DTO LocalidadSalida
       Archivos: `src/application/dto/localidad_salida.py`
       Escenarios: E01, E02, E03, E08, E10
       Depende de: ninguna
