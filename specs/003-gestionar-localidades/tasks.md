@@ -53,7 +53,7 @@ Estado: propuesta para revisión del gerente de planeación. Las estimaciones so
       Estimación: 1 h
       Alcance: Crear la tabla `localidades` (columnas y CHECK del plan, FK a `eventos`) y el índice único `(evento_id, lower(nombre))`, sin borrar datos. Ejecutarlo en Supabase de desarrollo después de `esquema_eventos.sql`.
 
-- [ ] T-08 Implementar lectura del repositorio de localidades en Supabase
+- [x] T-08 Implementar lectura del repositorio de localidades en Supabase
       Archivos: `src/infraestructura/repositorios/repositorio_localidad_supabase.py`
       Escenarios: E01, E02, E03, E04, E05, E09
       Depende de: T-02, T-07
